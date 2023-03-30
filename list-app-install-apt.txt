@@ -1,0 +1,20 @@
+# apt-get install nload apachetop sniffit  vmstat iftop  glances htop  s-tui  nethogs bmon  vnstat nmon sensible-utils ttyload netload netwatch nmom
+
+duf
+glances
+htop
+s-tui
+nload
+iftop
+nethogs
+bmon
+nmom
+netwatch
+ttyload
+netload
+sensible-utils
+vnstat
+whiptail
+vnstat
+apachetop
+sniffit

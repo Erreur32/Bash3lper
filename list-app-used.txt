@@ -1,15 +1,42 @@
-nload
+
+apt-get install nload apachetop sniffit  iftop  glances htop  s-tui iftop  nethogs bmon  vnstat nmon whiptail
+
+duf
 glances
 htop
-gtop
-vtop
 s-tui
+nload
 iftop
 nethogs
 bmon
-speedmeter
+nmom
+netwatch
+ttyload
+netload
+sensible-utils
 vnstat
-nmon
+whiptail
+vnstat
+apachetop
+sniffit
+
+
+---------------------------------- special 
+
+sensible-browser --> apt-get install sensible-utils
+
+mytop --> 
+	wget http://fossies.org/linux/privat/mytop-1.9.1.tar.gz
+	tar zxpfv mytop-1.9.1.tar.gz
+	cd mytop-1.9.1
+	perl Makefile.PL && make && make install
+
+gtop --> npm install -g gtop
+vtop --> npm install -g vtop
+
+
+
+-----------------------------------
 
 arachni/  
 dirbot/  dnsenum/  

@@ -1,16 +1,24 @@
 faire check des dependances
 
---> 
+ --> verif tool a chek si installer:
 duf
 gtop
 vtop
 glances
 htop
-
-
-
-
-
+sensible-browser
+s-tui
+nload
+iftop
+nethogs
+bmon
+netwatch
+ttyload
+netload
+speedometer
+vnstat
+whiptail
+vmstat
 
 
 
