@@ -38,19 +38,19 @@ in-app **Misc → Add to .bashrc** action (or run the plugin directly:
 
 ## What it looks like
 
-```
+```bash
+
          ____            _     ____  _
         |  _ \          | |   |___ \| |
         | |_) | __ _ ___| |__   __) | |_ __   ___ _ __
         |  _ < / _` / __| '_ \ |__ <| | '_ \ / _ \ '__|
         | |_) | (_| \__ \ | | |___) | | |_) |  __/ |
         |____/ \__,_|___/_| |_|____/|_| .__/ \___|_|
-                                      | |
-                                      |_|
+             Ｂａｓｈ３ｌｐｅｒ        | |  2.3.0
+                                    |_|
 
-  Bash3lper 2.3.0
 
-  M A I N - M E N U
+      M A I N - M E N U
 
   Categories
   > [s]  System
@@ -65,11 +65,11 @@ in-app **Misc → Add to .bashrc** action (or run the plugin directly:
     [f]  File managers
     [M]  Misc
 
-  [Up/Dn] navigate  [Enter] select  [letter] hotkey
-  [/] search  [d] dialog  [+] install  [i] info  [?] help  [q] quit
-  [ROOT] 2026-04-29 18:16:58
+  [Up/Dn] navigate  [Enter] select  [letter] hotkey | [/] search  [d] dialog  [+] install  [i] info  [?] help  [q] quit
+  [ROOT] 2026-04-29 18:18:12
 
   >
+
 ```
 
 ## Global hotkeys (main menu)
