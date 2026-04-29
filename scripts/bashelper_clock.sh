@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 
-# clock - time 
+# clock - time
 
-source header
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bashelper_header
+source "${SCRIPT_DIR}/bashelper_header"
 
 show_clock (){
  write_header

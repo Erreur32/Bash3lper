@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 
-source header
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bashelper_header
+source "${SCRIPT_DIR}/bashelper_header"
 
-scripts/bashelper_apt-update.sh
+"${SCRIPT_DIR}/bashelper_apt-update.sh"
 
 apt-upgrade32 (){
 write_header

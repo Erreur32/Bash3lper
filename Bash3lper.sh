@@ -16,8 +16,9 @@ readonly PROGDIRSCRIPT="$(readlink -m $(dirname $0))/scripts"
 readonly ARGS="$@"
 
 ## debug
-set -e -u -o pipefail
-IFS=$'\n\t'
+# Note: avoid `set -e` here — the menu makes heavy use of `cmd1 && cmd2 || fallback`
+# patterns and interactive `read` calls that would falsely trip errexit.
+set -u -o pipefail
 on_error() { echo "Error on or near line $1; exiting with status $2"; exit "$2"; }
 #trap 'on_error ${LINENO} $?' ERR
 
@@ -27,30 +28,11 @@ Bash3lper="$(cd "$(dirname "$0")" && pwd)"
 Bscripts="$Bash3lper/scripts"
 Bscript=$(realpath "$0")
 
+# Single source of truth for colors and shared helpers.
+# shellcheck source=header
+source "${Bash3lper}/header"
 On_Red=$(tput setab 124)
-On_Green=$(tput setab 28) # ou 40
-#CALERT="${CNoir}${On_Red}" # Bold White on red background
-#CAlert="${CBlanc}${On_Red}"
-#Cokvb="${CBlanc}${On_Green}"
-#Cokv="${CNoir}${On_Green}"
-#Cokvo="${CBlanc}${On_Green} OK ${NC}"
-#Cko="${CRouge}X${NC}"
-#Cok="${CVert}✔${NC}"
-
-####  Color definition
-GREEN="$(tput setaf 2)"
-PINK="$(tput setaf 5)"
-BLUE="$(tput setaf 6)"
-RED="$(tput setaf 1)"
-YELLOW="$(tput setaf 3)"
-ORANGE="\e[38;5;202m"
-ORANGE1="$(tput setaf 166)"
-GRIS="\e[38;5;8m"
-#GRIS="$(tput setaf 246)"
-NOC="$(tput sgr0)"
-NC="$(tput sgr0)"
-# tmp dir
-#[ -f tmp ] &&  echo "Dir tmp not found! let me create it." && mkdir tmp
+On_Green=$(tput setab 28)
 
 # Make sure only root can run our script
 if [[ $EUID -ne 0 ]]; then
@@ -58,36 +40,35 @@ if [[ $EUID -ne 0 ]]; then
 	exit 1
 fi
 
-####################################
-# Purpose - Display header message
-#write_header(){
-#  local h="$@"
-#        echo -e " ${GREEN}    ${h}   \e[38;5;8m "
-#        echo -e "${NOC}"
-#}
-####################################
-# Purpose: Display pause prompt # $1-> Message (optional)
-# Quit
-pause_quit() {
-	echo -e "$(tput setaf 3)"
-	local message="$@"
-	[ -z "$message" ] && message=" Press [Enter] to quit..."
-	read -r -p "$message" readEnterKey
-	exit 0
-	echo -e "$(tput sgr0)"
-	clear
-	#       exit 0
+# Detect the active network interface (overridable via BASH3LPER_IFACE).
+detect_iface(){
+	if [ -n "${BASH3LPER_IFACE-}" ]; then
+		echo "${BASH3LPER_IFACE}"
+		return 0
+	fi
+	local iface
+	iface=$(ip route get 1.1.1.1 2>/dev/null | awk '{for (i=1;i<=NF;i++) if ($i=="dev") {print $(i+1); exit}}')
+	if [ -z "$iface" ]; then
+		iface=$(ip -br link show 2>/dev/null | awk '$1 != "lo" {print $1; exit}')
+	fi
+	echo "${iface:-eth0}"
 }
-# Return
-pause() {
-	echo -e "$(tput setaf 3)"
-	local message="$@"
-	[ -z "$message" ] && message=" Press [Enter] key to continue..."
-	read -r -p "$message" readEnterKey
-	echo -e "$(tput sgr0)"
-	clear
-	#       exit 0
+
+require_cmd(){
+	# Print an error and pause if the command is missing. Returns non-zero if absent.
+	if ! command -v "$1" >/dev/null 2>&1; then
+		echo -e "\n   ${RED}'$1' is not installed${NOC}"
+		[ -n "${2-}" ] && echo -e "   Install with: ${YELLOW}$2${NOC}"
+		pause
+		return 1
+	fi
+	return 0
 }
+
+# pause(), pause_quit(), write_header(), write_header_acsii() are inherited
+# from the sourced `header` file. The version banner uses BASH3LPER_VERSION
+# defined there; alias `version` for compatibility with messages below.
+version="${BASH3LPER_VERSION}"
 
 check_root() {
 	if [[ $EUID -ne 0 ]]; then
@@ -95,52 +76,6 @@ check_root() {
 		exit 1
 	fi
 }
-
-###############
-## Header ascii
-write_header_acsii() {
-	cat <<-"EOFB"
-
-		         ____            _     ____  _
-		        |  _ \          | |   |___ \| |
-		        | |_) | __ _ ___| |__   __) | |_ __   ___ _ __
-		        |  _ < / _` / __| '_ \ |__ <| | '_ \ / _ \ '__|
-		        | |_) | (_| \__ \ | | |___) | | |_) |  __/ |
-		        |____/ \__,_|___/_| |_|____/|_| .__/ \___|_|
-		                                      | |
-		                                      |_|
-	EOFB
-}
-
-##### Header
-write_header() {
-	tput clear
-	local h="$@"
-	# Move cursor to screen location Y,X (top left is 0,0)
-	tput cup 0 16
-	tput setaf 6
-	write_header_acsii
-	tput sgr0
-	tput cup 7 12
-	# Set a foreground colour using ANSI escape
-	tput setaf 3
-	echo " Ｂａｓｈ３ｌｐｅｒ"
-	tput sgr0
-	tput cup 7 42
-	# Set a foreground colour using ANSI escape
-	tput setaf 3
-	echo " V0.32"
-	tput sgr0
-	# Set reverse video mode
-	tput cup 11 9
-	tput rev
-	echo -e "${h}"
-	tput sgr0
-	# rc   revenir position initial
-	#tput rc
-	#tput cup 13 16
-}
-
 
 # Main menu
 main_menu() {
@@ -178,11 +113,20 @@ read_input() {
 #	   $dirnamescript/scripts/bashelper_list-script.sh
            $Bash3lper/scripts/bashelper_list-script.sh
 	   ;;
-	b) sensible-browser https://git.echosystem.fr/Erreur32/Bash3lper ;;
+	b) url="https://git.echosystem.fr/Erreur32/Bash3lper"
+	   if command -v xdg-open >/dev/null 2>&1 && [ -n "${DISPLAY-}" ]; then
+		   xdg-open "$url" >/dev/null 2>&1 &
+	   elif command -v sensible-browser >/dev/null 2>&1 && [ -n "${DISPLAY-}" ]; then
+		   sensible-browser "$url"
+	   else
+		   echo -e "\n  Repo: ${YELLOW}$url${NOC}\n  (no graphical browser available in this session)"
+		   pause
+	   fi
+	   ;;
 	i) show_info_bash3lper
 	   pause
 	   ;;
-	d) /bin/sh ./Bash3lper-dial.sh
+	d) /bin/bash "${Bash3lper}/Bash3lper-dial.sh"
 	   exit 0
 	   ;;
 	0) echo -e "\n   Thanks to using \e[38;5;184mBash3lper ${NOC} "
@@ -191,7 +135,7 @@ read_input() {
 	"") echo -e "\n   Thanks to using \e[38;5;184mBash3lper ${NOC} "
 	    exit 0
 	    ;;
-	*) echo -e "\e[38;5;202m  Please select between 0 to 9. ${NOC}"
+	*) echo -e "\e[38;5;202m  Please select a valid menu entry. ${NOC}"
 	   pause
 	   ;;
 	esac
@@ -275,19 +219,26 @@ tools_menu() {
 		echo -e "|  5   |  watch Sensors"
 		echo -e "|  6   |  s-tui"
 		echo -e "|  7   |  Vtop"
+		echo -e "|  8   |  btop"
 		echo -e "\n         ${GRIS}Network${NOC}"
-		echo -e "|  14  |  nload eth0"
+		local _iface; _iface=$(detect_iface)
+		echo -e "|  14  |  nload (${_iface})"
 		echo -e "|  15  |  iftop"
-		echo -e "|  16  |  nethogs eth0"
+		echo -e "|  16  |  nethogs (${_iface})"
 		echo -e "|  17  |  bmon"
-		echo -e "|  18  |  speedometer eth0"
+		echo -e "|  18  |  speedometer (${_iface})"
 		echo -e "|  19  |  vnstat "
-		echo -e "|  10  |  netwatch eth0"
+		echo -e "|  10  |  netwatch (${_iface})"
 		echo -e "| 666  |  More info "
 
 		echo -e "\n  (press q to return here)"
 		echo -e "|  11  |  ttyload"
-		echo -e "|  12  |  netload eth0"
+		echo -e "|  12  |  netload (${_iface})"
+		echo -e "\n         ${GRIS}MORE${NOC}"
+		echo -e "|  D   |  Disk tools     (ncdu, duf, lsof)"
+		echo -e "|  L   |  Logs           (journalctl, dmesg, multitail, lnav)"
+		echo -e "|  N   |  Network diag   (ss, mtr, dig, traceroute, nmap, tcpdump)"
+		echo -e "|  S   |  Security       (fail2ban, ufw, failed services, last/lastb, w)"
 		echo -e "\n --------- </> ----------"
 		echo -e "|  0   |  Return Main Menu ${NOC}"
 		echo -e "|  q   | ${RED} Exit ${NOC}"
@@ -297,14 +248,14 @@ tools_menu() {
 		echo -e "\n"
 		case $option in
 		1)	clear
-			scripts/bashelper_bashtop.sh
+			"${Bscripts}/bashelper_bashtop.sh"
 			;;
 		2)	clear
 			glances
 			;;
 		3)	clear
 			htop
-			Bash3lper.sh
+			bash "${Bash3lper}/Bash3lper.sh"
 			;;
 		4)	clear
 			show_gtop
@@ -319,21 +270,37 @@ tools_menu() {
 		7)	clear
 			show_vtop
 			;;
+		8)	clear
+			require_cmd btop "apt install btop" && btop
+			;;
+		D|d)	clear
+			disk_menu
+			;;
+		L|l)	clear
+			logs_menu
+			;;
+		N|n)	clear
+			netdiag_menu
+			;;
+		S|s)	clear
+			security_menu
+			;;
 			#     6) clear ; $Bscripts/nmon.sh ;;
 		14)	clear
-			nload eth0
+			nload "$(detect_iface)"
 			;;
 		15)	clear
-			iftop
+			iftop -i "$(detect_iface)"
 			;;
 		16)	clear
-			nethogs -p eth0
+			nethogs -p "$(detect_iface)"
 			;;
 		17)	clear
 			show_bmon
 			;;
 		18)	clear
-			speedometer -r eth0 -t eth0
+			_i=$(detect_iface)
+			speedometer -r "$_i" -t "$_i"
 			;;
 		19)     clear
 			write_header
@@ -343,14 +310,14 @@ tools_menu() {
 			pause
 			;;
 		10)	clear
-			netwatch -e eth0
+			netwatch -e "$(detect_iface)"
 			;;
 		11)	clear
 			ttyload
 			trap 'break' EXIT
 			;;
 		12)	clear
-			netload eth0
+			netload "$(detect_iface)"
 			;;
 		0)      break
                         ;;
@@ -360,6 +327,151 @@ tools_menu() {
 		*)	echo -e "\n \e[38;5;202m  Please select valid value. ${NOC}"
 			unset REPLY
 			;;
+		esac
+	done
+}
+
+#################   DISK MENU   ##########################
+disk_menu() {
+	option=0
+	until [ "$option" = "q" ]; do
+		write_header
+		write_header " D I S K - T O O L S "
+		echo -e "${NOC}\n"
+		echo -e "|  1  |  ncdu                (interactive disk usage)"
+		echo -e "|  2  |  duf                 (filesystem overview)"
+		echo -e "|  3  |  df -h               (mounted filesystems)"
+		echo -e "|  4  |  Top 10 big files /var/log"
+		echo -e "|  5  |  lsof open files     (per process)"
+		echo -e "\n --------- </> ----------"
+		echo -e "|  0  |  Return ${NOC}"
+		echo -e "|  q  |${RED} Exit ${NOC}"
+		echo -e "\e[38;5;202m "
+		local option
+		read -r -p "  Enter your choice ${NOC} -> " option
+		echo -e "\n"
+		case $option in
+		1) clear; require_cmd ncdu "apt install ncdu" && ncdu / ;;
+		2) clear; require_cmd duf "apt install duf" && duf; pause ;;
+		3) clear; df -hT; pause ;;
+		4) clear; show_check_file ;;
+		5) clear; require_cmd lsof "apt install lsof" && lsof | less ;;
+		0|"") break ;;
+		q) clear; exit 0 ;;
+		*) echo -e "\e[38;5;202m  Please select valid value. ${NOC}"; pause ;;
+		esac
+	done
+}
+
+#################   LOGS MENU   ##########################
+logs_menu() {
+	option=0
+	until [ "$option" = "q" ]; do
+		write_header
+		write_header " L O G S "
+		echo -e "${NOC}\n"
+		echo -e "|  1  |  journalctl -xe       (recent system logs)"
+		echo -e "|  2  |  journalctl -f        (follow live)"
+		echo -e "|  3  |  journalctl -p err -b (errors since boot)"
+		echo -e "|  4  |  dmesg -T             (kernel ring buffer)"
+		echo -e "|  5  |  multitail /var/log/syslog /var/log/auth.log"
+		echo -e "|  6  |  lnav (log navigator)"
+		echo -e "|  7  |  tail -f /var/log/syslog"
+		echo -e "\n --------- </> ----------"
+		echo -e "|  0  |  Return ${NOC}"
+		echo -e "|  q  |${RED} Exit ${NOC}"
+		echo -e "\e[38;5;202m "
+		local option
+		read -r -p "  Enter your choice ${NOC} -> " option
+		echo -e "\n"
+		case $option in
+		1) clear; require_cmd journalctl "" && journalctl -xe ;;
+		2) clear; require_cmd journalctl "" && journalctl -f ;;
+		3) clear; require_cmd journalctl "" && journalctl -p err -b; pause ;;
+		4) clear; dmesg -T | less ;;
+		5) clear; require_cmd multitail "apt install multitail" && multitail /var/log/syslog /var/log/auth.log ;;
+		6) clear; require_cmd lnav "apt install lnav" && lnav ;;
+		7) clear; tail -f /var/log/syslog ;;
+		0|"") break ;;
+		q) clear; exit 0 ;;
+		*) echo -e "\e[38;5;202m  Please select valid value. ${NOC}"; pause ;;
+		esac
+	done
+}
+
+#################   NET DIAG MENU   ##########################
+netdiag_menu() {
+	option=0
+	until [ "$option" = "q" ]; do
+		write_header
+		write_header " N E T - D I A G "
+		echo -e "${NOC}\n"
+		echo -e "|  1  |  ss -tulpn        (listening sockets)"
+		echo -e "|  2  |  mtr <host>       (traceroute + ping)"
+		echo -e "|  3  |  dig <name>       (DNS lookup)"
+		echo -e "|  4  |  traceroute <host>"
+		echo -e "|  5  |  nmap localhost   (local open ports)"
+		echo -e "|  6  |  tcpdump on $(detect_iface)"
+		echo -e "|  7  |  ping -c 4 <host>"
+		echo -e "|  8  |  curl -I <url>    (HTTP head)"
+		echo -e "\n --------- </> ----------"
+		echo -e "|  0  |  Return ${NOC}"
+		echo -e "|  q  |${RED} Exit ${NOC}"
+		echo -e "\e[38;5;202m "
+		local option target
+		read -r -p "  Enter your choice ${NOC} -> " option
+		echo -e "\n"
+		case $option in
+		1) clear; require_cmd ss "apt install iproute2" && ss -tulpn; pause ;;
+		2) clear; require_cmd mtr "apt install mtr-tiny" || continue
+		   read -r -p "  Host: " target; [ -n "$target" ] && mtr "$target" ;;
+		3) clear; require_cmd dig "apt install dnsutils" || continue
+		   read -r -p "  Name: " target; [ -n "$target" ] && dig "$target"; pause ;;
+		4) clear; require_cmd traceroute "apt install traceroute" || continue
+		   read -r -p "  Host: " target; [ -n "$target" ] && traceroute "$target"; pause ;;
+		5) clear; require_cmd nmap "apt install nmap" && nmap localhost; pause ;;
+		6) clear; require_cmd tcpdump "apt install tcpdump" && tcpdump -i "$(detect_iface)" -n -c 50; pause ;;
+		7) clear; read -r -p "  Host: " target; [ -n "$target" ] && ping -c 4 "$target"; pause ;;
+		8) clear; read -r -p "  URL: " target; [ -n "$target" ] && curl -I "$target"; pause ;;
+		0|"") break ;;
+		q) clear; exit 0 ;;
+		*) echo -e "\e[38;5;202m  Please select valid value. ${NOC}"; pause ;;
+		esac
+	done
+}
+
+#################   SECURITY MENU   ##########################
+security_menu() {
+	option=0
+	until [ "$option" = "q" ]; do
+		write_header
+		write_header " S E C U R I T Y "
+		echo -e "${NOC}\n"
+		echo -e "|  1  |  fail2ban-client status"
+		echo -e "|  2  |  ufw status verbose"
+		echo -e "|  3  |  systemctl --failed       (failed services)"
+		echo -e "|  4  |  last -F                  (recent logins)"
+		echo -e "|  5  |  lastb -F                 (failed logins)"
+		echo -e "|  6  |  w                        (active sessions)"
+		echo -e "|  7  |  who -a"
+		echo -e "\n --------- </> ----------"
+		echo -e "|  0  |  Return ${NOC}"
+		echo -e "|  q  |${RED} Exit ${NOC}"
+		echo -e "\e[38;5;202m "
+		local option
+		read -r -p "  Enter your choice ${NOC} -> " option
+		echo -e "\n"
+		case $option in
+		1) clear; require_cmd fail2ban-client "apt install fail2ban" && fail2ban-client status; pause ;;
+		2) clear; require_cmd ufw "apt install ufw" && ufw status verbose; pause ;;
+		3) clear; systemctl --failed; pause ;;
+		4) clear; last -F | head -30; pause ;;
+		5) clear; lastb -F | head -30; pause ;;
+		6) clear; w; pause ;;
+		7) clear; who -a; pause ;;
+		0|"") break ;;
+		q) clear; exit 0 ;;
+		*) echo -e "\e[38;5;202m  Please select valid value. ${NOC}"; pause ;;
 		esac
 	done
 }
@@ -460,7 +572,7 @@ maj_system() {
 			;;
        00)     check_bashrc
 			;;
-		11)	$Bscripts/bashelper_del_path.sh
+		11)	remove_path
 #			show_info_Aide
 			;;
 		20)	$Bscripts/bashelper_fix_owner.sh
@@ -704,7 +816,11 @@ os_info() {
 	write_header " System information "
 	echo -e "\n\n"
 	echo -e " Operating system :$GREEN $(uname) ${NOC}"
-	[ -x $LSB ] && $LSB -a || echo " $LSB command is not insalled (set \$LSB variable)"
+	if [ -x "$LSB" ]; then
+		"$LSB" -a
+	else
+		echo " $LSB command is not installed (set \$LSB variable)"
+	fi
 	echo ""
         #	pause
 # host_info ()
@@ -712,7 +828,7 @@ os_info() {
         echo -e "\n Hostname :$GREEN $(hostname -s)${NOC}"
         echo -e " DNS domain :$GREEN $(hostname -d)${NOC}"
         echo -e " Fully qualified domain name :$GREEN $(hostname -f)${NOC}"
-        echo -e " Network address (IP) :$GREEN  $(hostname -i)${NOC}"
+        echo -e " Network address (IP) :$GREEN  $(hostname -I 2>/dev/null || hostname -i)${NOC}"
         echo -e " DNS name servers (DNS IP) :$GREEN ${dnsips}${NOC}"
        #       pause
 # meminfo ()
@@ -734,7 +850,7 @@ host_info() {
 	echo -e "\n\n Hostname :$GREEN $(hostname -s)${NOC}"
 	echo -e " DNS domain :$GREEN $(hostname -d)${NOC}"
 	echo -e " Fully qualified domain name :$GREEN $(hostname -f)${NOC}"
-	echo -e " Network address (IP) :$GREEN  $(hostname -i)${NOC}"
+	echo -e " Network address (IP) :$GREEN  $(hostname -I 2>/dev/null || hostname -i)${NOC}"
 	echo -e " DNS name servers (DNS IP) :$GREEN ${dnsips}${NOC}"
 	pause
 }
@@ -749,7 +865,9 @@ net_info() {
 #	} | whiptail --gauge "Veuillez patienter ... Scan en cours" 6 60 0
 	clear
 	write_header
-	devices=$(netstat -i | cut -d" " -f1 | egrep -v "^Kernel|Iface|lo")
+	# Prefer `ip` (iproute2) over deprecated `netstat`/`ifconfig`.
+	local devices
+	devices=$(ip -br link show 2>/dev/null | awk '{print $1}' | grep -v '^lo$')
 	write_header " Network information "
 	echo -e " \n\n"
 	echo -e "  Total network interfaces found :\e[38;5;11m $(wc -w <<<${devices}) ${NOC}"
@@ -762,12 +880,12 @@ net_info() {
 	echo -e "\e[38;5;8m---------------------------------------------------------------${NOC}"
 	echo -e "$GREEN Network routing ${NOC}"
 	echo -e "\e[38;5;8m---------------------------------------------------------------${NOC}"
-	netstat -nr
+	ip route
 	echo ""
 	echo -e "\e[38;5;8m---------------------------------------------------------------${NOC}"
 	echo -e "$GREEN Interface traffic information ${NOC}"
 	echo -e "\e[38;5;8m---------------------------------------------------------------${NOC}"
-	netstat -i
+	ip -s link
 	echo ""
 	pause
 }

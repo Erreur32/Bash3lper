@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 
-# Script menu
-source bashelper_header
-
-#Bash3lper="$(cd "$(dirname "$0")" && pwd)"
-Bscripts="$Bash3lper"
-
+# Script menu: list or edit helper scripts (sources edit helpers after header path fix).
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bashelper_edit-list.sh
+source "${SCRIPT_DIR}/bashelper_edit-list.sh"
 
 show_list_script (){
  clear
@@ -25,14 +23,14 @@ do
     case $opt in
         " List script")
         clear;
-          $Bscripts/list-script.sh
+          "${SCRIPT_DIR}/bashelper_list-script.sh"
             ;;
         " Edit script")
         clear;
           edit_script
            ;;
         " Update script")
-          list-script.sh
+          "${SCRIPT_DIR}/bashelper_list-script.sh"
             ;;
         *) clear ; break
            unset REPLY ;;

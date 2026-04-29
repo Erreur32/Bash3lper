@@ -9,17 +9,21 @@
 
 
 
-  Help Bash commands with somes monitoring tools.
+  Help Bash commands with some monitoring tools.
 
 
-How to use:
-    
-    $ git clone https://git.echosystem.fr/Erreur32/Bash3lper.git
-    $ cd /Bash3lper
-    $ ./bash3lper
+## How to use
 
- 
+```bash
+$ git clone https://git.echosystem.fr/Erreur32/Bash3lper.git
+$ cd Bash3lper
+$ chmod +x Bash3lper.sh bash3lper
+$ sudo ./bash3lper
+```
 
+The main entry point is `Bash3lper.sh` (root required). The `bash3lper` file is a small wrapper that calls `Bash3lper.sh` so the commands above match the project layout on case-sensitive systems.
+
+**Version:** 2.1.32
 
 
 ```
@@ -30,7 +34,7 @@ How to use:
         |  _ < / _` / __| '_ \ |__ <| | '_ \ / _ \ '__|
         | |_) | (_| \__ \ | | |___) | | |_) |  __/ |
         |____/ \__,_|___/_| |_|____/|_| .__/ \___|_|
-             Ｂａｓｈ３ｌｐｅｒ       | |  V0.32
+             Ｂａｓｈ３ｌｐｅｒ       | |  2.1.32
                                       |_|
 
 
@@ -60,8 +64,6 @@ How to use:
 
 
 ```
-
-Stats: https://l.echosystem.fr/Bash3lperStat
 
 
 ```

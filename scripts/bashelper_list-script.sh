@@ -7,7 +7,9 @@
 
 # Define variables
 LSB=/usr/bin/lsb_release
-source bashelper_header
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bashelper_header
+source "${SCRIPT_DIR}/bashelper_header"
 
 list_script (){
 clear
@@ -22,8 +24,8 @@ PS3="
   Use '${GREEN}Number${NOC}' to select a ${RED}Script${NOC} or '${YELLOW}0${NOC}' to ${YELLOW}Return ${NOC}: "
 #\\n  Or Edit the Scripts with : 'edit'"
 #if [[ "$REPLY" ==  edit  ]]; then break; edit_script ; fi
-#namescript="$Bscripts/"
-namescript="scripts/"
+# Absolute path so the menu works regardless of current working directory.
+namescript="${Bash3lper}/scripts/"
 #filename="${filename%.*}"
 select filename in $namescript*.sh
 do

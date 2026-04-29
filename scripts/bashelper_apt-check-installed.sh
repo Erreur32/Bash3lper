@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-source header
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bashelper_header
+source "${SCRIPT_DIR}/bashelper_header"
 
 
 check_package (){

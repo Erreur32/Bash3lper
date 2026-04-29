@@ -1,0 +1,153 @@
+# Security
+
+[← Back to index](INDEX.md)
+
+## fail2ban status
+
+> List active jails and banned IPs
+
+- **Status:** ✅ available
+- **Requires:** `fail2ban-client`
+- **Tags:** security,bans,ssh,intrusion
+- **Plugin:** `tools.d/07-security/10-fail2ban.sh`
+
+**Documentation**
+
+>   fail2ban scans logs and bans IPs that exceed configured rate of failed
+>   auth attempts. The CLI lets you inspect, ban or unban.
+
+**Examples**
+
+```bash
+  fail2ban-client status                # global summary
+  fail2ban-client status sshd           # one jail
+  fail2ban-client set sshd unbanip 1.2.3.4
+  fail2ban-client set sshd banip 1.2.3.4
+  fail2ban-client reload
+```
+
+---
+
+## ufw status
+
+> Uncomplicated firewall status (verbose)
+
+- **Status:** ❌ not installed (`apt install ufw`)
+- **Requires:** `ufw`
+- **Tags:** security,firewall,iptables
+- **Plugin:** `tools.d/07-security/20-ufw.sh`
+
+**Documentation**
+
+>   ufw is a friendly front-end to nftables/iptables. Verbose output shows
+>   default policies and per-rule counters.
+
+**Examples**
+
+```bash
+  ufw status verbose
+  ufw status numbered           # rule numbers, useful for `delete N`
+  ufw allow 22/tcp
+  ufw deny from 1.2.3.4
+  ufw delete N
+  ufw reload
+```
+
+---
+
+## Failed services
+
+> systemd units in failed state
+
+- **Status:** ✅ available
+- **Requires:** `systemctl`
+- **Tags:** systemd,services,health
+- **Plugin:** `tools.d/07-security/30-failed-services.sh`
+
+**Documentation**
+
+>   First thing to check after a reboot or strange behaviour.
+
+**Examples**
+
+```bash
+  systemctl --failed
+  systemctl status NAME
+  systemctl list-units --type=service --state=running
+  journalctl -u NAME --since today
+```
+
+---
+
+## Last logins
+
+> last -F (recent successful logins)
+
+- **Status:** ✅ available
+- **Requires:** `last`
+- **Tags:** security,users,audit
+- **Plugin:** `tools.d/07-security/40-last-logins.sh`
+
+**Documentation**
+
+>   Shows /var/log/wtmp. Use lastlog for one-line-per-user summary.
+
+**Examples**
+
+```bash
+  last -F | head -30
+  last -p now                   # currently logged in
+  last -p 2024-01-01            # who was logged in at that time
+  lastlog                       # latest per user
+```
+
+---
+
+## Failed logins
+
+> lastb -F (failed login attempts, root only)
+
+- **Status:** ✅ available
+- **Requires:** `lastb`
+- **Tags:** security,users,audit,intrusion
+- **Plugin:** `tools.d/07-security/50-failed-logins.sh`
+
+**Documentation**
+
+>   Reads /var/log/btmp; needs root. Pair with fail2ban for active defense.
+
+**Examples**
+
+```bash
+  lastb -F | head -30
+  lastb -p now                  # currently failing
+  lastb -i                      # show source IPs
+  awk '{print $3}' <(lastb) | sort | uniq -c | sort -rn | head
+```
+
+---
+
+## w
+
+> Active sessions and what each user is running
+
+- **Status:** ✅ available
+- **Requires:** `w`
+- **Tags:** users,sessions,activity
+- **Plugin:** `tools.d/07-security/60-w.sh`
+
+**Documentation**
+
+>   Combines `who` with the running command of each session and load avg.
+
+**Examples**
+
+```bash
+  w
+  w -h                          # no header (scriptable)
+  w -i                          # show IP instead of hostname
+  w USER                        # only one user
+```
+
+---
+

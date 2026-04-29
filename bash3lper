@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Bash3lper v2 entry point.
+#
+# Behaviour:
+#   bash3lper           → launch the new TUI (plugin-based, single-key)
+#   bash3lper --legacy  → launch the previous Bash3lper.sh menu
+#   bash3lper --dial    → launch the whiptail/dialog front-end
+#   bash3lper --help
+#   bash3lper --version
+
+set -u -o pipefail
+
+BASH3LPER_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export BASH3LPER_ROOT
+
+# shellcheck source=lib/colors.sh
+source "${BASH3LPER_ROOT}/lib/colors.sh"
+# shellcheck source=lib/system.sh
+source "${BASH3LPER_ROOT}/lib/system.sh"
+# shellcheck source=lib/config.sh
+source "${BASH3LPER_ROOT}/lib/config.sh"
+# shellcheck source=lib/ui.sh
+source "${BASH3LPER_ROOT}/lib/ui.sh"
+# shellcheck source=lib/plugin.sh
+source "${BASH3LPER_ROOT}/lib/plugin.sh"
+# shellcheck source=lib/menu.sh
+source "${BASH3LPER_ROOT}/lib/menu.sh"
+
+bash3lper_load_config
+bash3lper_init_config
+
+usage() {
+    cat <<EOF
+Bash3lper ${BASH3LPER_VERSION}
+
+Usage: bash3lper [OPTION] [COMMAND]
+  -h, --help        show this help
+  -v, --version     show version
+      --legacy      launch the v1 menu (Bash3lper.sh)
+      --dial        launch the dialog/whiptail front-end
+      --no-banner   skip the ASCII banner this run
+
+Commands:
+      docs          (re)generate Markdown docs in docs/tools/
+EOF
+}
+
+# Parse opts (only single forms since menus are single-key).
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -h|--help)    usage; exit 0 ;;
+        -v|--version) echo "Bash3lper ${BASH3LPER_VERSION}"; exit 0 ;;
+        --legacy)     exec "${BASH3LPER_ROOT}/Bash3lper.sh" ;;
+        --dial)       exec "${BASH3LPER_ROOT}/Bash3lper-dial.sh" ;;
+        --no-banner)  export BASH3LPER_NO_BANNER=1; shift ;;
+        docs)         # shellcheck source=lib/docs-gen.sh
+                      source "${BASH3LPER_ROOT}/lib/docs-gen.sh"
+                      docs_gen_all
+                      exit 0 ;;
+        *)            echo "Unknown option: $1" >&2; usage; exit 2 ;;
+    esac
+done
+
+if ! is_root; then
+    echo -e "${RED}Bash3lper currently requires root.${NOC}" >&2
+    echo -e "${DIM}Re-run with: sudo $0${NOC}" >&2
+    exit 1
+fi
+
+trap 'tput cnorm 2>/dev/null; clear; exit' SIGHUP SIGINT SIGTERM
+tput civis 2>/dev/null    # hide cursor for cleaner UI
+menu_categories
+tput cnorm 2>/dev/null

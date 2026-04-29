@@ -1,41 +1,12 @@
 #!/usr/bin/env bash
 
 LSB=/usr/bin/lsb_release
-Bash3lper="$(cd "$(dirname "$0")" && pwd)"
-Bscripts="scripts"
 
-####  Color definition
-GREEN="$(tput setaf 2)"
-PINK="$(tput setaf 5)"
-BLUE="$(tput setaf 6)"
-RED="$(tput setaf 1)"
-YELLOW="$(tput setaf 3)"
-ORANGE="\e[38;5;202m"
-ORANGE1="$(tput setaf 166)"
-GRIS="\e[38;5;8m"
-#GRIS="$(tput setaf 246)"
-NOC="$(tput sgr0)"
-
-# Quit
-pause_quit(){
-        echo -e "$(tput setaf 3)"
-        local message="$@"
-        [ -z "$message" ] && message=" Press [Enter] to quit..."
-        read -r -p "$message" readEnterKey ; exit 0
-        echo -e "$(tput sgr0)"
-        clear
-#       exit 0
-}
-# Return
-pause(){
-        echo -e "$(tput setaf 3)"
-        local message="$@"
-        [ -z "$message" ] && message=" Press [Enter] key to continue..."
-        read -r -p "$message" readEnterKey
-        echo -e "$(tput sgr0)"
-#        clear
-#       exit 0
-}
+# Source the shared header for colors, paths, write_header(), pause().
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bashelper_header
+source "${SCRIPT_DIR}/bashelper_header"
+Bscripts="${Bash3lper}/scripts"
 
 
 #
@@ -80,17 +51,9 @@ ESM_CREATED="october 2016"
 ESM_URL="https://gitlab.echosystem.fr/Erreur32/all-config/edit/master/Bash/Monitor32.sh"
 
 
-# Colors
-NC="\e[0m"
-RED="\e[31;40m"
-GREEN="\e[32;40m"
-YELLOW="\e[33;40m"
-WHITE="\e[37;40m"
-
-# Styles
-BOLD="\e[1m"
-RESET="\e[0m"
-WHITE_ON_GREY="\e[100;97m"
+# Colors / styles inherited from header. WHITE has no equivalent there;
+# keep a local alias mapped to NOC so the existing format strings still work.
+WHITE="${NOC}"
 
 
 # *************************************************************** #
@@ -247,7 +210,8 @@ memory()
 # Function : network
 network()
 {
-    INTERFACES=`/sbin/ifconfig |awk -F '[/  |: ]' '{print $1}' |sed -e '/^$/d'`
+    # Use iproute2 (ip) — `ifconfig` from net-tools is no longer installed by default.
+    INTERFACES=`ip -br link show | awk '{print $1}' | grep -v '^lo$'`
 
 
     echo
@@ -255,15 +219,15 @@ network()
 
     for INTERFACE in $INTERFACES
     do
-        IP_LAN=`/sbin/ip -f inet -o addr show ${INTERFACE} | cut -d\  -f 7 | cut -d/ -f 1`
+        IP_LAN=`ip -f inet -o addr show "${INTERFACE}" | awk '{print $4}' | cut -d/ -f1`
         echo -e "${GREEN}  IP LAN (${INTERFACE})\t ${WHITE}$IP_LAN"
     done
 
-    echo -e "${GREEN}  IP WAN\t ${WHITE}$IP_WAN"
+    echo -e "${GREEN}  IP WAN\t ${WHITE}${IP_WAN-}"
 }
 
-# Function : ping
-ping()
+# Function : ping (named do_ping to avoid masking the /bin/ping binary)
+do_ping()
 {
     echo
     makeTitle "Ping"
@@ -377,7 +341,7 @@ showAll()
     cpu
     memory
     network
-    ping
+    do_ping
     disk_space
     services
     hdd_temperatures
@@ -435,7 +399,7 @@ if [ $# -ge 1 ] ; then
             C) clear ;;
             s) system ;;
             n) network ;;
-            p) ping ;;
+            p) do_ping ;;
             c) cpu ;;
             m) memory ;;
             l) load_average ;;
@@ -454,7 +418,7 @@ if [ $# -ge 1 ] ; then
                   cpu) cpu ;;
                   memory) memory ;;
                   network) network ;;
-                  ping) ping ;;
+                  ping) do_ping ;;
                   disk) disk_space ;;
                   temperatures) hdd_temperatures; system_temperatures ;;
                   *) pause ;;

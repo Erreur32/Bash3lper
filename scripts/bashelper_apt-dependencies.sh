@@ -1,58 +1,75 @@
 #!/usr/bin/env bash
 
-source header
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bashelper_header
+source "${SCRIPT_DIR}/bashelper_header"
 
-show_install_dep (){
-write_header
-write_header " Installation package "
+# Curated package groups. Removed obsolete/inexistent packages from the
+# original list: netdiag, chkconfig, nscd, discuss, logtail, bar, libcurl4,
+# libpcre, ttylog (kept: ttyload). Duplicates merged.
 
-if (whiptail --title "Boite de dialogue Oui / Non" --yesno "Installation des dependances ?" 10 60) then
- echo -e "\n${GRIS} --------- </> ---------- ${NOC}\n"
- echo -e "\n ${ORANGE}nodejs - buid-essential - bar - fd \n"
- echo -e "   nload   apachetop sniffit  speedometer ttylog ttyload  iftop slurm nload nethogs net-tools iptraf netdiag vnstat "
- echo -e "   fd bat lnav build-essential  libcurl4 sqlite re2c  git  figlet dstat vnstat vnstati  atop htop  sysstat "
- echo -e "   multitail chkconfig at gcc nscd  collectl acct  logtail${NOC}"
- echo -e "\n${GRIS} --------- </> ---------- ${NOC}\n"
+PKG_MONITOR=(
+    htop atop bashtop btop glances ncdu sysstat dstat collectl
+    multitail lnav s-tui lm-sensors duf
+)
 
-# echo "[✔] Installation tool";
-#if [ -d "/usr/share/doc/" ] ;
-#then
+PKG_NETWORK=(
+    nload iftop nethogs bmon vnstat vnstati slurm iptraf-ng
+    speedometer ttyload net-tools iproute2 dnsutils mtr-tiny
+    traceroute nmap tcpdump
+)
 
-echo "[ ] Do you want to install Monitoring tools? [Y/n]:" ;
-read yesorno
-if [ $yesorno == Y ] ;
-then
-echo -e "\n${YELLOW}  APT ...   inprogress ${GRIS}"
-apt-get install nload apachetop sniffit  speedometer ttylog ttyload  iftop slurm nload nethogs net-tools iptraf netdiag 
-apt_install_all
-else
- pause
-# exit
-fi
+PKG_BUILD=(
+    build-essential gcc git sqlite3 re2c
+)
 
-# curl -sL https://deb.nodesource.com/setup_10.x | bash -
-# apt-get install -y nodejs
-# echo -e " ${GREEN}  ALL  OK${NOC}"
- else
-      echo "   ...bye"
-apt_install_all
- fi
-pause 
-#"Press [Enter] to Continue ..."
+PKG_UTILS=(
+    fd-find bat figlet at acct dialog whiptail jq curl wget
+)
+
+PKG_SECURITY=(
+    fail2ban ufw lsof
+)
+
+confirm() {
+    # $1 = prompt, default No
+    local reply
+    read -r -p "  $1 [y/N]: " reply
+    [ "${reply:-}" = "y" ] || [ "${reply:-}" = "Y" ]
 }
 
-apt_install_all (){
-echo "[ ] Do you want to install All packages required? [Y/n]:" ;
-read yesorno
-if [ $yesorno == "Y" ] ;
-then
-echo -e "\n${YELLOW}  APT ...   inprogress ${GRIS}"
-apt-get install nload apachetop sniffit  speedometer ttylog ttyload  iftop slurm nload nethogs net-tools iptraf netdiag vnstat fd bat lnav build-essential  libcurl4 sqlite re2c  git  figlet dstat vnstat vnstati  atop htop sysstat multitail chkconfig at gcc nscd  collectl acct  logtail discuss fd bat lnav build-essential  libcurl4  libpcre
-else
- pause
-# exit
-fi
+apt_install() {
+    # Install a list of packages. Logs but does not abort on a missing one.
+    echo -e "\n${YELLOW}  APT install: ${GRIS}$* ${NOC}\n"
+    apt-get install -y "$@"
+}
 
+show_install_dep(){
+    write_header
+    write_header " Installation package "
+
+    echo -e "\n${GRIS} --------- </> ---------- ${NOC}"
+    echo -e "${ORANGE}  Monitoring${NOC}  : ${PKG_MONITOR[*]}"
+    echo -e "${ORANGE}  Network   ${NOC}  : ${PKG_NETWORK[*]}"
+    echo -e "${ORANGE}  Build     ${NOC}  : ${PKG_BUILD[*]}"
+    echo -e "${ORANGE}  Utils     ${NOC}  : ${PKG_UTILS[*]}"
+    echo -e "${ORANGE}  Security  ${NOC}  : ${PKG_SECURITY[*]}"
+    echo -e "${GRIS} --------- </> ---------- ${NOC}\n"
+
+    if ! confirm "Proceed with apt-get install?"; then
+        echo "   ...bye"
+        pause
+        return 0
+    fi
+
+    confirm "Install Monitoring group?" && apt_install "${PKG_MONITOR[@]}"
+    confirm "Install Network group?"    && apt_install "${PKG_NETWORK[@]}"
+    confirm "Install Build group?"      && apt_install "${PKG_BUILD[@]}"
+    confirm "Install Utils group?"      && apt_install "${PKG_UTILS[@]}"
+    confirm "Install Security group?"   && apt_install "${PKG_SECURITY[@]}"
+
+    echo -e "\n${GREEN}  Done.${NOC}"
+    pause
 }
 
 show_install_dep

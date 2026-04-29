@@ -61,7 +61,7 @@ write_header() {
         tput cup 7 52
         # Set a foreground colour using ANSI escape
         tput setaf 3
-        echo " V0.32"
+        echo " 2.1.32"
         tput sgr0
         # Set reverse video mode
         tput cup 11 12
@@ -132,7 +132,7 @@ repository_clone() {
 	# $1 PATH_DEST
 	# $2 Name Program
 	# $3 GitHub
-	$GIT clone git://github.com/$3.git $1/$2
+	$GIT clone "https://github.com/$3.git" "$1/$2"
 }
 
 repository_install() {

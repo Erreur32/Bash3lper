@@ -46,7 +46,7 @@ show_help(){
 }
 
 show_info_script(){
-        dialog --colors --backtitle "Bash3lper // Help Linux Shell Script // by  Erreur32" --title "Info Script  dialog"  --msgbox "Info Bash3lper Script: \n Test : All Good !   \n You are running on latest script  \n Version : 0.32 \n Check also  show_help" 15 60
+        dialog --colors --backtitle "Bash3lper // Help Linux Shell Script // by  Erreur32" --title "Info Script  dialog"  --msgbox "Info Bash3lper Script: \n Test : All Good !   \n You are running on latest script  \n Version : 2.1.32 \n Check also  show_help" 15 60
 #        echo -e "Info Bash3lper Script: \n Test : All Good !   \n You are running on  $(hostname -f) \n Version : 0.32 \n Check also"  show_help
 #        display_output 25 60 "Info Script"
 }
@@ -81,8 +81,14 @@ show_net_info(){
 
 show_stat_info(){
 #        cat /etc/motd >$OUTPUT
-	scripts/Monitor321.sh  -s -e -l -d  >$OUTPUT
+	DIAL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+	"${DIAL_DIR}/scripts/bashelper_Monitor32.sh" -s -e -l -d > "$OUTPUT"
         display_output 40 160 "Stat Info"
+}
+
+show_user_info(){
+        user_info who > "$OUTPUT"
+        display_output 20 80 "User Info"
 }
 
 # System info
@@ -196,9 +202,8 @@ Stat "Stats system" \
 User "Show some user info" \
 Hack "redhawk ..." \
 Nano "Start Nano (text editor)" \
-Clock32 "Clock on Screen" \
+Clock32 "Clock on Screen (ctrl+c to exit)" \
 Date/time "Displays date and time" \
-Clock32 "Clock on Screen ctrl+c to exit" \
 Info "Info Bash3lper script"  2>"${INPUT}"
 
 #--msgbox "This is an entirely open source software." 10 30

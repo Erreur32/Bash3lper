@@ -5,24 +5,46 @@
 
 LSB=/usr/bin/lsb_release
 
-readonly PROGNAME=$(basename $0)
-readonly PROGDIR=$(readlink -m $(dirname $0))
+# The header is reachable from two locations: the project root (./header) and
+# scripts/bashelper_header (a symlink). Resolve the project root either way:
+# if Bash3lper.sh sits next to us we are at the root, otherwise look one level up.
+BASH3LPER_HEADER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -f "${BASH3LPER_HEADER_DIR}/Bash3lper.sh" ]; then
+    _bash3lper_root="${BASH3LPER_HEADER_DIR}"
+else
+    _bash3lper_root="$(cd "${BASH3LPER_HEADER_DIR}/.." && pwd)"
+fi
+# Don't clobber the variable if the caller already set it.
+: "${Bash3lper:=${_bash3lper_root}}"
+unset _bash3lper_root
+BASH3LPER_VERSION="2.1.32"
+
+readonly PROGNAME=$(basename "$0")
+readonly PROGDIR=$(readlink -m "$(dirname "$0")")
 readonly ARGS="$@"
 
-Bash3lper="$(cd "$(dirname "$0")" && pwd)"
 # Bscripts="scripts"
 
-####  Color definition
-GREEN="$(tput setaf 2)"
-PINK="$(tput setaf 5)"
-BLUE="$(tput setaf 6)"
-RED="$(tput setaf 1)"
-YELLOW="$(tput setaf 3)"
+# Color definitions — single source of truth. Other scripts/modules should
+# `source` this file rather than redefining their own colors.
+if [ -t 1 ] && command -v tput >/dev/null 2>&1; then
+    GREEN="$(tput setaf 2)"
+    PINK="$(tput setaf 5)"
+    BLUE="$(tput setaf 6)"
+    RED="$(tput setaf 1)"
+    YELLOW="$(tput setaf 3)"
+    ORANGE1="$(tput setaf 166)"
+    BOLD="$(tput bold)"
+    NOC="$(tput sgr0)"
+else
+    GREEN=""; PINK=""; BLUE=""; RED=""; YELLOW=""; ORANGE1=""; BOLD=""; NOC=""
+fi
 ORANGE="\e[38;5;202m"
-ORANGE1="$(tput setaf 166)"
 GRIS="\e[38;5;8m"
-#GRIS="$(tput setaf 246)"
-NOC="$(tput sgr0)"
+NC="${NOC}"
+RESET="${NOC}"
+WHITE_ON_GREY="\e[100;97m"
+export GREEN PINK BLUE RED YELLOW ORANGE ORANGE1 GRIS NOC NC RESET BOLD WHITE_ON_GREY
 
 pause_quit(){
         echo -e "$(tput setaf 3)"
@@ -44,6 +66,32 @@ pause(){
 #       exit 0
 }
 
+
+# Detect the active network interface.
+# Prefers the iface used by the default route (via `ip route get`), falls back
+# to the first non-loopback iface, and finally to "eth0". The result can be
+# overridden by exporting BASH3LPER_IFACE before launching.
+detect_iface(){
+    if [ -n "${BASH3LPER_IFACE-}" ]; then
+        echo "${BASH3LPER_IFACE}"
+        return 0
+    fi
+    local iface
+    iface=$(ip route get 1.1.1.1 2>/dev/null | awk '{for (i=1;i<=NF;i++) if ($i=="dev") {print $(i+1); exit}}')
+    if [ -z "$iface" ]; then
+        iface=$(ip -br link show 2>/dev/null | awk '$1 != "lo" {print $1; exit}')
+    fi
+    echo "${iface:-eth0}"
+}
+
+# Prompt the user to confirm or override the detected interface.
+# Echoes the chosen interface name on stdout.
+pick_iface(){
+    local default chosen
+    default=$(detect_iface)
+    read -r -p "  Network interface [${default}]: " chosen
+    echo "${chosen:-$default}"
+}
 
 ## Header ascii
 write_header_acsii(){
@@ -77,16 +125,14 @@ tput sgr0
 tput cup 7 42
 # Set a foreground colour using ANSI escape
 tput setaf 3
-echo " V0.32"
+echo " ${BASH3LPER_VERSION}"
 tput sgr0
 # Set reverse video mode
 tput cup 11 9
 tput rev
 echo -e "${h}"
-tput sgr0
+	tput sgr0
 # rc   revenir position initial
 #tput rc
 #tput cup 13 16
 }
-
-write_header
