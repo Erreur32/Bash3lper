@@ -4,16 +4,17 @@ _Generated automatically from `tools.d/` on 2026-04-29._
 
 | Category | Tools |
 |----------|-------|
-| [system](system.md) | 7 |
-| [monitoring](monitoring.md) | 7 |
-| [network](network.md) | 8 |
-| [netdiag](netdiag.md) | 8 |
-| [disk](disk.md) | 5 |
-| [logs](logs.md) | 7 |
-| [security](security.md) | 6 |
-| [packages](packages.md) | 5 |
-| [cron](cron.md) | 1 |
-| [misc](misc.md) | 4 |
+| [System](system.md) | 7 |
+| [Monitoring](monitoring.md) | 7 |
+| [Network](network.md) | 8 |
+| [Network diag](netdiag.md) | 8 |
+| [Disk](disk.md) | 5 |
+| [Logs](logs.md) | 7 |
+| [Security](security.md) | 6 |
+| [Packages](packages.md) | 5 |
+| [Cron](cron.md) | 1 |
+| [File managers](files.md) | 6 |
+| [Misc](misc.md) | 6 |
 
 ## Quick search
 
@@ -25,8 +26,8 @@ _Generated automatically from `tools.d/` on 2026-04-29._
 - **[Last logins](system.md#last-logins)** — Recent login history from /var/log/wtmp  _<sub>system,users,security,audit</sub>_
 - **[Monitor32 -a](system.md#monitor32--a)** — Bash3lper consolidated dashboard (system+net+disk+services)  _<sub>system,info,dashboard,bundled</sub>_
 - **[htop](monitoring.md#htop)** — Interactive process viewer (de-facto top replacement)  _<sub>cpu,memory,interactive,classic</sub>_
-- **[btop](monitoring.md#btop)** — Modern resource monitor (CPU/RAM/disk/net/proc) — bashtop successor  _<sub>cpu,memory,disk,network,interactive</sub>_
-- **[bashtop](monitoring.md#bashtop)** — Pure-bash resource monitor (legacy — prefer btop)  _<sub>cpu,memory,interactive,bash</sub>_
+- **[btop](monitoring.md#btop)** — Modern resource monitor (CPU/RAM/disk/net/proc) — C++ successor of bpytop  _<sub>cpu,memory,disk,network,interactive</sub>_
+- **[bpytop](monitoring.md#bpytop)** — Python predecessor of btop (same UI, lighter dependency)  _<sub>cpu,memory,disk,network,interactive,python</sub>_
 - **[Glances](monitoring.md#glances)** — Cross-platform Python monitor (CPU/mem/disk/net/sensors/docker)  _<sub>cpu,memory,network,disk,sensors,interactive,web</sub>_
 - **[gtop](monitoring.md#gtop)** — Graphical (charts) terminal monitor (Node.js)  _<sub>cpu,memory,disk,network,interactive,nodejs</sub>_
 - **[vtop](monitoring.md#vtop)** — Activity Monitor for the terminal (Node.js)  _<sub>cpu,memory,interactive,nodejs</sub>_
@@ -71,7 +72,15 @@ _Generated automatically from `tools.d/` on 2026-04-29._
 - **[dpkg list](packages.md#dpkg-list)** — All installed packages (paged)  _<sub>packages,dpkg,debian,inventory</sub>_
 - **[updatedb](packages.md#updatedb)** — Refresh the locate database  _<sub>packages,locate,index</sub>_
 - **[All user crontabs](cron.md#all-user-crontabs)** — Crontab of every login user (UID >= 1000)  _<sub>cron,scheduling,audit</sub>_
+- **[Midnight Commander](files.md#midnight-commander)** — Two-pane orthodox file manager with built-in editor and shell  _<sub>files,manager,interactive,classic,ftp,sftp</sub>_
+- **[nnn](files.md#nnn)** — Tiny, blazing-fast vim-keys file manager  _<sub>files,manager,interactive,minimal,vim</sub>_
+- **[ranger](files.md#ranger)** — Three-pane vim-keys file manager with previews (Python)  _<sub>files,manager,interactive,vim,preview,python</sub>_
+- **[lf](files.md#lf)** — Ranger-like file manager in Go (single binary, fast)  _<sub>files,manager,interactive,vim,preview,go</sub>_
+- **[yazi](files.md#yazi)** — Modern Rust file manager with image preview & async I/O  _<sub>files,manager,interactive,vim,preview,rust,async</sub>_
+- **[broot](files.md#broot)** — Tree-based fuzzy navigator with preview (Rust)  _<sub>files,manager,fuzzy,tree,rust,interactive</sub>_
 - **[tty-clock](misc.md#tty-clock)** — Big ASCII clock  _<sub>fun,clock</sub>_
-- **[Fix Bash3lper permissions](misc.md#fix-bash3lper-permissions)** — Reset ownership and rwX perms of the project tree  _<sub>permissions,maintenance</sub>_
+- **[Fix Bash3lper perm.](misc.md#fix-bash3lper-perm)** — Reset ownership and rwX perms of the project tree  _<sub>permissions,maintenance</sub>_
 - **[Add to .bashrc](misc.md#add-to-bashrc)** — Add bash3lper alias and PATH entry to ~/.bashrc  _<sub>install,shell,bashrc</sub>_
 - **[Remove from .bashrc](misc.md#remove-from-bashrc)** — Strip bash3lper-related lines from ~/.bashrc (with backup)  _<sub>install,shell,bashrc,uninstall</sub>_
+- **[figlet](misc.md#figlet)** — ASCII-art text rendering with 460+ fonts (and optional lolcat)  _<sub>fun,ascii,banner,text,figlet,lolcat</sub>_
+- **[lolcat](misc.md#lolcat)** — Rainbow-color any input. Pipe stdin through it for instant joy.  _<sub>fun,color,rainbow,pipe</sub>_

@@ -1,4 +1,4 @@
-# Netdiag
+# Network diag
 
 [← Back to index](INDEX.md)
 

@@ -37,7 +37,7 @@
 
 ## btop
 
-> Modern resource monitor (CPU/RAM/disk/net/proc) — bashtop successor
+> Modern resource monitor (CPU/RAM/disk/net/proc) — C++ successor of bpytop
 
 - **Status:** ✅ available
 - **Requires:** `btop`
@@ -46,7 +46,8 @@
 
 **Documentation**
 
->   Full-screen TUI monitor with mouse support, themes and graphs.
+>   Full-screen TUI monitor with mouse support, themes and graphs. Same author
+>   as bashtop and bpytop; this is the latest, fastest reimplementation in C++.
 > 
 >   Keys:    Esc  menu       q   quit       + -  tree depth
 >            f    filter     t   tree       e    expand process
@@ -63,24 +64,29 @@
 
 ---
 
-## bashtop
+## bpytop
 
-> Pure-bash resource monitor (legacy — prefer btop)
+> Python predecessor of btop (same UI, lighter dependency)
 
-- **Status:** ❌ not installed (`apt install bashtop`)
-- **Requires:** `bashtop`
-- **Tags:** cpu,memory,interactive,bash
-- **Plugin:** `tools.d/02-monitoring/30-bashtop.sh`
+- **Status:** ✅ available
+- **Requires:** `bpytop`
+- **Tags:** cpu,memory,disk,network,interactive,python
+- **Plugin:** `tools.d/02-monitoring/30-bpytop.sh`
 
 **Documentation**
 
->   Bash implementation of the same UI now reimplemented in C++ as btop.
->   Slower than btop but available where btop isn't yet packaged.
+>   Python rewrite of bashtop, by the same author as btop. Slightly slower
+>   than C++ btop but doesn't need a recent libstdc++ — useful when btop is
+>   not yet packaged on the target distro.
+> 
+>   Keys: same as btop (Esc menu · q quit · f filter · p/m sort by cpu/mem).
 
 **Examples**
 
 ```bash
-  bashtop
+  bpytop
+  bpytop --debug                # write debug log to ~/.config/bpytop/error.log
+  bpytop --low-color            # for 256-color limited terminals
 ```
 
 ---
