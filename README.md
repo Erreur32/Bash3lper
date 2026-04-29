@@ -36,6 +36,42 @@ in-app **Misc → Add to .bashrc** action (or run the plugin directly:
 | `./bash3lper docs`      | (Re)generate Markdown docs in `docs/tools/`         |
 | `./bash3lper --version` | Print current version                               |
 
+## What it looks like
+
+```
+         ____            _     ____  _
+        |  _ \          | |   |___ \| |
+        | |_) | __ _ ___| |__   __) | |_ __   ___ _ __
+        |  _ < / _` / __| '_ \ |__ <| | '_ \ / _ \ '__|
+        | |_) | (_| \__ \ | | |___) | | |_) |  __/ |
+        |____/ \__,_|___/_| |_|____/|_| .__/ \___|_|
+                                      | |
+                                      |_|
+
+  Bash3lper 2.3.0
+
+  M A I N - M E N U
+
+  Categories
+  > [s]  System
+    [m]  Monitoring
+    [n]  Network
+    [e]  Network diag
+    [k]  Disk
+    [l]  Logs
+    [c]  Security
+    [p]  Packages
+    [r]  Cron
+    [f]  File managers
+    [M]  Misc
+
+  [Up/Dn] navigate  [Enter] select  [letter] hotkey
+  [/] search  [d] dialog  [+] install  [i] info  [?] help  [q] quit
+  [ROOT] 2026-04-29 18:16:58
+
+  >
+```
+
 ## Global hotkeys (main menu)
 
 | Key             | Action                                  |
