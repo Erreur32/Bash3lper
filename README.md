@@ -11,8 +11,7 @@
 Linux server toolbox — a single-key TUI that wraps the system and monitoring
 commands you actually use, with on-demand install for anything missing.
 
-Version is read from the [`VERSION`](VERSION) file (single source of truth).
-
+ 
 ## Install / run
 
 ```bash
