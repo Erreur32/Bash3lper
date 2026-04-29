@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # system.sh — host/runtime helpers.
 
-BASH3LPER_VERSION="2.2.0"
-
 # Project root: the directory containing this file's parent (lib/..).
 BASH3LPER_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASH3LPER_ROOT="$(cd "${BASH3LPER_LIB_DIR}/.." && pwd)"
-export BASH3LPER_VERSION BASH3LPER_ROOT BASH3LPER_LIB_DIR
+
+# shellcheck source=lib/version.sh
+source "${BASH3LPER_LIB_DIR}/version.sh"
+
+export BASH3LPER_ROOT BASH3LPER_LIB_DIR
 
 is_root() { [ "${EUID:-$(id -u)}" -eq 0 ]; }
 

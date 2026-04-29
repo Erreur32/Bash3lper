@@ -3,7 +3,7 @@
 # Header
 #
 
-LSB=/usr/bin/lsb_release
+LSB="$(command -v lsb_release 2>/dev/null || echo /usr/bin/lsb_release)"
 
 # The header is reachable from two locations: the project root (./header) and
 # scripts/bashelper_header (a symlink). Resolve the project root either way:
@@ -16,8 +16,11 @@ else
 fi
 # Don't clobber the variable if the caller already set it.
 : "${Bash3lper:=${_bash3lper_root}}"
+
+# Load BASH3LPER_VERSION from the project's VERSION file (single source of truth).
+# shellcheck source=lib/version.sh
+source "${_bash3lper_root}/lib/version.sh"
 unset _bash3lper_root
-BASH3LPER_VERSION="2.1.32"
 
 readonly PROGNAME=$(basename "$0")
 readonly PROGDIR=$(readlink -m "$(dirname "$0")")

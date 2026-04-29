@@ -23,6 +23,12 @@ trap "rm $OUTPUT; rm $INPUT; exit" SIGHUP SIGINT SIGTERM
 GREEN="\e[38;5;2m"
 NOC=$(tput sgr0)
 
+# Load BASH3LPER_VERSION from the VERSION file (single source of truth).
+_bash3lper_dial_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/version.sh
+source "${_bash3lper_dial_root}/lib/version.sh"
+unset _bash3lper_dial_root
+
 #
 # Purpose - display output using msgbox
 #  $1 -> set msgbox height
@@ -36,7 +42,7 @@ display_output(){
 	dialog --colors --backtitle "Bash3lper // Help Linux Shell Script // by  Erreur32" --title "${t}" --clear --msgbox "$(<$OUTPUT)" ${h} ${w}
 }
 
-LSB=/usr/bin/lsb_release
+LSB="$(command -v lsb_release 2>/dev/null || echo /usr/bin/lsb_release)"
 
 # Purpose - display current helpscript  listing
 #
@@ -46,7 +52,7 @@ show_help(){
 }
 
 show_info_script(){
-        dialog --colors --backtitle "Bash3lper // Help Linux Shell Script // by  Erreur32" --title "Info Script  dialog"  --msgbox "Info Bash3lper Script: \n Test : All Good !   \n You are running on latest script  \n Version : 2.1.32 \n Check also  show_help" 15 60
+        dialog --colors --backtitle "Bash3lper // Help Linux Shell Script // by  Erreur32" --title "Info Script  dialog"  --msgbox "Info Bash3lper Script: \n Test : All Good !   \n You are running on latest script  \n Version : ${BASH3LPER_VERSION} \n Check also  show_help" 15 60
 #        echo -e "Info Bash3lper Script: \n Test : All Good !   \n You are running on  $(hostname -f) \n Version : 0.32 \n Check also"  show_help
 #        display_output 25 60 "Info Script"
 }

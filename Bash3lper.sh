@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 
 # Bash3lper.sh - Linux server tools
-# Date: 2.2.2020
 # Author : Erreur32
 #  - inspired by grabsysinfo.sh from Vivek Gite
-version="2.1.32"
-# echo -e "\n Bash3lper Version: $version"
+# Version is read from the VERSION file via header/lib/version.sh.
 
 # Define variables
-LSB=/usr/bin/lsb_release
+LSB="$(command -v lsb_release 2>/dev/null || echo /usr/bin/lsb_release)"
 
 readonly PROGNAME=$(basename $0)
 readonly PROGDIR=$(readlink -m $(dirname $0))

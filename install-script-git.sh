@@ -10,6 +10,10 @@ readonly ARGS="$@"
 
 PATH_DEST="$PROGDIR/source"
 
+# Load BASH3LPER_VERSION from the VERSION file (single source of truth).
+# shellcheck source=lib/version.sh
+source "${PROGDIR}/lib/version.sh"
+
 NAME_PROGRAM="
 Arachni/arachni
 scrapy/dirbot
@@ -61,7 +65,7 @@ write_header() {
         tput cup 7 52
         # Set a foreground colour using ANSI escape
         tput setaf 3
-        echo " 2.1.32"
+        echo " ${BASH3LPER_VERSION}"
         tput sgr0
         # Set reverse video mode
         tput cup 11 12
