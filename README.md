@@ -32,7 +32,6 @@ in-app **Misc → Add to .bashrc** action (or run the plugin directly:
 | `./bash3lper`           | New plugin-based TUI (default)                      |
 | `./bash3lper --legacy`  | Legacy text menu (`Bash3lper.sh`)                   |
 | `./bash3lper --dial`    | `dialog`/`whiptail` front-end (`Bash3lper-dial.sh`) |
-| `./bash3lper docs`      | (Re)generate Markdown docs in `docs/tools/`         |
 | `./bash3lper --version` | Print current version                               |
 
 ## What it looks like
@@ -106,7 +105,7 @@ Hotkeys are computed deterministically and shown in `[ ]`.
 > uppercase — that's why `Misc` lands on uppercase `M` (lowercase `m`,
 > `i`, `s`, `c` are all already taken by other entries or reserved keys).
 
-> 📚 **[docs/tools/INDEX.md](docs/tools/INDEX.md)** — auto-generated catalog of every tool with full descriptions, tags, and examples (run `./bash3lper docs` to refresh).
+> 📚 **[docs/tools/INDEX.md](docs/tools/INDEX.md)** — auto-generated catalog of every tool with full descriptions, tags, and examples.
 
 ## Tools by category
 
@@ -115,7 +114,6 @@ Source lives in [`tools.d/<NN>-<category>/`](tools.d/) — drop a new
 `*.sh` file there with the metadata header and it shows up automatically.
 
 > 📚 Full per-tool documentation (auto-generated): **[docs/tools/INDEX.md](docs/tools/INDEX.md)**
-> Regenerate with `./bash3lper docs`.
 
 ### `[s]` System — `tools.d/01-system/`
 
@@ -282,6 +280,8 @@ Source lives in [`tools.d/<NN>-<category>/`](tools.d/) — drop a new
 ├── tools.d/                 # plugins, one .sh per tool, organized by NN-category
 ├── scripts/                 # legacy helpers still wired into Bash3lper.sh
 ├── docs/tools/              # auto-generated tool documentation
+├── .githooks/pre-commit     # auto-regenerates docs/tools/ when tools.d/ changes
+                             #   enable once: git config core.hooksPath .githooks
 ├── figlet-fonts/            # bundled figlet fonts (~430 .flf)
 └── _orphans/                # quarantined scripts pending review (see _orphans/README.md)
 ```

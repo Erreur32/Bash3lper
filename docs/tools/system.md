@@ -4,17 +4,20 @@
 
 ## OS info
 
-> Kernel, distro release, hardware platform
+> Kernel, distro release, hardware platform, CPU, virt
 
 - **Status:** ✅ available
 - **Requires:** `uname`
-- **Tags:** system,info,kernel
+- **Tags:** system,info,kernel,cpu,distro
 - **Plugin:** `tools.d/01-system/10-osinfo.sh`
 
 **Documentation**
 
->   Show OS, kernel, distribution release info. Combines `uname -a` and
->   `lsb_release -a` (or /etc/os-release fallback).
+>   Pretty grouped report:
+>     • Kernel        — uname -a / -r / -m
+>     • Distribution  — /etc/os-release (or lsb_release fallback)
+>     • Hardware      — CPU model, cores, arch, virtualization
+>   Honors NO_COLOR=1.
 
 **Examples**
 
@@ -23,6 +26,8 @@
   uname -r              # kernel version only
   lsb_release -a        # distro release info (Debian/Ubuntu)
   cat /etc/os-release   # systemd-style release info
+  lscpu                 # full CPU details
+  systemd-detect-virt   # vm/container hypervisor
 ```
 
 ---
@@ -38,8 +43,10 @@
 
 **Documentation**
 
->   `uptime` shows current time, system uptime, number of users and the
->   1/5/15 min load averages. Run `uptime -p` for a humanized form.
+>   Grouped report:
+>     • Boot      — boot timestamp, pretty uptime
+>     • Load      — 1/5/15 min averages, color-coded against #CPU
+>     • Sessions  — quick session count from `who`
 
 **Examples**
 
@@ -54,7 +61,7 @@
 
 ## Hostname & DNS
 
-> Local name, FQDN, IPs, DNS servers
+> Local name, FQDN, IPs, DNS servers, default route
 
 - **Status:** ✅ available
 - **Requires:** `hostname`
@@ -63,16 +70,21 @@
 
 **Documentation**
 
->   Shows short and fully qualified hostname, all bound IPv4 addresses, and
->   nameservers from /etc/resolv.conf.
+>   Grouped report:
+>     • Identity   — short / FQDN / domain
+>     • Addresses  — IPv4 + IPv6 per interface (ip -br)
+>     • DNS        — nameservers (/etc/resolv.conf or resolvectl)
+>     • Gateway    — default route + public IP (best-effort)
 
 **Examples**
 
 ```bash
-  hostname -s           # short name
-  hostname -f           # FQDN
-  hostname -I           # all IPs (preferred over -i which can return 127.0.1.1)
-  resolvectl status     # systemd-resolved status
+  hostname -s
+  hostname -f
+  hostname -I
+  resolvectl status
+  ip -br addr
+  ip route show default
 ```
 
 ---
@@ -88,15 +100,17 @@
 
 **Documentation**
 
->   Shows free/used/buff/cached RAM and swap, plus the 5 heaviest processes
->   sorted by RSS via `ps`.
+>   Grouped report:
+>     • RAM     — total/used/free/buff/cached + usage bar
+>     • Swap    — total/used/free + usage bar
+>     • Top 5   — heaviest processes by RSS
 
 **Examples**
 
 ```bash
-  free -h               # human-readable
-  free -m -s 2          # refresh every 2 s in MiB
-  vmstat 1 5            # 5 samples of vm stats, 1 s apart
+  free -h
+  free -m -s 2
+  vmstat 1 5
   ps aux --sort=-%mem | head
 ```
 
@@ -104,7 +118,7 @@
 
 ## Who is online
 
-> Currently logged-in users (TTY, login time, source)
+> Currently logged-in users (TTY, login time, source, idle, cmd)
 
 - **Status:** ✅ available
 - **Requires:** `who`
@@ -113,8 +127,8 @@
 
 **Documentation**
 
->   `who` lists active sessions; add -H for headers, -a for everything,
->   -b for last boot, -r for runlevel.
+>   Combines `who -H` (TTY, login time, source IP) with `w` (idle + current
+>   command) into a single colorized table.
 
 **Examples**
 
@@ -122,13 +136,14 @@
   who -H                # with column headers
   who -a                # everything (including boot time)
   w                     # who + what each user is doing
+  loginctl list-sessions
 ```
 
 ---
 
 ## Last logins
 
-> Recent login history from /var/log/wtmp
+> Recent login history from /var/log/wtmp + reboots + bad attempts
 
 - **Status:** ✅ available
 - **Requires:** `last`
@@ -137,16 +152,19 @@
 
 **Documentation**
 
->   Reads /var/log/wtmp and prints recent successful logins. Use -F to print
->   full timestamps and -n N to limit count.
+>   Grouped report:
+>     • Logins   — last 20 successful sessions (from /var/log/wtmp)
+>     • Reboots  — last 5 boots
+>     • Failed   — last 10 failed attempts (lastb, needs root)
+>   Override count with BASH3LPER_LAST_N (default 20).
 
 **Examples**
 
 ```bash
   last -F | head -30
-  last reboot           # only system reboots
-  last -x               # include shutdown/runlevel events
-  lastb -F              # FAILED login attempts (need root)
+  last reboot
+  last -x
+  lastb -F                # needs root
 ```
 
 ---

@@ -2,28 +2,93 @@
 
 [← Back to index](INDEX.md)
 
-## All user crontabs
+## All crontabs & timers
 
-> Crontab of every login user (UID >= 1000)
+> User crontabs, /etc/cron.{d,hourly,daily,...}, anacron, systemd timers
 
 - **Status:** ✅ available
 - **Requires:** `crontab`
-- **Tags:** cron,scheduling,audit
+- **Tags:** cron,scheduling,timers,audit,systemd
 - **Plugin:** `tools.d/09-cron/10-show-all.sh`
 
 **Documentation**
 
->   Iterates through /etc/passwd and dumps each non-empty crontab. Skips
->   system accounts and nologin/false shells.
+>   Grouped report — every scheduled job source on the box:
+>     • User crontabs    — every login user (UID ≥ 1000) with a non-empty
+>                          crontab; root crontab too if present
+>     • System crontab   — /etc/crontab
+>     • Drop-ins         — /etc/cron.d/*
+>     • Periodic dirs    — /etc/cron.{hourly,daily,weekly,monthly}/
+>     • Anacron          — /etc/anacrontab (if installed)
+>     • systemd timers   — `systemctl list-timers --all`
+>     • Service status   — cron.service / atd.service active state
+> 
+>   Comments and env lines are dimmed so real schedules pop. Honors NO_COLOR=1.
 
 **Examples**
 
 ```bash
-  crontab -l                    # current user
+  crontab -l
   crontab -u USER -l
-  ls /etc/cron.d/               # drop-in jobs
-  ls /etc/cron.{hourly,daily,weekly,monthly}/
-  systemctl list-timers         # systemd alternative
+  ls /etc/cron.d/
+  systemctl list-timers --all
+  cat /etc/anacrontab
+  journalctl -u cron --since today
+```
+
+---
+
+## Edit / manage crontab
+
+> Edit, list or remove a user's crontab (interactive picker)
+
+- **Status:** ✅ available
+- **Requires:** `crontab`
+- **Tags:** cron,scheduling,edit,interactive
+- **Plugin:** `tools.d/09-cron/20-edit.sh`
+
+**Documentation**
+
+>   Interactive front-end for `crontab`:
+>     1) edit          → crontab -u <user> -e   (uses $EDITOR, default vi)
+>     2) list          → crontab -u <user> -l
+>     3) remove (-r)   → asks for confirmation, optional backup to /tmp
+>   Lists candidate users (root + UID ≥ 1000 with a real shell).
+
+**Examples**
+
+```bash
+  crontab -e                    # current user
+  crontab -u alice -e
+  crontab -u alice -l
+  crontab -u alice -r           # remove (DESTRUCTIVE)
+```
+
+---
+
+## Cron logs (recent runs)
+
+> Last cron job executions from journalctl / syslog
+
+- **Status:** ✅ available
+- **Requires:** `journalctl`
+- **Tags:** cron,logs,journal,audit,debug
+- **Plugin:** `tools.d/09-cron/30-logs.sh`
+
+**Documentation**
+
+>   Pulls the last cron-related entries:
+>     • journalctl -u cron --since '1 day ago' (preferred)
+>     • fallback to /var/log/syslog or /var/log/cron.log
+>   Job invocations (CMD ...) are highlighted in green; errors red; auth dim.
+
+**Examples**
+
+```bash
+  journalctl -u cron --since today
+  journalctl -u cron -f                 # follow live
+  grep CRON /var/log/syslog | tail -50
+  grep CRON /var/log/syslog | grep -v '^.*\(CMD\|session\)'
 ```
 
 ---

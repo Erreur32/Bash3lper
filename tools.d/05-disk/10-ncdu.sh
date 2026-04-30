@@ -4,6 +4,7 @@
 # requires: ncdu
 # install:  apt install ncdu
 # tags:     disk,usage,interactive,navigate
+# best:     yes
 # doc: |
 #   ncurses TUI to navigate directories sorted by size. Lets you delete
 #   in-place. Best tool to track down "where did my GB go?".

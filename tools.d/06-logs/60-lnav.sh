@@ -4,6 +4,7 @@
 # requires: lnav
 # install:  apt install lnav
 # tags:     logs,interactive,sql,timeline
+# best:     yes
 # doc: |
 #   Auto-detects log formats and lets you query them with SQL. Handles
 #   gzipped files, follows live, merges multiple files by timestamp.

@@ -4,6 +4,7 @@
 # requires: spf
 # install:  bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"
 # tags:     files,manager,interactive,modern,go,preview,tui
+# best:     yes
 # doc: |
 #   Eye-candy TUI written in Go (https://github.com/yorukot/superfile).
 #   Multi-pane / multi-tab, sidebar with pinned dirs, image preview,

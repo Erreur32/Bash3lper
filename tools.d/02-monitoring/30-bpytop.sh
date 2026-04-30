@@ -4,6 +4,7 @@
 # requires: bpytop
 # install:  apt install bpytop
 # tags:     cpu,memory,disk,network,interactive,python
+# best:     yes
 # doc: |
 #   Python rewrite of bashtop, by the same author as btop. Slightly slower
 #   than C++ btop but doesn't need a recent libstdc++ — useful when btop is

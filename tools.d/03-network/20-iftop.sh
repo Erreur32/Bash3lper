@@ -4,6 +4,7 @@
 # requires: iftop
 # install:  apt install iftop
 # tags:     network,bandwidth,host,interactive
+# best:     yes
 # doc: |
 #   Sorted live list of hostpair-bandwidth (src↔dst). Press h for help.
 #

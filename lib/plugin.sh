@@ -8,6 +8,7 @@
 #   # requires: cmd1 cmd2          # optional, space-separated
 #   # install:  apt install foo    # optional command suggestion
 #   # tags:     a,b,c              # optional
+#   # best:     yes                # optional, marks recommended default of its category
 #   # doc: |                       # optional, multi-line until next non-indented line
 #   #   Free-form mini documentation.
 #   #   Multiple lines OK (each comment line stripped of leading "# ").
@@ -33,6 +34,7 @@ declare -gA BASH3LPER_CATEGORY_LABELS=(
     [packages]="Packages"
     [cron]="Cron"
     [files]="File managers"
+    [hardening]="Hardening (CVE mitigations)"
     [misc]="Misc"
 )
 
@@ -83,7 +85,7 @@ plugin_parse() {
     local file="$1"
     PLUG_FILE="$file"
     PLUG_TITLE=""; PLUG_DESC=""; PLUG_REQUIRES=""; PLUG_INSTALL=""
-    PLUG_TAGS=""; PLUG_DOC=""; PLUG_EXAMPLES=""; PLUG_CMD=""
+    PLUG_TAGS=""; PLUG_DOC=""; PLUG_EXAMPLES=""; PLUG_CMD=""; PLUG_BEST=""
     local mode="" line stripped val
     while IFS= read -r line; do
         # Stop scanning at the first non-comment line — the rest is bash code.
@@ -97,7 +99,7 @@ plugin_parse() {
         case "$mode" in
             doc)
                 case "$stripped" in
-                    title:*|desc:*|requires:*|install:*|tags:*|doc:*|examples:*|cmd:*)
+                    title:*|desc:*|requires:*|install:*|tags:*|doc:*|examples:*|cmd:*|best:*)
                         mode=""
                         ;;
                     *)
@@ -108,7 +110,7 @@ plugin_parse() {
                 ;;
             examples)
                 case "$stripped" in
-                    title:*|desc:*|requires:*|install:*|tags:*|doc:*|examples:*|cmd:*)
+                    title:*|desc:*|requires:*|install:*|tags:*|doc:*|examples:*|cmd:*|best:*)
                         mode=""
                         ;;
                     *)
@@ -125,6 +127,7 @@ plugin_parse() {
             install:*)  val="${stripped#install:}";  PLUG_INSTALL="$(_plug_trim "$val")"  ;;
             tags:*)     val="${stripped#tags:}";     PLUG_TAGS="$(_plug_trim "$val")"     ;;
             cmd:*)      val="${stripped#cmd:}";      PLUG_CMD="$(_plug_trim "$val")"      ;;
+            best:*)     val="${stripped#best:}";     PLUG_BEST="$(_plug_trim "$val")"     ;;
             doc:*)      mode="doc" ;;
             examples:*) mode="examples" ;;
         esac

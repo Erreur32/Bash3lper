@@ -1,6 +1,6 @@
 # Bash3lper — Tool catalog
 
-_Generated automatically from `tools.d/` on 2026-04-29._
+_Generated automatically from `tools.d/` on 2026-04-30._
 
 | Category | Tools |
 |----------|-------|
@@ -10,20 +10,21 @@ _Generated automatically from `tools.d/` on 2026-04-29._
 | [Network diag](netdiag.md) | 8 |
 | [Disk](disk.md) | 5 |
 | [Logs](logs.md) | 7 |
-| [Security](security.md) | 6 |
+| [Security](security.md) | 7 |
 | [Packages](packages.md) | 5 |
-| [Cron](cron.md) | 1 |
-| [File managers](files.md) | 6 |
+| [Cron](cron.md) | 3 |
+| [File managers](files.md) | 8 |
+| [Hardening (CVE mitigations)](hardening.md) | 6 |
 | [Misc](misc.md) | 6 |
 
 ## Quick search
 
-- **[OS info](system.md#os-info)** — Kernel, distro release, hardware platform  _<sub>system,info,kernel</sub>_
+- **[OS info](system.md#os-info)** — Kernel, distro release, hardware platform, CPU, virt  _<sub>system,info,kernel,cpu,distro</sub>_
 - **[Uptime](system.md#uptime)** — Boot time, load averages, logged-in users  _<sub>system,info,load</sub>_
-- **[Hostname & DNS](system.md#hostname--dns)** — Local name, FQDN, IPs, DNS servers  _<sub>system,info,network,dns</sub>_
+- **[Hostname & DNS](system.md#hostname--dns)** — Local name, FQDN, IPs, DNS servers, default route  _<sub>system,info,network,dns</sub>_
 - **[Memory info](system.md#memory-info)** — Free/used/cached RAM, swap, top memory consumers  _<sub>system,memory,ram,swap,info</sub>_
-- **[Who is online](system.md#who-is-online)** — Currently logged-in users (TTY, login time, source)  _<sub>system,users,session</sub>_
-- **[Last logins](system.md#last-logins)** — Recent login history from /var/log/wtmp  _<sub>system,users,security,audit</sub>_
+- **[Who is online](system.md#who-is-online)** — Currently logged-in users (TTY, login time, source, idle, cmd)  _<sub>system,users,session</sub>_
+- **[Last logins](system.md#last-logins)** — Recent login history from /var/log/wtmp + reboots + bad attempts  _<sub>system,users,security,audit</sub>_
 - **[Monitor32 -a](system.md#monitor32--a)** — Bash3lper consolidated dashboard (system+net+disk+services)  _<sub>system,info,dashboard,bundled</sub>_
 - **[htop](monitoring.md#htop)** — Interactive process viewer (de-facto top replacement)  _<sub>cpu,memory,interactive,classic</sub>_
 - **[btop](monitoring.md#btop)** — Modern resource monitor (CPU/RAM/disk/net/proc) — C++ successor of bpytop  _<sub>cpu,memory,disk,network,interactive</sub>_
@@ -66,18 +67,29 @@ _Generated automatically from `tools.d/` on 2026-04-29._
 - **[Last logins](security.md#last-logins)** — last -F (recent successful logins)  _<sub>security,users,audit</sub>_
 - **[Failed logins](security.md#failed-logins)** — lastb -F (failed login attempts, root only)  _<sub>security,users,audit,intrusion</sub>_
 - **[w](security.md#w)** — Active sessions and what each user is running  _<sub>users,sessions,activity</sub>_
+- **[Grant sudo (Bash3lper)](security.md#grant-sudo-bash3lper)** — Allow a non-root user to run bash3lper via sudo (add/del/list)  _<sub>security,sudo,users,permissions,access</sub>_
 - **[apt update](packages.md#apt-update)** — Refresh package lists and show upgradable packages  _<sub>packages,apt,update,debian</sub>_
 - **[apt upgrade](packages.md#apt-upgrade)** — Upgrade all packages, prune leftovers  _<sub>packages,apt,upgrade,debian</sub>_
 - **[Install essentials](packages.md#install-essentials)** — Curated install groups (monitoring, network, build, utils, security)  _<sub>packages,apt,install,curated</sub>_
 - **[dpkg list](packages.md#dpkg-list)** — All installed packages (paged)  _<sub>packages,dpkg,debian,inventory</sub>_
 - **[updatedb](packages.md#updatedb)** — Refresh the locate database  _<sub>packages,locate,index</sub>_
-- **[All user crontabs](cron.md#all-user-crontabs)** — Crontab of every login user (UID >= 1000)  _<sub>cron,scheduling,audit</sub>_
+- **[All crontabs & timers](cron.md#all-crontabs--timers)** — User crontabs, /etc/cron.{d,hourly,daily,...}, anacron, systemd timers  _<sub>cron,scheduling,timers,audit,systemd</sub>_
+- **[Edit / manage crontab](cron.md#edit--manage-crontab)** — Edit, list or remove a user's crontab (interactive picker)  _<sub>cron,scheduling,edit,interactive</sub>_
+- **[Cron logs (recent runs)](cron.md#cron-logs-recent-runs)** — Last cron job executions from journalctl / syslog  _<sub>cron,logs,journal,audit,debug</sub>_
 - **[Midnight Commander](files.md#midnight-commander)** — Two-pane orthodox file manager with built-in editor and shell  _<sub>files,manager,interactive,classic,ftp,sftp</sub>_
 - **[nnn](files.md#nnn)** — Tiny, blazing-fast vim-keys file manager  _<sub>files,manager,interactive,minimal,vim</sub>_
 - **[ranger](files.md#ranger)** — Three-pane vim-keys file manager with previews (Python)  _<sub>files,manager,interactive,vim,preview,python</sub>_
 - **[lf](files.md#lf)** — Ranger-like file manager in Go (single binary, fast)  _<sub>files,manager,interactive,vim,preview,go</sub>_
 - **[yazi](files.md#yazi)** — Modern Rust file manager with image preview & async I/O  _<sub>files,manager,interactive,vim,preview,rust,async</sub>_
 - **[broot](files.md#broot)** — Tree-based fuzzy navigator with preview (Rust)  _<sub>files,manager,fuzzy,tree,rust,interactive</sub>_
+- **[superfile (spf)](files.md#superfile-spf)** — Pretty modern TUI file manager with multi-pane & previews (Go)  _<sub>files,manager,interactive,modern,go,preview,tui</sub>_
+- **[xplr](files.md#xplr)** — Hackable, minimal, fast Rust file manager with Lua config  _<sub>files,manager,interactive,vim,rust,lua,hackable</sub>_
+- **[algif_aead (copy.fail)](hardening.md#algifaead-copyfail)** — Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead  _<sub>security,kernel,cve,patch,af_alg,copyfail</sub>_
+- **[kernel status](hardening.md#kernel-status)** — Show running kernel, taint flags, mitigations summary  _<sub>security,kernel,info,mitigations</sub>_
+- **[CVE quick-check](hardening.md#cve-quick-check)** — Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups  _<sub>security,cve,audit,versions</sub>_
+- **[sysctl hardening](hardening.md#sysctl-hardening)** — Audit/apply kernel runtime hardening (kptr, dmesg, kexec, fs.protected, userns)  _<sub>security,sysctl,kernel,hardening,lpe</sub>_
+- **[SUID/SGID audit](hardening.md#suidsgid-audit)** — List SUID/SGID binaries, flag those NOT shipped by a dpkg package  _<sub>security,suid,audit,privesc</sub>_
+- **[listening services](hardening.md#listening-services)** — Map TCP/UDP listeners to PID/binary — surface attack-surface  _<sub>security,network,audit,exposure</sub>_
 - **[tty-clock](misc.md#tty-clock)** — Big ASCII clock  _<sub>fun,clock</sub>_
 - **[Fix Bash3lper perm.](misc.md#fix-bash3lper-perm)** — Reset ownership and rwX perms of the project tree  _<sub>permissions,maintenance</sub>_
 - **[Add to .bashrc](misc.md#add-to-bashrc)** — Add bash3lper alias and PATH entry to ~/.bashrc  _<sub>install,shell,bashrc</sub>_

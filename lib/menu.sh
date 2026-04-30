@@ -155,7 +155,7 @@ _menu_tools_activate() {
 
 # Scan every plugin and offer to install the missing ones (one by one or all).
 menu_install_missing() {
-    local files=() titles=() installs=() cats=() id label f
+    local files=() titles=() installs=() cats=() bests=() id label f
     while IFS=: read -r id label; do
         while IFS= read -r f; do
             plugin_parse "$f"
@@ -165,6 +165,7 @@ menu_install_missing() {
             titles+=("$PLUG_TITLE")
             installs+=("$PLUG_INSTALL")
             cats+=("$label")
+            case "${PLUG_BEST,,}" in yes|true|1) bests+=(1) ;; *) bests+=(0) ;; esac
         done < <(plugin_list "$id")
     done < <(plugin_list_categories)
 
@@ -180,9 +181,13 @@ menu_install_missing() {
     echo -e "  ${BOLD}${#files[@]} missing tool(s):${NOC}"
     echo
     for i in "${!files[@]}"; do
-        printf '   %s%2d)%s %-22s %s%-12s%s %s%s%s\n' \
+        local mark="  "
+        if [ "${bests[i]}" = "1" ]; then mark="${YELLOW}${BOLD}* ${NOC}"; fi
+        printf '   %s%2d)%s %s%s%s%-22s%s %s%-12s%s %s%s%s\n' \
             "$YELLOW" "$((i+1))" "$NOC" \
-            "${titles[i]}" \
+            "$mark" \
+            "${RED}${BOLD}x${NOC} " \
+            "$BOLD" "${titles[i]}" "$NOC" \
             "$DIM" "${cats[i]}" "$NOC" \
             "$DIM" "${installs[i]}" "$NOC"
     done
@@ -217,7 +222,7 @@ menu_install_missing() {
 # Arrays are populated as locals so menu_pick_doc can re-read them via nameref.
 menu_tools() {
     local cat_id="$1" cat_label="$2"
-    local files=() titles=() descs=() avails=() installs=() hotkeys=() cmds=()
+    local files=() titles=() descs=() avails=() installs=() hotkeys=() cmds=() bests=()
     local f i cursor=0
     declare -A USED_KEYS=( [q]=q [Q]=q [?]='?' )
     local PICKED_KEY=""
@@ -228,6 +233,7 @@ menu_tools() {
         descs+=("$PLUG_DESC")
         installs+=("$PLUG_INSTALL")
         cmds+=("$PLUG_CMD")
+        case "${PLUG_BEST,,}" in yes|true|1) bests+=(1) ;; *) bests+=(0) ;; esac
         if plugin_available; then avails+=(1); else avails+=(0); fi
         _menu_pick_hotkey "$PLUG_TITLE"
         hotkeys+=("$PICKED_KEY")
@@ -296,10 +302,19 @@ menu_tools() {
             desc_text=""
             [ "$desc_w" -gt 0 ] && desc_text="${descs[i]:0:$desc_w}"
 
+            local best_mark="  "
+            if [ "${bests[i]}" = "1" ]; then
+                best_mark="${YELLOW}${BOLD}*${NOC} "
+            fi
+            local title_disp="${titles[i]}"
+            if [ "${bests[i]}" = "1" ]; then
+                title_disp="${BOLD}${title_disp}${NOC}"
+            fi
             if [ "${avails[i]}" = "1" ]; then
-                printf '  %s[%s%s%s]  %s%-22s%s %b  %s%s%s\n' \
+                printf '  %s[%s%s%s] %s %s%-22s%s %b  %s%s%s\n' \
                     "$cursor_open" \
                     "$letter_color" "${hotkeys[i]}" "$NOC" \
+                    "$best_mark" \
                     "$BOLD" "${titles[i]}"  "$NOC" \
                     "$cmd_disp" \
                     "$DIM"  "$desc_text"  "$NOC"
@@ -308,10 +323,13 @@ menu_tools() {
                         "$GREEN" "$cmd_line2" "$NOC"
                 fi
             else
-                printf '  %s[%s%s%s]  %s%-22s X %s%s\n' \
+                printf '  %s[%s%s%s] %s %s%-22s%s %sx%s %s%s%s\n' \
                     "$cursor_open" \
                     "$letter_color" "${hotkeys[i]}" "$NOC" \
-                    "$DIM"  "${titles[i]}" "${installs[i]}" "$NOC"
+                    "$best_mark" \
+                    "$DIM" "${titles[i]}" "$NOC" \
+                    "$RED$BOLD" "$NOC" \
+                    "$DIM" "${installs[i]}" "$NOC"
             fi
         done
         echo
@@ -361,11 +379,14 @@ menu_show_doc() {
     write_header "${PLUG_TITLE^^}"
     echo -e "   ${BOLD}${PLUG_TITLE}${NOC}  ${DIM}${PLUG_DESC}${NOC}"
     [ -n "$PLUG_TAGS" ] && echo -e "   ${DIM}tags: ${PLUG_TAGS}${NOC}"
+    case "${PLUG_BEST,,}" in
+        yes|true|1) echo -e "   ${YELLOW}${BOLD}* recommended default${NOC}" ;;
+    esac
     [ -n "$PLUG_REQUIRES" ] && {
         if plugin_available; then
             echo -e "   ${GREEN}[OK] available${NOC}  ${DIM}(${PLUG_REQUIRES})${NOC}"
         else
-            echo -e "   ${RED}[!!] missing${NOC}    ${DIM}(${PLUG_REQUIRES})${NOC}  install: ${YELLOW}${PLUG_INSTALL}${NOC}"
+            echo -e "   ${RED}${BOLD}[x] missing${NOC}     ${DIM}(${PLUG_REQUIRES})${NOC}  install: ${YELLOW}${PLUG_INSTALL}${NOC}"
         fi
     }
     echo

@@ -5,6 +5,7 @@
 # install:  apt install mtr-tiny
 # cmd:      mtr <host>
 # tags:     network,latency,routing,diag
+# best:     yes
 # doc: |
 #   Best tool to diagnose intermittent path issues: shows loss% and latency
 #   for each hop, refreshed live.

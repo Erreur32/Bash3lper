@@ -76,7 +76,7 @@
 
 > Three-pane vim-keys file manager with previews (Python)
 
-- **Status:** ❌ not installed (`apt install ranger`)
+- **Status:** ✅ available
 - **Requires:** `ranger`
 - **Tags:** files,manager,interactive,vim,preview,python
 - **Plugin:** `tools.d/10-files/30-ranger.sh`
@@ -109,7 +109,7 @@
 
 > Ranger-like file manager in Go (single binary, fast)
 
-- **Status:** ❌ not installed (`apt install lf`)
+- **Status:** ✅ available
 - **Requires:** `lf`
 - **Tags:** files,manager,interactive,vim,preview,go
 - **Plugin:** `tools.d/10-files/40-lf.sh`
@@ -198,6 +198,109 @@
   broot -hi                   # show hidden + ignored
   broot --sizes               # display sizes
   br                          # alias from `broot --install` (does cd on quit)
+```
+
+---
+
+## superfile (spf)
+
+> Pretty modern TUI file manager with multi-pane & previews (Go)
+
+- **Status:** ✅ available
+- **Requires:** `spf`
+- **Tags:** files,manager,interactive,modern,go,preview,tui
+- **Plugin:** `tools.d/10-files/70-superfile.sh`
+
+**Documentation**
+
+>   Eye-candy TUI written in Go (https://github.com/yorukot/superfile).
+>   Multi-pane / multi-tab, sidebar with pinned dirs, image preview,
+>   metadata panel, fuzzy search, git status, themes.
+> 
+>   Install on Debian 12 (NOT in apt repos — choose ONE, no cargo needed):
+>     • One-liner (prebuilt binary, drops in ~/.local/bin):
+>         bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"
+>     • Manual prebuilt release (audit before running):
+>         curl -L -o /tmp/spf.tgz \
+>           https://github.com/yorukot/superfile/releases/latest/download/superfile-linux-amd64.tar.gz
+>         tar -xzf /tmp/spf.tgz -C /tmp && sudo install -m755 /tmp/spf /usr/local/bin/spf
+>     • Build from source: only if you already have Go ≥ 1.22
+>         go install github.com/yorukot/superfile@latest
+> 
+>   Movement: h j k l (or arrows)         g/G       top / bottom
+>             Tab / Shift-Tab             switch panel
+>             n / w                       new tab / close tab
+>   Files:    space        select         a         select all
+>             c / x / v    copy / cut / paste
+>             d            delete         R         rename
+>             D            move to trash  Ctrl-D    permanent delete
+>   Sidebar:  s            toggle         p         pin / unpin
+>   Other:    /            search         f         fuzzy find
+>             ?            help           q         quit
+> 
+>   Config:   ~/.config/superfile/         (theme, hotkeys, plugins)
+
+**Examples**
+
+```bash
+  spf                              # current dir
+  spf /etc /var/log                # open multiple paths in tabs
+  spf --help                       # CLI flags
+  spf --print-last-dir /tmp/cwd    # quit-and-cd integration
+```
+
+---
+
+## xplr
+
+> Hackable, minimal, fast Rust file manager with Lua config
+
+- **Status:** ❌ not installed (`see "Install" section in doc (no cargo needed — prebuilt binary)`)
+- **Requires:** `xplr`
+- **Tags:** files,manager,interactive,vim,rust,lua,hackable
+- **Plugin:** `tools.d/10-files/80-xplr.sh`
+
+**Documentation**
+
+>   Fully scriptable TUI written in Rust (https://github.com/sayanarijit/xplr).
+>   Designed as a UI framework: every keymap, layout and node renderer is
+>   defined in Lua, so you can extend it into a fuzzy file picker, a
+>   bookmark manager, etc.
+> 
+>   Install on Debian 12 (NOT in apt repos — choose ONE, no cargo needed):
+>     • Prebuilt static binary (recommended, drops in /usr/local/bin):
+>         curl -L -o /tmp/xplr.tgz \
+>           https://github.com/sayanarijit/xplr/releases/latest/download/xplr-linux.tar.gz
+>         tar -xzf /tmp/xplr.tgz -C /tmp && sudo install -m755 /tmp/xplr /usr/local/bin/xplr
+>     • From source (only if you already have a Rust toolchain):
+>         cargo install --locked xplr
+>     Cargo on Debian 12 → only worth it if you already use Rust; for a
+>     single binary, prefer the prebuilt release above.
+> 
+>   Modes:    default · selection · search · filter · sort · action
+>   Movement: h j k l   (or arrows)        gg / G    top / bottom
+>             Enter / l                    enter dir
+>             Backspace / h                go up
+>   Files:    space        toggle select   v         visual select
+>             c / m / d    copy / move / delete (via :action)
+>             r            rename          .         toggle hidden
+>   Search:   /            fuzzy           f         filter
+>   Other:    :            command mode    ?         help
+>             q            quit            Q         quit-and-print
+> 
+>   Config:   ~/.config/xplr/init.lua          (Lua — full power)
+>   Plugins:  https://github.com/sayanarijit/xplr/wiki
+
+**Examples**
+
+```bash
+  xplr                          # current dir
+  xplr /etc                     # start in /etc
+  xplr --read-only              # safe browsing mode
+  # Quit-and-cd:
+  #   cd "$(xplr --print-pwd-as-result)"
+  # Fuzzy file picker:
+  #   nvim "$(xplr --print-result-as-json | jq -r '.[]')"
 ```
 
 ---
