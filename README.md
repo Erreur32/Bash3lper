@@ -67,7 +67,7 @@ Optional: from the menu, **Bash3lper setup → Add to .bashrc** registers a
     [S]    Bash3lper setup
     [M]    Misc
 
-  [Up/Dn] navigate  [Enter] select  [letter] hotkey  [F] favorites
+  [Up/Dn] navigate  [Enter] select  [letter] hotkey  [*] favorites
   [/] search  [d] dialog  [+] install  [i] info  [?] help  [q] quit
 ```
 
@@ -83,7 +83,7 @@ underlying shell command in green, and a short description.
 | `Enter` / `→`   | any menu    | Open / launch                            |
 | `←` / `Esc` / `q` | any menu  | Back / quit                              |
 | `*`             | tool list   | **Pin / unpin** this tool as a favorite  |
-| `F`             | main menu   | Open the **Favorites** menu              |
+| `*`             | main menu   | Open the **Favorites** menu              |
 | `/`             | main menu   | Search across all tools                  |
 | `+`             | main menu   | Bulk-install every missing tool          |
 | `d`             | main menu   | Switch to `dialog` front-end             |
@@ -92,8 +92,8 @@ underlying shell command in green, and a short description.
 
 ### Favorites (pinned tools)
 
-Press **`*`** on any tool to pin it. From the main menu, hit **`F`** to get
-a flat menu of every pinned tool - the tool you live in is one keystroke
+Press **`*`** on any tool to pin it. From the main menu, hit **`*`** again
+to get a flat menu of every pinned tool - the tool you live in is one keystroke
 away regardless of which sub-menu it lives in. Storage:
 `~/.config/bash3lper/favorites` (one `category/tool.sh` per line; safe to
 hand-edit).

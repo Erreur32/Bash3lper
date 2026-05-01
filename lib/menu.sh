@@ -46,7 +46,7 @@ menu_categories() {
     local choice ids=() labels=() hotkeys=() i cursor=0
     # Reserve global shortcuts so they can't collide with category hotkeys.
     declare -A USED_KEYS=(
-        [q]=q [Q]=q [/]='/' [d]=d [D]=D [i]=i [I]=I [?]='?' [+]='+' [F]=F
+        [q]=q [Q]=q [/]='/' [d]=d [D]=D [i]=i [I]=I [?]='?' [+]='+' ['*']='*'
     )
     local PICKED_KEY=""
     while IFS=: read -r id label; do
@@ -74,7 +74,7 @@ menu_categories() {
         done
         echo
         write_legend \
-            "[Up/Dn] navigate  [Enter] select  [letter] hotkey  [F] favorites" \
+            "[Up/Dn] navigate  [Enter] select  [letter] hotkey  [*] favorites" \
             "[/] search  [d] dialog  [+] install  [i] info  [?] help  [q] quit"
         printf '  %b\n' "$(_header_statusline)"
         echo
@@ -88,7 +88,7 @@ menu_categories() {
             '?')              menu_help ;;
             '/')              menu_search ;;
             i|I)              menu_info ;;
-            F)                menu_favorites ;;
+            '*')              menu_favorites ;;
             '+')              menu_install_missing ;;
             d|D)              [ -x "$BASH3LPER_ROOT/Bash3lper-dial.sh" ] && \
                                 "$BASH3LPER_ROOT/Bash3lper-dial.sh" ;;
