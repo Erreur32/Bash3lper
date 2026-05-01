@@ -208,6 +208,35 @@ Debian renamed fd → fdfind. Some users symlink it back to ~/.local/bin/fd.
 
 ---
 
+## unp
+
+> Universal "unpack anything" - tar, zip, 7z, rar, deb, rpm, dmg, ...
+
+- **Status:** ❌ not installed (`apt install unp`)
+- **Requires:** `unp`
+- **Tags:** text,files,archive,extract,unp
+- **Plugin:** `tools.d/15-textfiles/65-unp.sh`
+
+**Documentation**
+
+>   Wrapper around dozens of extractors, picks the right one from the
+>   filename. Companion to ouch (which also covers compression). Useful
+>   when you don't remember whether it's `tar -xzf`, `unzip`, `7z x`,
+>   `bsdtar`, `dpkg -x`, `unrar x`, ...
+> 
+>   Pass several archives at once, unp extracts each into its own subdir.
+>   `-u` upgrades the extractor list.
+
+**Examples**
+
+```bash
+  unp pkg.deb
+  unp archive.tar.zst src.zip thing.7z      # several at once
+  unp -u                                    # show installed extractors
+```
+
+---
+
 ## dust
 
 > Tree-shaped du, biggest first, no navigation needed

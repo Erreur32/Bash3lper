@@ -4,11 +4,11 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 
 | Category | Tools |
 |----------|-------|
-| [System](system.md) | 8 |
-| [Monitoring](monitoring.md) | 11 |
-| [Network](network.md) | 9 |
-| [Network diag](netdiag.md) | 10 |
-| [Disk](disk.md) | 5 |
+| [System](system.md) | 9 |
+| [Monitoring](monitoring.md) | 13 |
+| [Network](network.md) | 10 |
+| [Network diag](netdiag.md) | 11 |
+| [Disk](disk.md) | 6 |
 | [Logs](logs.md) | 7 |
 | [Security](security.md) | 6 |
 | [Packages](packages.md) | 9 |
@@ -18,8 +18,8 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 | [Backup & sync](backup.md) | 5 |
 | [Audit & scan](audit.md) | 5 |
 | [systemd](systemd.md) | 5 |
-| [Text & Files](textfiles.md) | 7 |
-| [Help](help.md) | 3 |
+| [Text & Files](textfiles.md) | 8 |
+| [Help](help.md) | 4 |
 | [Benchmark](benchmark.md) | 4 |
 | [Bash3lper setup](setup.md) | 5 |
 | [Misc](misc.md) | 9 |
@@ -28,6 +28,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 
 - **[Quick stats (live)](system.md#quick-stats-live)** - Live dashboard - load/CPU/temps/RAM/disks/uptime, auto-refresh  _<sub>system,info,stats,live,dashboard,load,uptime,temperature</sub>_
 - **[OS info](system.md#os-info)** - Kernel, distro release, hardware platform, CPU, virt  _<sub>system,info,kernel,cpu,distro</sub>_
+- **[Hardware (lshw)](system.md#hardware-lshw)** - Detailed hardware tree (CPU, memory, disks, NICs, USB, PCI)  _<sub>system,hardware,lshw,info,inventory</sub>_
 - **[Uptime](system.md#uptime)** - Boot time, load averages, logged-in users  _<sub>system,info,load</sub>_
 - **[Hostname & DNS](system.md#hostname--dns)** - Local name, FQDN, IPs, DNS servers, default route  _<sub>system,info,network,dns</sub>_
 - **[Memory info](system.md#memory-info)** - Free/used/cached RAM, swap, top memory consumers  _<sub>system,memory,ram,swap,info</sub>_
@@ -38,6 +39,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[procs](monitoring.md#procs)** - ps with columns aligned, colors, and per-PID extras  _<sub>monitoring,ps,procs,processes</sub>_
 - **[btop](monitoring.md#btop)** - Modern resource monitor (CPU/RAM/disk/net/proc) - C++ successor of bpytop  _<sub>cpu,memory,disk,network,interactive</sub>_
 - **[bottom (btm)](monitoring.md#bottom-btm)** - Modern top with widgets - CPU, RAM, net, disks, GPU, process tree  _<sub>monitoring,top,bottom,btm,tui,dashboard</sub>_
+- **[lazydocker](monitoring.md#lazydocker)** - TUI for Docker - containers, images, volumes, logs, stats  _<sub>monitoring,docker,containers,tui,lazydocker</sub>_
 - **[bpytop](monitoring.md#bpytop)** - Python predecessor of btop (same UI, lighter dependency)  _<sub>cpu,memory,disk,network,interactive,python</sub>_
 - **[Glances](monitoring.md#glances)** - Cross-platform Python monitor (CPU/mem/disk/net/sensors/docker)  _<sub>cpu,memory,network,disk,sensors,interactive,web</sub>_
 - **[gtop](monitoring.md#gtop)** - Graphical (charts) terminal monitor (Node.js)  _<sub>cpu,memory,disk,network,interactive,nodejs</sub>_
@@ -45,6 +47,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[s-tui](monitoring.md#s-tui)** - Stress-Terminal UI - CPU temperature, frequency and power graphs  _<sub>cpu,temperature,power,interactive,benchmark</sub>_
 - **[ttyload](monitoring.md#ttyload)** - Color graph of system load averages over time  _<sub>load,history,interactive</sub>_
 - **[viddy](monitoring.md#viddy)** - Modern `watch` - live diff highlighting, time-machine playback  _<sub>monitoring,watch,viddy,live,diff,time-machine</sub>_
+- **[watch](monitoring.md#watch)** - Run a command periodically, refresh the screen each tick (procps)  _<sub>monitoring,watch,refresh,periodic</sub>_
 - **[bmon](network.md#bmon)** - Per-interface bandwidth monitor with detailed stats  _<sub>network,bandwidth,interface,interactive</sub>_
 - **[nload](network.md#nload)** - Real-time bandwidth graph per interface  _<sub>network,bandwidth,interactive</sub>_
 - **[iftop](network.md#iftop)** - Bandwidth usage per host pair, like top for traffic  _<sub>network,bandwidth,host,interactive</sub>_
@@ -54,7 +57,9 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[netwatch](network.md#netwatch)** - Real-time per-host throughput (from netdiag)  _<sub>network,bandwidth,host</sub>_
 - **[gping](network.md#gping)** - Ping with a real-time chart (multi-host comparison)  _<sub>network,ping,gping,visual,graph</sub>_
 - **[bandwhich](network.md#bandwhich)** - Live per-process / per-connection / per-remote bandwidth (TUI)  _<sub>network,bandwidth,bandwhich,process,tui</sub>_
+- **[croc](network.md#croc)** - End-to-end encrypted file transfer between any two computers  _<sub>network,transfer,croc,p2p,encrypted,send</sub>_
 - **[ss listening](netdiag.md#ss-listening)** - Listening TCP/UDP sockets with PID (modern netstat)  _<sub>network,sockets,ports,diag</sub>_
+- **[ipcalc](netdiag.md#ipcalc)** - IP / CIDR subnet calculator - net, broadcast, range, hosts  _<sub>netdiag,ip,cidr,subnet,ipcalc,calculator</sub>_
 - **[mtr](netdiag.md#mtr)** - Continuous traceroute + ping per hop  _<sub>network,latency,routing,diag</sub>_
 - **[dig](netdiag.md#dig)** - DNS lookup tool (BIND utilities)  _<sub>network,dns,diag</sub>_
 - **[dog](netdiag.md#dog)** - DNS lookup with colors + JSON, friendlier than dig  _<sub>netdiag,dns,dog,resolve</sub>_
@@ -69,6 +74,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[df -hT](disk.md#df--ht)** - Mounted filesystems with type and free space  _<sub>disk,filesystems,info</sub>_
 - **[Big files in /var/log](disk.md#big-files-in-varlog)** - Top 10 largest files under /var/log - sized & colored  _<sub>disk,logs,find</sub>_
 - **[lsof open files](disk.md#lsof-open-files)** - List open files (and sockets) - human SIZE, colored, paged  _<sub>disk,files,sockets,process,diag</sub>_
+- **[progress](disk.md#progress)** - Coreutils progress watcher - cp / mv / dd / tar / gzip etc.  _<sub>disk,progress,cp,mv,dd,tar,monitor</sub>_
 - **[lnav](logs.md#lnav)** - Log navigator with syntax-aware queries (SQL on logs)  _<sub>logs,interactive,sql,timeline</sub>_
 - **[journalctl -xe](logs.md#journalctl--xe)** - Recent system logs with explanations  _<sub>logs,systemd,journal</sub>_
 - **[journalctl -f](logs.md#journalctl--f)** - Follow systemd journal live (Ctrl-C to stop)  _<sub>logs,systemd,journal,live</sub>_
@@ -129,9 +135,11 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[ripgrep (rg)](textfiles.md#ripgrep-rg)** - Recursive grep, faster, .gitignore-aware, by default  _<sub>text,files,grep,ripgrep,search</sub>_
 - **[fzf files](textfiles.md#fzf-files)** - Pick a file with fuzzy search + bat preview  _<sub>text,files,fuzzy,fzf,find,interactive</sub>_
 - **[ouch](textfiles.md#ouch)** - Compress / extract any format (tar, zip, 7z, gz, zst, …) one CLI  _<sub>text,files,archive,compress,extract,ouch</sub>_
+- **[unp](textfiles.md#unp)** - Universal "unpack anything" - tar, zip, 7z, rar, deb, rpm, dmg, ...  _<sub>text,files,archive,extract,unp</sub>_
 - **[dust](textfiles.md#dust)** - Tree-shaped du, biggest first, no navigation needed  _<sub>disk,du,dust,report,size</sub>_
 - **[cheat](help.md#cheat)** - Curated + personal cheatsheets, searchable from the CLI  _<sub>help,docs,cheat,reference</sub>_
 - **[tldr](help.md#tldr)** - Community examples for any command, no scrolling through 30 KB of man  _<sub>help,docs,tldr,examples,reference</sub>_
+- **[atuin](help.md#atuin)** - Magical shell history - SQLite-backed, fuzzy, optional sync  _<sub>help,history,atuin,shell,search,sync</sub>_
 - **[fzf history](help.md#fzf-history)** - Fuzzy-search your full ~/.bash_history; copy or re-run  _<sub>help,history,fzf,shell,bash</sub>_
 - **[hyperfine](benchmark.md#hyperfine)** - Statistical benchmark of one or many commands  _<sub>benchmark,perf,hyperfine,timing</sub>_
 - **[stress-ng](benchmark.md#stress-ng)** - CPU/IO/VM/disk stress test (great with monitoring side-by-side)  _<sub>benchmark,stress,cpu,io,memory,load</sub>_

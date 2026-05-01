@@ -139,6 +139,45 @@
 
 ---
 
+## lazydocker
+
+> TUI for Docker - containers, images, volumes, logs, stats
+
+- **Status:** ❌ not installed (`curl -Ls https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash`)
+- **Requires:** `lazydocker`
+- **Tags:** monitoring,docker,containers,tui,lazydocker
+- **Plugin:** `tools.d/02-monitoring/25-lazydocker.sh`
+
+**Documentation**
+
+>   Lazydocker (https://github.com/jesseduffield/lazydocker) is a TUI for
+>   the Docker daemon. Side panels: containers / images / volumes /
+>   networks / docker-compose; main panel switches between status, logs,
+>   stats, env, top.
+> 
+>   Requires read access to the docker socket - run as root or as a user
+>   in the `docker` group.
+> 
+>   Common keys:
+>     ?            global help / cheatsheet
+>     R            restart selected container
+>     d            remove (containers/images/volumes/networks)
+>     l / o        focus logs / config
+>     S            shell into container
+>     <Tab>        cycle main-panel views
+>     /            search
+
+**Examples**
+
+```bash
+  lazydocker
+  docker ps                    # raw fallback
+  docker stats                 # raw stats stream
+  docker compose ps
+```
+
+---
+
 ## bpytop
 
 > Python predecessor of btop (same UI, lighter dependency)
@@ -341,6 +380,39 @@
   viddy -p -n 1 htop                          # pty mode for curses
 Resolve the viddy binary: prefer bundled bin/viddy when arch matches,
 fall back to whatever's on PATH, then point to the install hint.
+```
+
+---
+
+## watch
+
+> Run a command periodically, refresh the screen each tick (procps)
+
+- **Status:** ✅ available
+- **Requires:** `watch`
+- **Tags:** monitoring,watch,refresh,periodic
+- **Plugin:** `tools.d/02-monitoring/95-watch.sh`
+
+**Documentation**
+
+>   The classic. For diff highlighting + time-machine, prefer the [i] viddy
+>   entry; `watch` is here for minimal environments where the tiniest
+>   procps build is the only thing available.
+> 
+>   Useful flags:
+>     -n SEC     refresh interval (default 2)
+>     -d         highlight differences between ticks
+>     -t         no header (more screen for the command)
+>     -c         interpret ANSI color codes in the output
+>     -p         precise interval (account for command runtime)
+>     -x         no shell wrapping (skip `sh -c`)
+
+**Examples**
+
+```bash
+  watch -n 1 'ss -tnH state established | wc -l'
+  watch -d 'systemctl --no-pager status nginx'
+  watch -c 'ls --color=always /var/log'
 ```
 
 ---

@@ -28,6 +28,41 @@
 
 ---
 
+## ipcalc
+
+> IP / CIDR subnet calculator - net, broadcast, range, hosts
+
+- **Status:** ✅ available
+- **Requires:** `ipcalc`
+- **Tags:** netdiag,ip,cidr,subnet,ipcalc,calculator
+- **Plugin:** `tools.d/04-netdiag/15-ipcalc.sh`
+
+**Documentation**
+
+>   Decomposes any IP address with prefix or netmask into:
+>     • Network / Netmask / Broadcast
+>     • HostMin .. HostMax (and total host count)
+>     • Wildcard mask
+>     • Class (A/B/C, RFC1918, etc.)
+> 
+>   Useful flags:
+>     -n        no colors / no ANSI
+>     -b        no binary representation
+>     -h        skip HTML output (just text)
+>     SPLIT     split a network into smaller subnets
+>     DEAGG     deaggregate a CIDR range
+
+**Examples**
+
+```bash
+  ipcalc 192.168.1.0/24
+  ipcalc 10.0.0.0/8 255.255.0.0
+  ipcalc 192.168.1.0/24 - 192.168.1.128
+  ipcalc 192.168.0.0/16 -s 64                # split into 64-host subnets
+```
+
+---
+
 ## mtr
 
 > Continuous traceroute + ping per hop

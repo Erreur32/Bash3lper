@@ -248,3 +248,41 @@
 
 ---
 
+## croc
+
+> End-to-end encrypted file transfer between any two computers
+
+- **Status:** ✅ available
+- **Requires:** `croc`
+- **Tags:** network,transfer,croc,p2p,encrypted,send
+- **Plugin:** `tools.d/03-network/90-croc.sh`
+
+**Documentation**
+
+>   croc (https://github.com/schollz/croc) sends files between any two
+>   computers behind any NAT, no port-forwarding, no account, no cloud.
+>   Crypto: PAKE-derived keys, end-to-end. Resumable on flaky links.
+> 
+>   Workflow:
+>     [s] sender   - pick a path, croc prints a CODE-PHRASE
+>     [r] receive  - paste the same CODE-PHRASE on the other host
+> 
+>   Useful flags (when running directly):
+>     --code CODE          fixed code-phrase (instead of auto-generated)
+>     --no-local           skip LAN auto-discovery
+>     --relay HOST:PORT    use your own relay
+>     --hash blake2|imohash hash to verify integrity
+>     --classical          legacy compatibility mode
+> 
+>   Default public relay is hosted by the author (free).
+
+**Examples**
+
+```bash
+  croc send report.pdf
+  croc 1234-blue-rocket-lemon
+  croc --code mysecret send dir/
+```
+
+---
+

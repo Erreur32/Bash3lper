@@ -70,6 +70,41 @@
 
 ---
 
+## Hardware (lshw)
+
+> Detailed hardware tree (CPU, memory, disks, NICs, USB, PCI)
+
+- **Status:** ✅ available
+- **Requires:** `lshw`
+- **Tags:** system,hardware,lshw,info,inventory
+- **Plugin:** `tools.d/01-system/15-lshw.sh`
+
+**Documentation**
+
+>   Walks /sys, /proc, DMI/SMBIOS, PCI and USB to build a hardware tree.
+>   This launcher offers four canned views:
+>     [s] short        - compact summary (most readable)
+>     [d] disk         - storage only (model, FW, capacity, partitions)
+>     [n] network      - NICs, drivers, link state, MAC
+>     [c] cpu+memory   - CPU model + DIMM slots and capacity
+>     [a] all          - full tree (huge, paged through less)
+> 
+>   Run as root to surface every detail (DMI/SMBIOS quotes, serial numbers,
+>   firmware revisions). As a regular user, lshw warns and hides some
+>   fields.
+
+**Examples**
+
+```bash
+  lshw -short
+  lshw -class disk
+  lshw -class network
+  lshw -json | jq          # machine-readable, pipe-friendly
+  lshw -html > hw.html     # share-friendly report
+```
+
+---
+
 ## Uptime
 
 > Boot time, load averages, logged-in users
