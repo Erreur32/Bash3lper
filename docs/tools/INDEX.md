@@ -10,11 +10,14 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 | [Network diag](netdiag.md) | 8 |
 | [Disk](disk.md) | 5 |
 | [Logs](logs.md) | 7 |
-| [Security](security.md) | 7 |
-| [Packages](packages.md) | 5 |
+| [Security](security.md) | 6 |
+| [Packages](packages.md) | 9 |
 | [Cron](cron.md) | 3 |
 | [File managers](files.md) | 8 |
 | [Hardening (CVE mitigations)](hardening.md) | 6 |
+| [Backup & sync](backup.md) | 5 |
+| [Audit & scan](audit.md) | 5 |
+| [systemd](systemd.md) | 5 |
 | [Bash3lper setup](setup.md) | 4 |
 | [Misc](misc.md) | 7 |
 
@@ -65,7 +68,6 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[tail -f syslog](logs.md#tail--f-syslog)** — Plain `tail -f /var/log/syslog`  _<sub>logs,live,classic</sub>_
 - **[fail2ban status](security.md#fail2ban-status)** — Active jails and banned IPs — grouped & colored  _<sub>security,bans,ssh,intrusion</sub>_
 - **[ufw status](security.md#ufw-status)** — Uncomplicated firewall status (verbose)  _<sub>security,firewall,iptables</sub>_
-- **[Failed services](security.md#failed-services)** — systemd units in failed state  _<sub>systemd,services,health</sub>_
 - **[Last logins](security.md#last-logins)** — last -F (recent successful logins) — colored  _<sub>security,users,audit</sub>_
 - **[Failed logins](security.md#failed-logins)** — lastb -F (failed login attempts, root only) — colored  _<sub>security,users,audit,intrusion</sub>_
 - **[w](security.md#w)** — Active sessions and what each user is running — colored  _<sub>users,sessions,activity</sub>_
@@ -75,6 +77,10 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[Install essentials](packages.md#install-essentials)** — Curated install groups (monitoring, network, build, utils, security)  _<sub>packages,apt,install,curated</sub>_
 - **[dpkg list](packages.md#dpkg-list)** — All installed packages (paged)  _<sub>packages,dpkg,debian,inventory</sub>_
 - **[updatedb](packages.md#updatedb)** — Refresh the locate database  _<sub>packages,locate,index</sub>_
+- **[needrestart](packages.md#needrestart)** — Which services need restart after libs/kernel were upgraded  _<sub>packages,upgrade,restart,services,kernel</sub>_
+- **[unattended-upgrades dry-run](packages.md#unattended-upgrades-dry-run)** — Verify what unattended-upgrades would install (no changes)  _<sub>packages,security,upgrades,unattended,verify</sub>_
+- **[apt-listchanges](packages.md#apt-listchanges)** — Show changelogs for queued upgrades before you apt upgrade  _<sub>packages,upgrade,changelog,review</sub>_
+- **[debsums integrity check](packages.md#debsums-integrity-check)** — Detect modified or missing files from installed .deb packages  _<sub>packages,integrity,security,audit,debsums</sub>_
 - **[All crontabs & timers](cron.md#all-crontabs--timers)** — User crontabs, /etc/cron.{d,hourly,daily,...}, anacron, systemd timers  _<sub>cron,scheduling,timers,audit,systemd</sub>_
 - **[Edit / manage crontab](cron.md#edit--manage-crontab)** — Edit, list or remove a user's crontab (interactive picker)  _<sub>cron,scheduling,edit,interactive</sub>_
 - **[Cron logs (recent runs)](cron.md#cron-logs-recent-runs)** — Last cron job executions from journalctl / syslog  _<sub>cron,logs,journal,audit,debug</sub>_
@@ -92,6 +98,21 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[sysctl hardening](hardening.md#sysctl-hardening)** — Audit/apply kernel runtime hardening (kptr, dmesg, kexec, fs.protected, userns)  _<sub>security,sysctl,kernel,hardening,lpe</sub>_
 - **[SUID/SGID audit](hardening.md#suidsgid-audit)** — List SUID/SGID binaries, flag those NOT shipped by a dpkg package  _<sub>security,suid,audit,privesc</sub>_
 - **[listening services](hardening.md#listening-services)** — Map TCP/UDP listeners to PID/binary — surface attack-surface  _<sub>security,network,audit,exposure</sub>_
+- **[rsync helper](backup.md#rsync-helper)** — Mirror a directory with sane presets (excludes, archive mode, dry-run)  _<sub>backup,rsync,sync,mirror</sub>_
+- **[restic status](backup.md#restic-status)** — Snapshots, repo stats, integrity check (read-only)  _<sub>backup,restic,snapshots,stats</sub>_
+- **[restic backup](backup.md#restic-backup)** — Create an encrypted snapshot (interactive)  _<sub>backup,restic,snapshot,encrypted</sub>_
+- **[rclone — list remotes](backup.md#rclone--list-remotes)** — Configured remotes with type and a usage hint  _<sub>backup,rclone,cloud,sync</sub>_
+- **[tar.zst snapshot](backup.md#tarzst-snapshot)** — Quick compressed archive of a directory (zstd)  _<sub>backup,tar,zstd,snapshot,quick</sub>_
+- **[lynis audit system](audit.md#lynis-audit-system)** — Full Lynis security audit (read-only)  _<sub>audit,security,scan,hardening,lynis</sub>_
+- **[rkhunter / chkrootkit](audit.md#rkhunter--chkrootkit)** — Scan for rootkits, backdoors and known local exploits  _<sub>audit,rootkit,malware,scan,intrusion</sub>_
+- **[SSH server audit](audit.md#ssh-server-audit)** — sshd_config effective settings + ssh-audit recommendations  _<sub>audit,ssh,sshd,hardening,security</sub>_
+- **[SUID / SGID scan](audit.md#suid--sgid-scan)** — List every setuid / setgid binary, flag the unusual ones  _<sub>audit,suid,sgid,permissions,intrusion</sub>_
+- **[sudoers listing](audit.md#sudoers-listing)** — Who has sudo, with what rules, and where it's defined  _<sub>audit,sudo,sudoers,permissions</sub>_
+- **[Failed units](systemd.md#failed-units)** — systemd units currently in failed state  _<sub>systemd,services,health</sub>_
+- **[List services](systemd.md#list-services)** — Running and enabled service units, side-by-side  _<sub>systemd,services,units,list</sub>_
+- **[List timers](systemd.md#list-timers)** — systemd timers — when each one fires next, what it triggers  _<sub>systemd,timers,cron,scheduled</sub>_
+- **[Boot blame](systemd.md#boot-blame)** — systemd-analyze — what slowed the last boot down  _<sub>systemd,boot,performance,analyze</sub>_
+- **[Restart a service](systemd.md#restart-a-service)** — Pick a unit and restart it (with confirmation + post-status)  _<sub>systemd,services,restart,ops</sub>_
 - **[Add to .bashrc](setup.md#add-to-bashrc)** — Add bash3lper alias and PATH entry to ~/.bashrc  _<sub>install,shell,bashrc</sub>_
 - **[Remove from .bashrc](setup.md#remove-from-bashrc)** — Strip bash3lper-related lines from ~/.bashrc (with backup)  _<sub>install,shell,bashrc,uninstall</sub>_
 - **[Fix Bash3lper perm.](setup.md#fix-bash3lper-perm)** — Reset ownership and rwX perms of the project tree  _<sub>permissions,maintenance</sub>_

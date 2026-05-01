@@ -35,6 +35,9 @@ declare -gA BASH3LPER_CATEGORY_LABELS=(
     [cron]="Cron"
     [files]="File managers"
     [hardening]="Hardening (CVE mitigations)"
+    [backup]="Backup & sync"
+    [audit]="Audit & scan"
+    [systemd]="systemd"
     [setup]="Bash3lper setup"
     [misc]="Misc"
 )

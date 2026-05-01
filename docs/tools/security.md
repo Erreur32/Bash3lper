@@ -59,30 +59,6 @@
 
 ---
 
-## Failed services
-
-> systemd units in failed state
-
-- **Status:** ✅ available
-- **Requires:** `systemctl`
-- **Tags:** systemd,services,health
-- **Plugin:** `tools.d/07-security/30-failed-services.sh`
-
-**Documentation**
-
->   First thing to check after a reboot or strange behaviour.
-
-**Examples**
-
-```bash
-  systemctl --failed
-  systemctl status NAME
-  systemctl list-units --type=service --state=running
-  journalctl -u NAME --since today
-```
-
----
-
 ## Last logins
 
 > last -F (recent successful logins) — colored

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# title:    Failed services
-# desc:     systemd units in failed state
+# title:    Failed units
+# desc:     systemd units currently in failed state
 # requires: systemctl
 # install:  (systemd)
 # tags:     systemd,services,health
+# best:     yes
 # doc: |
 #   First thing to check after a reboot or strange behaviour.
 # examples:
