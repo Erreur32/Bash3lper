@@ -156,7 +156,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 ---
 
-## Image browser (fzf + chafa)
+## Image browser
 
 > TUI image gallery — fuzzy filename search with live chafa preview
 

@@ -191,7 +191,7 @@
 
 > Modern Rust file manager with image preview & async I/O
 
-- **Status:** ❌ not installed (`cargo install --locked yazi-fm yazi-cli`)
+- **Status:** ✅ available
 - **Requires:** `yazi`
 - **Tags:** files,manager,interactive,vim,preview,rust,async
 - **Plugin:** `tools.d/10-files/50-yazi.sh`

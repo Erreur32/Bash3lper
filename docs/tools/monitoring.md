@@ -35,6 +35,39 @@
 
 ---
 
+## procs
+
+> ps with columns aligned, colors, and per-PID extras
+
+- **Status:** ❌ not installed (`cargo install procs  ||  https://github.com/dalance/procs/releases`)
+- **Requires:** `procs`
+- **Tags:** monitoring,ps,procs,processes
+- **Plugin:** `tools.d/02-monitoring/15-procs.sh`
+
+**Documentation**
+
+>   Same niche as `ps`, with: colored columns, fixed alignment, /proc
+>   extras (TCP/UDP ports, threads, docker), pager built in, fzf-style
+>   search. Updates the column set per your config (~/.config/procs/).
+> 
+>   Useful flags:
+>     -t, --tree                 tree view
+>     -W, --watch SEC            live refresh
+>     -i, --insensitive          case-insensitive search
+>     --sortd KEY / --sorta KEY  sort desc / asc by column
+>     --or QUERY                 add an OR filter
+
+**Examples**
+
+```bash
+  procs
+  procs nginx                  # filter by name
+  procs -t                     # tree
+  procs --sortd cpu | head     # heaviest CPU consumers
+```
+
+---
+
 ## btop
 
 > Modern resource monitor (CPU/RAM/disk/net/proc) — C++ successor of bpytop
@@ -60,6 +93,48 @@
   btop --utf-force        # force unicode glyphs
   btop -p 0               # load preset 0
   btop --debug            # write debug log to ~/.config/btop/btop.log
+```
+
+---
+
+## bottom (btm)
+
+> Modern top with widgets — CPU, RAM, net, disks, GPU, process tree
+
+- **Status:** ✅ available
+- **Requires:** `btm`
+- **Tags:** monitoring,top,bottom,btm,tui,dashboard
+- **Plugin:** `tools.d/02-monitoring/22-btm.sh`
+
+**Documentation**
+
+>   Often called the "best top in 2026". Layout is widget-based and
+>   keyboard-driven; you can swap, resize and customise via config.
+> 
+>   Default keybindings (in app):
+>     q              quit
+>     ?              help / cheatsheet
+>     k / dd         kill selected process
+>     /              search processes
+>     %              toggle %CPU vs. raw
+>     t              tree mode
+>     Ctrl-R         reset graphs
+>     <space>        freeze
+> 
+>   Useful flags:
+>     -b, --basic            no graphs, table-only mode
+>     -t, --tree             start in tree mode
+>     -p, --process          process widget at start
+>     --battery              add a battery widget
+>     -g                     group processes by name
+
+**Examples**
+
+```bash
+  btm
+  btm -t                   # tree mode
+  btm -b                   # text-only (no graphs)
+  btm --rate 250           # 250 ms refresh
 ```
 
 ---
@@ -215,6 +290,57 @@
 ```bash
   ttyload
   ttyload -m                    # monochrome
+```
+
+---
+
+## viddy
+
+> Modern `watch` — live diff highlighting, time-machine playback
+
+- **Status:** ✅ available
+- **Requires:** `bash`
+- **Tags:** monitoring,watch,viddy,live,diff,time-machine
+- **Plugin:** `tools.d/02-monitoring/90-viddy.sh`
+
+**Documentation**
+
+>   Drop-in replacement for `watch` with three killer features:
+>     • diff highlighting — changed bytes light up red/green
+>     • time-machine     — pause and scroll back through every past frame
+>     • pty mode         — works with curses programs (top, htop, …)
+> 
+>   Project page: https://github.com/sachaos/viddy
+> 
+>   This launcher prompts for the command and refresh interval, then runs:
+>     viddy -d -t -n <interval> <command>
+> 
+>   Useful viddy flags (when running directly):
+>     -n, --interval SEC     refresh seconds (e.g. 0.5, 2, 30)
+>     -d, --differences      highlight differences
+>     -t, --no-title         drop title bar (more screen for the command)
+>     -p, --pty              run command in a pty (curses apps)
+>     -w, --unfold           don't wrap long lines
+>     -b, --bell             beep when output changes
+>     --no-shell             don't wrap command in `sh -c`
+> 
+>   Time-machine keys (during playback):
+>     Space      pause / resume
+>     Shift+J/K  step back / forward in history
+>     R          toggle reverse playback
+>     S          toggle suspend
+>     /          search through history
+>     q          quit
+
+**Examples**
+
+```bash
+  viddy date
+  viddy -d -n 0.5 'ss -tnH state established'
+  viddy -d -t 'systemctl --no-pager status nginx'
+  viddy -p -n 1 htop                          # pty mode for curses
+Resolve the viddy binary: prefer bundled bin/viddy when arch matches,
+fall back to whatever's on PATH, then point to the install hint.
 ```
 
 ---

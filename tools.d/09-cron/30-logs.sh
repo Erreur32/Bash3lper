@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# title:    Cron logs (recent runs)
+# title:    Cron logs
 # desc:     Last cron job executions from journalctl / syslog
 # requires: journalctl
 # install:  apt install systemd

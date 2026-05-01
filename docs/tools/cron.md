@@ -66,7 +66,7 @@
 
 ---
 
-## Cron logs (recent runs)
+## Cron logs
 
 > Last cron job executions from journalctl / syslog
 

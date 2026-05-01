@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# title:    rclone — list remotes
+# title:    rclone remotes
 # desc:     Configured remotes with type and a usage hint
 # requires: rclone
 # install:  apt install rclone

@@ -80,6 +80,40 @@
 
 ---
 
+## dog
+
+> DNS lookup with colors + JSON, friendlier than dig
+
+- **Status:** ❌ not installed (`https://github.com/ogham/dog/releases`)
+- **Requires:** `dog`
+- **Tags:** netdiag,dns,dog,resolve
+- **Plugin:** `tools.d/04-netdiag/35-dog.sh`
+
+**Documentation**
+
+>   Drop-in replacement for `dig` from the eza/exa author. Coloured
+>   output, sane defaults, JSON when you ask. By default queries A
+>   records over UDP via /etc/resolv.conf.
+> 
+>   Useful flags:
+>     -t TYPE              record type (A, AAAA, MX, TXT, SRV, …)
+>     -n SERVER            use a specific resolver (e.g. 1.1.1.1, 8.8.8.8)
+>     -T                   force TCP
+>     -S                   short answer (just the data)
+>     -J                   JSON output
+>     -t any               every record type at once
+
+**Examples**
+
+```bash
+  dog example.com
+  dog example.com MX
+  dog -n 1.1.1.1 example.com
+  dog -J example.com TXT          # JSON output
+```
+
+---
+
 ## traceroute
 
 > Trace network path to a host
@@ -202,6 +236,48 @@
   curl -IL https://example.com           # follow redirects
   curl -I -H "User-Agent: x" https://...
   curl -I --resolve host:443:1.2.3.4 https://host
+```
+
+---
+
+## xh
+
+> curl/HTTPie replacement: colors, JSON, compact, fast
+
+- **Status:** ❌ not installed (`cargo install xh  ||  https://github.com/ducaale/xh/releases`)
+- **Requires:** `xh`
+- **Tags:** netdiag,http,curl,httpie,xh,api
+- **Plugin:** `tools.d/04-netdiag/85-xh.sh`
+
+**Documentation**
+
+>   HTTPie-compatible syntax in a Rust binary. Defaults that matter:
+>     • follows redirects automatically? NO — opt in with -F
+>     • prints headers + body, prettified for JSON / HTML
+>     • uses HTTPS when scheme is missing
+> 
+>   Common flags:
+>     -F, --follow            follow redirects
+>     -h, --headers           print response headers only
+>     -b, --body              print response body only
+>     -d, --download          stream to a file
+>     -A bearer -a TOKEN      bearer auth
+>     --pretty=FMT            none | colors | format | all
+>     -j, --json              force JSON content-type on POST
+> 
+>   HTTPie-style request items (no quoting required):
+>     KEY=VALUE       JSON body field
+>     KEY:=VALUE      JSON body field (raw, no quoting → numbers/bool)
+>     KEY==VALUE      query string
+>     KEY:VALUE       header
+
+**Examples**
+
+```bash
+  xh https://httpbin.org/get
+  xh POST httpbin.org/post hello=world admin:=true
+  xh -F https://google.com           # follow redirects
+  xh -h https://example.com          # headers only
 ```
 
 ---

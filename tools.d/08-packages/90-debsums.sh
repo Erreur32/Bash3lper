@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# title:    debsums integrity check
+# title:    debsums check
 # desc:     Detect modified or missing files from installed .deb packages
 # requires: debsums
 # install:  apt install debsums

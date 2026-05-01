@@ -5,9 +5,9 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 | Category | Tools |
 |----------|-------|
 | [System](system.md) | 8 |
-| [Monitoring](monitoring.md) | 8 |
-| [Network](network.md) | 7 |
-| [Network diag](netdiag.md) | 8 |
+| [Monitoring](monitoring.md) | 11 |
+| [Network](network.md) | 9 |
+| [Network diag](netdiag.md) | 10 |
 | [Disk](disk.md) | 5 |
 | [Logs](logs.md) | 7 |
 | [Security](security.md) | 6 |
@@ -18,7 +18,10 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 | [Backup & sync](backup.md) | 5 |
 | [Audit & scan](audit.md) | 5 |
 | [systemd](systemd.md) | 5 |
-| [Bash3lper setup](setup.md) | 4 |
+| [Text & Files](textfiles.md) | 7 |
+| [Help](help.md) | 3 |
+| [Benchmark](benchmark.md) | 4 |
+| [Bash3lper setup](setup.md) | 5 |
 | [Misc](misc.md) | 8 |
 
 ## Quick search
@@ -32,13 +35,16 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[Last logins](system.md#last-logins)** — Recent login history from /var/log/wtmp + reboots + bad attempts  _<sub>system,users,security,audit</sub>_
 - **[Monitor32 -a](system.md#monitor32--a)** — Bash3lper consolidated dashboard (system+net+disk+services)  _<sub>system,info,dashboard,bundled</sub>_
 - **[htop](monitoring.md#htop)** — Interactive process viewer (de-facto top replacement)  _<sub>cpu,memory,interactive,classic</sub>_
+- **[procs](monitoring.md#procs)** — ps with columns aligned, colors, and per-PID extras  _<sub>monitoring,ps,procs,processes</sub>_
 - **[btop](monitoring.md#btop)** — Modern resource monitor (CPU/RAM/disk/net/proc) — C++ successor of bpytop  _<sub>cpu,memory,disk,network,interactive</sub>_
+- **[bottom (btm)](monitoring.md#bottom-btm)** — Modern top with widgets — CPU, RAM, net, disks, GPU, process tree  _<sub>monitoring,top,bottom,btm,tui,dashboard</sub>_
 - **[bpytop](monitoring.md#bpytop)** — Python predecessor of btop (same UI, lighter dependency)  _<sub>cpu,memory,disk,network,interactive,python</sub>_
 - **[Glances](monitoring.md#glances)** — Cross-platform Python monitor (CPU/mem/disk/net/sensors/docker)  _<sub>cpu,memory,network,disk,sensors,interactive,web</sub>_
 - **[gtop](monitoring.md#gtop)** — Graphical (charts) terminal monitor (Node.js)  _<sub>cpu,memory,disk,network,interactive,nodejs</sub>_
 - **[vtop](monitoring.md#vtop)** — Activity Monitor for the terminal (Node.js)  _<sub>cpu,memory,interactive,nodejs</sub>_
 - **[s-tui](monitoring.md#s-tui)** — Stress-Terminal UI — CPU temperature, frequency and power graphs  _<sub>cpu,temperature,power,interactive,benchmark</sub>_
 - **[ttyload](monitoring.md#ttyload)** — Color graph of system load averages over time  _<sub>load,history,interactive</sub>_
+- **[viddy](monitoring.md#viddy)** — Modern `watch` — live diff highlighting, time-machine playback  _<sub>monitoring,watch,viddy,live,diff,time-machine</sub>_
 - **[bmon](network.md#bmon)** — Per-interface bandwidth monitor with detailed stats  _<sub>network,bandwidth,interface,interactive</sub>_
 - **[nload](network.md#nload)** — Real-time bandwidth graph per interface  _<sub>network,bandwidth,interactive</sub>_
 - **[iftop](network.md#iftop)** — Bandwidth usage per host pair, like top for traffic  _<sub>network,bandwidth,host,interactive</sub>_
@@ -46,14 +52,18 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[vnstat](network.md#vnstat)** — Long-term traffic accounting (hourly/daily/monthly)  _<sub>network,bandwidth,history,daemon</sub>_
 - **[speedometer](network.md#speedometer)** — Animated progress bars for tx/rx  _<sub>network,bandwidth,interactive</sub>_
 - **[netwatch](network.md#netwatch)** — Real-time per-host throughput (from netdiag)  _<sub>network,bandwidth,host</sub>_
+- **[gping](network.md#gping)** — Ping with a real-time chart (multi-host comparison)  _<sub>network,ping,gping,visual,graph</sub>_
+- **[bandwhich](network.md#bandwhich)** — Live per-process / per-connection / per-remote bandwidth (TUI)  _<sub>network,bandwidth,bandwhich,process,tui</sub>_
 - **[ss listening](netdiag.md#ss-listening)** — Listening TCP/UDP sockets with PID (modern netstat)  _<sub>network,sockets,ports,diag</sub>_
 - **[mtr](netdiag.md#mtr)** — Continuous traceroute + ping per hop  _<sub>network,latency,routing,diag</sub>_
 - **[dig](netdiag.md#dig)** — DNS lookup tool (BIND utilities)  _<sub>network,dns,diag</sub>_
+- **[dog](netdiag.md#dog)** — DNS lookup with colors + JSON, friendlier than dig  _<sub>netdiag,dns,dog,resolve</sub>_
 - **[traceroute](netdiag.md#traceroute)** — Trace network path to a host  _<sub>network,routing,diag</sub>_
 - **[nmap localhost](netdiag.md#nmap-localhost)** — Quick port scan of the local machine  _<sub>network,ports,scan,security,diag</sub>_
 - **[tcpdump 50 packets](netdiag.md#tcpdump-50-packets)** — Capture and decode 50 packets on the active interface  _<sub>network,capture,packets,diag,security</sub>_
 - **[ping](netdiag.md#ping)** — Send 4 ICMP echo requests  _<sub>network,latency,diag</sub>_
 - **[curl -I (HTTP head)](netdiag.md#curl--i-http-head)** — Fetch HTTP headers only  _<sub>network,http,diag</sub>_
+- **[xh](netdiag.md#xh)** — curl/HTTPie replacement: colors, JSON, compact, fast  _<sub>netdiag,http,curl,httpie,xh,api</sub>_
 - **[ncdu](disk.md#ncdu)** — Interactive disk usage analyzer (ncurses du)  _<sub>disk,usage,interactive,navigate</sub>_
 - **[duf](disk.md#duf)** — Pretty `df` replacement, colored, grouped  _<sub>disk,filesystems,info</sub>_
 - **[df -hT](disk.md#df--ht)** — Mounted filesystems with type and free space  _<sub>disk,filesystems,info</sub>_
@@ -78,12 +88,12 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[dpkg list](packages.md#dpkg-list)** — All installed packages (paged)  _<sub>packages,dpkg,debian,inventory</sub>_
 - **[updatedb](packages.md#updatedb)** — Refresh the locate database  _<sub>packages,locate,index</sub>_
 - **[needrestart](packages.md#needrestart)** — Which services need restart after libs/kernel were upgraded  _<sub>packages,upgrade,restart,services,kernel</sub>_
-- **[unattended-upgrades dry-run](packages.md#unattended-upgrades-dry-run)** — Verify what unattended-upgrades would install (no changes)  _<sub>packages,security,upgrades,unattended,verify</sub>_
+- **[unattended dry-run](packages.md#unattended-dry-run)** — Verify what unattended-upgrades would install (no changes)  _<sub>packages,security,upgrades,unattended,verify</sub>_
 - **[apt-listchanges](packages.md#apt-listchanges)** — Show changelogs for queued upgrades before you apt upgrade  _<sub>packages,upgrade,changelog,review</sub>_
-- **[debsums integrity check](packages.md#debsums-integrity-check)** — Detect modified or missing files from installed .deb packages  _<sub>packages,integrity,security,audit,debsums</sub>_
+- **[debsums check](packages.md#debsums-check)** — Detect modified or missing files from installed .deb packages  _<sub>packages,integrity,security,audit,debsums</sub>_
 - **[All crontabs & timers](cron.md#all-crontabs--timers)** — User crontabs, /etc/cron.{d,hourly,daily,...}, anacron, systemd timers  _<sub>cron,scheduling,timers,audit,systemd</sub>_
 - **[Edit / manage crontab](cron.md#edit--manage-crontab)** — Edit, list or remove a user's crontab (interactive picker)  _<sub>cron,scheduling,edit,interactive</sub>_
-- **[Cron logs (recent runs)](cron.md#cron-logs-recent-runs)** — Last cron job executions from journalctl / syslog  _<sub>cron,logs,journal,audit,debug</sub>_
+- **[Cron logs](cron.md#cron-logs)** — Last cron job executions from journalctl / syslog  _<sub>cron,logs,journal,audit,debug</sub>_
 - **[superfile (spf)](files.md#superfile-spf)** — Pretty modern TUI file manager with multi-pane & previews (Go)  _<sub>files,manager,interactive,modern,go,preview,tui</sub>_
 - **[Midnight Commander](files.md#midnight-commander)** — Two-pane orthodox file manager with built-in editor and shell  _<sub>files,manager,interactive,classic,ftp,sftp</sub>_
 - **[nnn](files.md#nnn)** — Tiny, blazing-fast vim-keys file manager  _<sub>files,manager,interactive,minimal,vim</sub>_
@@ -101,7 +111,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[rsync helper](backup.md#rsync-helper)** — Mirror a directory with sane presets (excludes, archive mode, dry-run)  _<sub>backup,rsync,sync,mirror</sub>_
 - **[restic status](backup.md#restic-status)** — Snapshots, repo stats, integrity check (read-only)  _<sub>backup,restic,snapshots,stats</sub>_
 - **[restic backup](backup.md#restic-backup)** — Create an encrypted snapshot (interactive)  _<sub>backup,restic,snapshot,encrypted</sub>_
-- **[rclone — list remotes](backup.md#rclone--list-remotes)** — Configured remotes with type and a usage hint  _<sub>backup,rclone,cloud,sync</sub>_
+- **[rclone remotes](backup.md#rclone-remotes)** — Configured remotes with type and a usage hint  _<sub>backup,rclone,cloud,sync</sub>_
 - **[tar.zst snapshot](backup.md#tarzst-snapshot)** — Quick compressed archive of a directory (zstd)  _<sub>backup,tar,zstd,snapshot,quick</sub>_
 - **[lynis audit system](audit.md#lynis-audit-system)** — Full Lynis security audit (read-only)  _<sub>audit,security,scan,hardening,lynis</sub>_
 - **[rkhunter / chkrootkit](audit.md#rkhunter--chkrootkit)** — Scan for rootkits, backdoors and known local exploits  _<sub>audit,rootkit,malware,scan,intrusion</sub>_
@@ -113,15 +123,30 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[List timers](systemd.md#list-timers)** — systemd timers — when each one fires next, what it triggers  _<sub>systemd,timers,cron,scheduled</sub>_
 - **[Boot blame](systemd.md#boot-blame)** — systemd-analyze — what slowed the last boot down  _<sub>systemd,boot,performance,analyze</sub>_
 - **[Restart a service](systemd.md#restart-a-service)** — Pick a unit and restart it (with confirmation + post-status)  _<sub>systemd,services,restart,ops</sub>_
+- **[bat](textfiles.md#bat)** — Syntax highlighting + git diff markers + line numbers  _<sub>text,files,view,syntax,bat,batcat</sub>_
+- **[eza](textfiles.md#eza)** — ls with icons, git status, tree mode, colored types  _<sub>text,files,ls,eza,list</sub>_
+- **[fd](textfiles.md#fd)** — Fast file finder, sane regex defaults, .gitignore-aware  _<sub>text,files,find,fd,search</sub>_
+- **[ripgrep (rg)](textfiles.md#ripgrep-rg)** — Recursive grep, faster, .gitignore-aware, by default  _<sub>text,files,grep,ripgrep,search</sub>_
+- **[fzf files](textfiles.md#fzf-files)** — Pick a file with fuzzy search + bat preview  _<sub>text,files,fuzzy,fzf,find,interactive</sub>_
+- **[ouch](textfiles.md#ouch)** — Compress / extract any format (tar, zip, 7z, gz, zst, …) one CLI  _<sub>text,files,archive,compress,extract,ouch</sub>_
+- **[dust](textfiles.md#dust)** — Tree-shaped du, biggest first, no navigation needed  _<sub>disk,du,dust,report,size</sub>_
+- **[cheat](help.md#cheat)** — Curated + personal cheatsheets, searchable from the CLI  _<sub>help,docs,cheat,reference</sub>_
+- **[tldr](help.md#tldr)** — Community examples for any command, no scrolling through 30 KB of man  _<sub>help,docs,tldr,examples,reference</sub>_
+- **[fzf history](help.md#fzf-history)** — Fuzzy-search your full ~/.bash_history; copy or re-run  _<sub>help,history,fzf,shell,bash</sub>_
+- **[hyperfine](benchmark.md#hyperfine)** — Statistical benchmark of one or many commands  _<sub>benchmark,perf,hyperfine,timing</sub>_
+- **[stress-ng](benchmark.md#stress-ng)** — CPU/IO/VM/disk stress test (great with monitoring side-by-side)  _<sub>benchmark,stress,cpu,io,memory,load</sub>_
+- **[fio](benchmark.md#fio)** — Sequential and random read/write throughput + IOPS  _<sub>benchmark,disk,io,iops,fio</sub>_
+- **[iperf3](benchmark.md#iperf3)** — Throughput TCP/UDP between two hosts (server + client)  _<sub>benchmark,network,iperf,throughput</sub>_
 - **[Add to .bashrc](setup.md#add-to-bashrc)** — Add bash3lper alias and PATH entry to ~/.bashrc  _<sub>install,shell,bashrc</sub>_
 - **[Remove from .bashrc](setup.md#remove-from-bashrc)** — Strip bash3lper-related lines from ~/.bashrc (with backup)  _<sub>install,shell,bashrc,uninstall</sub>_
 - **[Fix Bash3lper perm.](setup.md#fix-bash3lper-perm)** — Reset ownership and rwX perms of the project tree  _<sub>permissions,maintenance</sub>_
-- **[Enable image preview (ranger + yazi)](setup.md#enable-image-preview-ranger--yazi)** — Patch ranger rc.conf for chafa preview; verify yazi auto-detection  _<sub>setup,images,preview,ranger,yazi,chafa</sub>_
+- **[Enable image preview](setup.md#enable-image-preview)** — Patch ranger rc.conf for chafa preview; verify yazi auto-detection  _<sub>setup,images,preview,ranger,yazi,chafa</sub>_
+- **[Install modern Unix](setup.md#install-modern-unix)** — One-shot install of bat, eza, fd, ripgrep, fzf, tldr, dust, hyperfine, …  _<sub>setup,modern,bulk-install,modern-unix</sub>_
 - **[tty-clock](misc.md#tty-clock)** — Big ASCII clock  _<sub>fun,clock</sub>_
 - **[figlet](misc.md#figlet)** — ASCII-art text rendering with 460+ fonts (and optional lolcat)  _<sub>fun,ascii,banner,text,figlet,lolcat</sub>_
 - **[lolcat](misc.md#lolcat)** — Rainbow-color any input. Pipe stdin through it for instant joy.  _<sub>fun,color,rainbow,pipe</sub>_
 - **[chafa](misc.md#chafa)** — Render images, GIFs and videos as terminal art (sixel / kitty / ANSI)  _<sub>fun,images,ascii,sixel,terminal,chafa</sub>_
-- **[Image browser (fzf + chafa)](misc.md#image-browser-fzf--chafa)** — TUI image gallery — fuzzy filename search with live chafa preview  _<sub>fun,images,tui,browser,fzf,chafa</sub>_
+- **[Image browser](misc.md#image-browser)** — TUI image gallery — fuzzy filename search with live chafa preview  _<sub>fun,images,tui,browser,fzf,chafa</sub>_
 - **[Translate (online)](misc.md#translate-online)** — translate-shell — Google/Bing/Yandex backends, zero config  _<sub>fun,language,translate,online,google,trans</sub>_
 - **[Translate (offline)](misc.md#translate-offline)** — argos-translate — local neural translation, 100% offline  _<sub>fun,language,translate,offline,local,argos,privacy</sub>_
 - **[rcconf live](misc.md#rcconf-live)** — Hybrid rcconf — toggle services enable/disable in a dialog TUI  _<sub>services,systemd,sysv,rcconf,toggle,interactive</sub>_

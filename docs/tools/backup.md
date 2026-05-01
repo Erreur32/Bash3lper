@@ -99,7 +99,7 @@
 
 ---
 
-## rclone — list remotes
+## rclone remotes
 
 > Configured remotes with type and a usage hint
 

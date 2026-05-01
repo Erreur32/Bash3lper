@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# title:    unattended-upgrades dry-run
+# title:    unattended dry-run
 # desc:     Verify what unattended-upgrades would install (no changes)
 # requires: unattended-upgrade
 # install:  apt install unattended-upgrades

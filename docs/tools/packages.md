@@ -152,7 +152,7 @@
 
 ---
 
-## unattended-upgrades dry-run
+## unattended dry-run
 
 > Verify what unattended-upgrades would install (no changes)
 
@@ -214,7 +214,7 @@
 
 ---
 
-## debsums integrity check
+## debsums check
 
 > Detect modified or missing files from installed .deb packages
 

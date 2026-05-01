@@ -38,6 +38,9 @@ declare -gA BASH3LPER_CATEGORY_LABELS=(
     [backup]="Backup & sync"
     [audit]="Audit & scan"
     [systemd]="systemd"
+    [textfiles]="Text & Files"
+    [help]="Help"
+    [benchmark]="Benchmark"
     [setup]="Bash3lper setup"
     [misc]="Misc"
 )

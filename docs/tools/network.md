@@ -181,3 +181,70 @@
 
 ---
 
+## gping
+
+> Ping with a real-time chart (multi-host comparison)
+
+- **Status:** ✅ available
+- **Requires:** `gping`
+- **Tags:** network,ping,gping,visual,graph
+- **Plugin:** `tools.d/03-network/75-gping.sh`
+
+**Documentation**
+
+>   Live ASCII graph of round-trip times. Pass several hosts to compare
+>   them on the same chart (a great gateway-vs-internet sanity check).
+> 
+>   Common flags:
+>     -n FREQ           pings per second (default 1)
+>     -b N              buffer N seconds in the graph
+>     -i IP[,IP…]       comma-separated list (alt syntax)
+>     --cmd "CMD ARGS"  graph anything that prints a number per line
+>     -4 / -6           force IPv4 / IPv6
+
+**Examples**
+
+```bash
+  gping 1.1.1.1 8.8.8.8
+  gping 1.1.1.1 -n 5 -b 60
+  gping --cmd 'curl -s -o /dev/null -w %{time_total} https://example.com'
+```
+
+---
+
+## bandwhich
+
+> Live per-process / per-connection / per-remote bandwidth (TUI)
+
+- **Status:** ✅ available
+- **Requires:** `bandwhich`
+- **Tags:** network,bandwidth,bandwhich,process,tui
+- **Plugin:** `tools.d/03-network/80-bandwhich.sh`
+
+**Documentation**
+
+>   Splits the wire into three live tables:
+>     1. Process            — totals per binary
+>     2. Connection         — per-flow source/dest/port
+>     3. Remote address     — totals per remote IP (rDNS resolved)
+> 
+>   Needs root or CAP_NET_RAW + CAP_NET_ADMIN to sniff the interface.
+>   Filter the interface with `-i IFACE`; otherwise it picks the first
+>   active one.
+> 
+>   Useful flags:
+>     -i IFACE        bind to a specific interface
+>     -r              raw IPs (no rDNS lookups)
+>     -t              total mode (one summary at exit)
+>     --no-resolve    same as -r (newer versions)
+
+**Examples**
+
+```bash
+  sudo bandwhich
+  sudo bandwhich -i eth0
+  sudo bandwhich -r              # skip DNS resolution
+```
+
+---
+

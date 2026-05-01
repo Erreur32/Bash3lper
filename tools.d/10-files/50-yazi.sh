@@ -2,7 +2,7 @@
 # title:    yazi
 # desc:     Modern Rust file manager with image preview & async I/O
 # requires: yazi
-# install:  cargo install --locked yazi-fm yazi-cli
+# install:  curl -fsSL https://github.com/sxyazi/yazi/releases/latest/download/yazi-x86_64-unknown-linux-gnu.zip -o /tmp/yazi.zip && sudo unzip -j -o /tmp/yazi.zip 'yazi-x86_64-unknown-linux-gnu/yazi' 'yazi-x86_64-unknown-linux-gnu/ya' -d /usr/local/bin && sudo chmod +x /usr/local/bin/yazi /usr/local/bin/ya && rm /tmp/yazi.zip
 # tags:     files,manager,interactive,vim,preview,rust,async
 # doc: |
 #   The current "best of breed" terminal file manager: image previews

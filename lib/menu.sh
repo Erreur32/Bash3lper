@@ -323,13 +323,18 @@ menu_tools() {
                         "$GREEN" "$cmd_line2" "$NOC"
                 fi
             else
-                printf '  %s[%s%s%s] %s %s%-22s%s %sx%s %s%s%s\n' \
+                # Missing: show 'x' + description (same column layout as available
+                # tools). The install command is intentionally NOT displayed here
+                # — it can be huge (curl|tar pipelines) and would push the row
+                # off the side. It still shows up clearly when the user triggers
+                # install via [+] or by trying to launch the tool.
+                printf '  %s[%s%s%s] %s %s%-22s%s %sx %s %s%s%s\n' \
                     "$cursor_open" \
                     "$letter_color" "${hotkeys[i]}" "$NOC" \
                     "$best_mark" \
                     "$DIM" "${titles[i]}" "$NOC" \
                     "$RED$BOLD" "$NOC" \
-                    "$DIM" "${installs[i]}" "$NOC"
+                    "$DIM" "${descs[i]:0:$desc_w}" "$NOC"
             fi
         done
         echo

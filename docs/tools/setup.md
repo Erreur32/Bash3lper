@@ -69,7 +69,7 @@
 
 ---
 
-## Enable image preview (ranger + yazi)
+## Enable image preview
 
 > Patch ranger rc.conf for chafa preview; verify yazi auto-detection
 
@@ -104,6 +104,41 @@
   ranger --copy-config=rc            # generate a default rc.conf
   yazi --version                     # check yazi version & build info
   chafa -V                           # show chafa terminal capabilities
+```
+
+---
+
+## Install modern Unix
+
+> One-shot install of bat, eza, fd, ripgrep, fzf, tldr, dust, hyperfine, …
+
+- **Status:** ✅ available
+- **Requires:** `apt-get`
+- **Tags:** setup,modern,bulk-install,modern-unix
+- **Plugin:** `tools.d/98-setup/50-modern-unix-install.sh`
+
+**Documentation**
+
+>   Curated bulk-install for the "modern Unix" pack. Pulls everything
+>   that's available on Debian/Ubuntu via apt:
+>     bat eza fd-find ripgrep fzf tldr du-dust duf hyperfine zoxide btop bottom procs stress-ng fio iperf3
+> 
+>   Then drops symlinks for the Debian-renamed binaries into ~/.local/bin
+>   so the upstream names work (`bat` instead of `batcat`, `fd` instead of `fdfind`).
+>   ~/.local/bin must be in your PATH for those symlinks to take effect — most
+>   distros add it automatically; if not, add this to ~/.bashrc:
+>       export PATH="$HOME/.local/bin:$PATH"
+> 
+>   Tools NOT in apt (gping, ouch, dog, xh, procs, bandwhich) need to be
+>   pulled separately from their GitHub releases or via cargo. Each tool's
+>   entry in Bash3lper carries its own install hint.
+
+**Examples**
+
+```bash
+  apt install bat eza fd-find ripgrep fzf tldr du-dust hyperfine btop
+  ln -sf /usr/bin/batcat ~/.local/bin/bat
+  ln -sf /usr/bin/fdfind ~/.local/bin/fd
 ```
 
 ---

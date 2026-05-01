@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# title:    Image browser (fzf + chafa)
+# title:    Image browser
 # desc:     TUI image gallery — fuzzy filename search with live chafa preview
 # requires: fzf chafa
 # install:  apt install fzf chafa
