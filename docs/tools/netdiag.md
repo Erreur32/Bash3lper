@@ -177,7 +177,7 @@
 **Documentation**
 
 >   Packet sniffer. Filter syntax is BPF (`man pcap-filter`).
->   This launcher captures 50 packets then exits — adjust below if needed.
+>   This launcher captures 50 packets then exits - adjust below if needed.
 
 **Examples**
 
@@ -252,7 +252,7 @@
 **Documentation**
 
 >   HTTPie-compatible syntax in a Rust binary. Defaults that matter:
->     • follows redirects automatically? NO — opt in with -F
+>     • follows redirects automatically? NO - opt in with -F
 >     • prints headers + body, prettified for JSON / HTML
 >     • uses HTTPS when scheme is missing
 > 

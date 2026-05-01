@@ -94,7 +94,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 >     -S N       seed for deterministic colors
 >     -a         animate (simulated typing of colors)
 >     -d N       duration of animation (in 'n' frames)
->     -t         truecolor (24-bit) — needs a 24-bit terminal
+>     -t         truecolor (24-bit) - needs a 24-bit terminal
 >     -f         force coloring even when not on a TTY
 
 **Examples**
@@ -158,7 +158,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 ## Image browser
 
-> TUI image gallery — fuzzy filename search with live chafa preview
+> TUI image gallery - fuzzy filename search with live chafa preview
 
 - **Status:** ✅ available
 - **Requires:** `fzf chafa`
@@ -173,7 +173,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 >   to quit the browser.
 > 
 >   Why this and not a full file manager?
->   • zero config — works as soon as fzf and chafa are installed
+>   • zero config - works as soon as fzf and chafa are installed
 >   • works over SSH on minimal terminals (chafa falls back to Unicode
 >     blocks in the preview pane and to sixels/kitty in fullscreen if
 >     your terminal supports it)
@@ -199,7 +199,7 @@ paths so the fzf list stays readable.
 
 ## Translate (online)
 
-> translate-shell — Google/Bing/Yandex backends, zero config
+> translate-shell - Google/Bing/Yandex backends, zero config
 
 - **Status:** ✅ available
 - **Requires:** `trans`
@@ -212,9 +212,9 @@ paths so the fzf list stays readable.
 >   internet. Wraps the `trans` CLI from translate-shell.
 > 
 >   This launcher gives you three modes:
->     1. one-shot — type the text, get the translation
->     2. REPL    — leave text empty to drop into `trans -shell`
->     3. brief   — `-b` mode (one-line output, scriptable)
+>     1. one-shot - type the text, get the translation
+>     2. REPL    - leave text empty to drop into `trans -shell`
+>     3. brief   - `-b` mode (one-line output, scriptable)
 > 
 >   Useful trans flags (when running directly):
 >     trans :fr "hello"               # auto-detect → French
@@ -241,7 +241,7 @@ paths so the fzf list stays readable.
 
 ## Translate (offline)
 
-> argos-translate — local neural translation, 100% offline
+> argos-translate - local neural translation, 100% offline
 
 - **Status:** ✅ available
 - **Requires:** `bash`
@@ -251,7 +251,7 @@ paths so the fzf list stays readable.
 **Documentation**
 
 >   Privacy-first translator: nothing leaves your machine. Uses argos-translate
->   (neural MT models, ~80–200 MB per language pair). Models are downloaded
+>   (neural MT models, ~80-200 MB per language pair). Models are downloaded
 >   once via `argospm` then run locally.
 > 
 >   Where this tool looks for argos-translate (in order):
@@ -259,13 +259,13 @@ paths so the fzf list stays readable.
 >     2. ~/.venvs/argos/bin/argos-translate             (recommended venv)
 >     3. $BASH3LPER_ARGOS_BIN                           (override)
 > 
->   First-time setup (Debian — pick ONE):
->     # Option A — venv (recommended, no system breakage)
+>   First-time setup (Debian - pick ONE):
+>     # Option A - venv (recommended, no system breakage)
 >     apt install python3-venv python3-pip
 >     python3 -m venv ~/.venvs/argos
 >     source ~/.venvs/argos/bin/activate
 >     pip install argostranslate
->     # Option B — system-wide (Debian 12+ requires the override)
+>     # Option B - system-wide (Debian 12+ requires the override)
 >     pip install argostranslate --break-system-packages
 > 
 >   Install language pairs (one-time, with internet):
@@ -289,7 +289,7 @@ Resolve the argos-translate binary across common install layouts.
 
 ## rcconf live
 
-> Hybrid rcconf — toggle services enable/disable in a dialog TUI
+> Hybrid rcconf - toggle services enable/disable in a dialog TUI
 
 - **Status:** ✅ available
 - **Requires:** `dialog`
@@ -322,6 +322,31 @@ Resolve the argos-translate binary across common install layouts.
   systemctl list-unit-files --type=service --state=enabled
   sudo update-rc.d NAME defaults     # sysv enable
   sudo update-rc.d -f NAME remove    # sysv disable
+```
+
+---
+
+## About / Erreur32
+
+> About the author + ANSI banners (erreur32 + echosystem)
+
+- **Status:** ✅ available
+- **Requires:** `bash`
+- **Tags:** about,info,banner,easter
+- **Plugin:** `tools.d/99-misc/90-about.sh`
+
+**Documentation**
+
+>   Prints the project's two ANSI-art banners plus a short bio:
+>   erreur32.txt → top, the echosystem.fr ban → bottom, with the about text
+>   sandwiched between. Resilient: if either file is missing, the entry
+>   prints what's available and notes what's missing.
+
+**Examples**
+
+```bash
+  cat erreur32.txt
+  cat echo-ban.txt
 ```
 
 ---

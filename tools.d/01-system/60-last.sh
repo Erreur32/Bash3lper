@@ -6,9 +6,9 @@
 # tags:     system,users,security,audit
 # doc: |
 #   Grouped report:
-#     • Logins   — last 20 successful sessions (from /var/log/wtmp)
-#     • Reboots  — last 5 boots
-#     • Failed   — last 10 failed attempts (lastb, needs root)
+#     • Logins   - last 20 successful sessions (from /var/log/wtmp)
+#     • Reboots  - last 5 boots
+#     • Failed   - last 10 failed attempts (lastb, needs root)
 #   Override count with BASH3LPER_LAST_N (default 20).
 # examples:
 #   last -F | head -30
@@ -58,7 +58,7 @@ run() {
             printf "  ${C_DIM}no failed-login records (/var/log/btmp empty)${C_RST}\n"
         fi
     else
-        printf "  ${C_DIM}lastb requires root — skipped${C_RST}\n"
+        printf "  ${C_DIM}lastb requires root - skipped${C_RST}\n"
     fi
 
     printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"

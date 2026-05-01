@@ -4,7 +4,7 @@
 
 ## fail2ban status
 
-> Active jails and banned IPs — grouped & colored
+> Active jails and banned IPs - grouped & colored
 
 - **Status:** ✅ available
 - **Requires:** `fail2ban-client`
@@ -14,9 +14,9 @@
 **Documentation**
 
 >   Pretty grouped report:
->     • Service       — running state, jails configured
->     • Per jail      — failed (current/total), banned (current/total)
->     • Banned IPs    — listed inline; "(none)" when empty
+>     • Service       - running state, jails configured
+>     • Per jail      - failed (current/total), banned (current/total)
+>     • Banned IPs    - listed inline; "(none)" when empty
 >   Counts are colored: green = 0, yellow = some, red = many.
 >   Honors NO_COLOR=1.
 
@@ -61,7 +61,7 @@
 
 ## Last logins
 
-> last -F (recent successful logins) — colored
+> last -F (recent successful logins) - colored
 
 - **Status:** ✅ available
 - **Requires:** `last`
@@ -87,7 +87,7 @@
 
 ## Failed logins
 
-> lastb -F (failed login attempts, root only) — colored
+> lastb -F (failed login attempts, root only) - colored
 
 - **Status:** ✅ available
 - **Requires:** `lastb`
@@ -97,9 +97,9 @@
 **Documentation**
 
 >   Reads /var/log/btmp; needs root. Pair with fail2ban for active defense.
->   Wrapper colors USER (cyan), TTY (dim), source IP/host (red — every line
+>   Wrapper colors USER (cyan), TTY (dim), source IP/host (red - every line
 >   here is a failed attempt). If you're not root, you'll see "Permission
->   denied" — re-run with sudo.
+>   denied" - re-run with sudo.
 
 **Examples**
 
@@ -114,7 +114,7 @@
 
 ## w
 
-> Active sessions and what each user is running — colored
+> Active sessions and what each user is running - colored
 
 - **Status:** ✅ available
 - **Requires:** `w`
@@ -154,7 +154,7 @@
 >   sudo. NOPASSWD by default; use "--ask" to require a password.
 > 
 >   Use case: you logged in as `debian32`, did `sudo ./bash3lper`, sudo
->   refused with "user is not allowed to execute"  — run this as root once
+>   refused with "user is not allowed to execute"  - run this as root once
 >   to whitelist the user.
 > 
 >   Manage from the shell:
@@ -163,7 +163,7 @@
 >     bashelper_grant-sudo.sh del <user>            # revoke
 >     bashelper_grant-sudo.sh list                  # list current grants
 > 
->   The rule limits sudo to bash3lper ONLY — it does not give a general
+>   The rule limits sudo to bash3lper ONLY - it does not give a general
 >   sudo shell. Removing the file in /etc/sudoers.d/ revokes access.
 
 **Examples**

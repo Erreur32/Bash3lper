@@ -11,7 +11,7 @@
 #   Issue
 #     A 2017 in-place optimization in the kernel's algif_aead module
 #     (AF_ALG socket family) can let cached pages end up in a writable
-#     destination scatter-gather list — a kernel-memory disclosure path
+#     destination scatter-gather list - a kernel-memory disclosure path
 #     reachable from any user able to open an AF_ALG socket.
 #
 #   Fix order (recommended)
@@ -22,7 +22,7 @@
 #        it can't be auto-loaded, and remove it from the running kernel.
 #
 #   What this plugin does
-#     Audit (default): only reports state — no changes.
+#     Audit (default): only reports state - no changes.
 #       - whether the module is loaded
 #       - whether a blacklist file already exists
 #       - any process currently holding an AF_ALG socket (lsof / ss)
@@ -32,7 +32,7 @@
 #
 #   What this DOES NOT break
 #     dm-crypt/LUKS, kTLS, IPsec/XFRM, SSH, kernel keyrings, default
-#     OpenSSL/GnuTLS/NSS builds — all use the in-kernel crypto API
+#     OpenSSL/GnuTLS/NSS builds - all use the in-kernel crypto API
 #     directly and do NOT go through AF_ALG.
 #
 #   What this MAY affect
@@ -44,7 +44,7 @@
 #
 #   Untrusted workloads (containers, sandboxes, CI runners)
 #     Block AF_ALG socket creation via seccomp regardless of patch state
-#     — an extra defence-in-depth layer.
+#     - an extra defence-in-depth layer.
 # examples:
 #   # audit only
 #   bash tools.d/11-hardening/10-algif-aead.sh audit
@@ -65,7 +65,7 @@ _algif_audit() {
         echo -e "  blacklist file    : ${YELLOW}absent${NOC}"
     fi
     echo
-    echo -e "  ${DIM}Userspace AF_ALG users (lsof — may need root):${NOC}"
+    echo -e "  ${DIM}Userspace AF_ALG users (lsof - may need root):${NOC}"
     if command -v lsof >/dev/null; then
         local hits
         hits=$(lsof 2>/dev/null | grep -i AF_ALG || true)
@@ -84,7 +84,7 @@ _algif_audit() {
 
 _algif_apply() {
     if [ "$(id -u)" -ne 0 ]; then
-        echo -e "  ${RED}root required to apply mitigation${NOC} — re-run with sudo."
+        echo -e "  ${RED}root required to apply mitigation${NOC} - re-run with sudo."
         return 1
     fi
     local f=/etc/modprobe.d/disable-algif.conf
@@ -98,7 +98,7 @@ _algif_apply() {
 
 _algif_revert() {
     if [ "$(id -u)" -ne 0 ]; then
-        echo -e "  ${RED}root required to revert${NOC} — re-run with sudo."
+        echo -e "  ${RED}root required to revert${NOC} - re-run with sudo."
         return 1
     fi
     if [ -e /etc/modprobe.d/disable-algif.conf ]; then

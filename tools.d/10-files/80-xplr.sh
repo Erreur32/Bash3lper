@@ -2,7 +2,7 @@
 # title:    xplr
 # desc:     Hackable, minimal, fast Rust file manager with Lua config
 # requires: xplr
-# install:  see "Install" section in doc (no cargo needed — prebuilt binary)
+# install:  see "Install" section in doc (no cargo needed - prebuilt binary)
 # tags:     files,manager,interactive,vim,rust,lua,hackable
 # doc: |
 #   Fully scriptable TUI written in Rust (https://github.com/sayanarijit/xplr).
@@ -10,7 +10,7 @@
 #   defined in Lua, so you can extend it into a fuzzy file picker, a
 #   bookmark manager, etc.
 #
-#   Install on Debian 12 (NOT in apt repos — choose ONE, no cargo needed):
+#   Install on Debian 12 (NOT in apt repos - choose ONE, no cargo needed):
 #     • Prebuilt static binary (recommended, drops in /usr/local/bin):
 #         curl -L -o /tmp/xplr.tgz \
 #           https://github.com/sayanarijit/xplr/releases/latest/download/xplr-linux.tar.gz
@@ -31,7 +31,7 @@
 #   Other:    :            command mode    ?         help
 #             q            quit            Q         quit-and-print
 #
-#   Config:   ~/.config/xplr/init.lua          (Lua — full power)
+#   Config:   ~/.config/xplr/init.lua          (Lua - full power)
 #   Plugins:  https://github.com/sayanarijit/xplr/wiki
 # examples:
 #   xplr                          # current dir

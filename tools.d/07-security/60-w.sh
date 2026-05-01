@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    w
-# desc:     Active sessions and what each user is running — colored
+# desc:     Active sessions and what each user is running - colored
 # requires: w
 # install:  apt install procps
 # tags:     users,sessions,activity
@@ -39,7 +39,7 @@ run() {
                 # only first occurrence
                 sub(from, IP from RST, line)
             }
-            # Highlight WHAT — last-ish field block. We grab from $8 onward.
+            # Highlight WHAT - last-ish field block. We grab from $8 onward.
             what=""
             for (i=8; i<=NF; i++) what = (what ? what " " $i : $i)
             if (what != "") {

@@ -9,7 +9,7 @@
 #   Multi-pane / multi-tab, sidebar with pinned dirs, image preview,
 #   metadata panel, fuzzy search, git status, themes.
 #
-#   Install on Debian 12 (NOT in apt repos — choose ONE, no cargo needed):
+#   Install on Debian 12 (NOT in apt repos - choose ONE, no cargo needed):
 #     • One-liner (prebuilt binary, drops in ~/.local/bin):
 #         bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"
 #     • Manual prebuilt release (audit before running):
@@ -45,7 +45,7 @@ run() {
     local probe
     probe=$(spf --help 2>&1 >/dev/null)  # cheap call, surfaces config errors
     if printf '%s' "$probe" | grep -q 'missing fields'; then
-        echo "  superfile config out of date — running auto-fix…"
+        echo "  superfile config out of date - running auto-fix…"
         spf --fix-config-file 2>&1 | sed 's/^/    /' || true
         spf --fix-hotkeys     2>&1 | sed 's/^/    /' || true
     fi

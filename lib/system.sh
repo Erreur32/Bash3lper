@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# system.sh — host/runtime helpers.
+# system.sh - host/runtime helpers.
 
 # Project root: the directory containing this file's parent (lib/..).
 BASH3LPER_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

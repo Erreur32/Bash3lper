@@ -6,7 +6,7 @@
 # tags:     network,bandwidth,history,daemon
 # doc: |
 #   Logs traffic in a SQLite-ish DB updated by `vnstatd`. Unlike live tools,
-#   vnstat shows historical totals — perfect for ISP quotas.
+#   vnstat shows historical totals - perfect for ISP quotas.
 # examples:
 #   vnstat -s                     # summary (today, yesterday, this month)
 #   vnstat -h                     # last 24 h (hourly)

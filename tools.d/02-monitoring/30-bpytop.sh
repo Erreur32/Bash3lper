@@ -7,7 +7,7 @@
 # best:     yes
 # doc: |
 #   Python rewrite of bashtop, by the same author as btop. Slightly slower
-#   than C++ btop but doesn't need a recent libstdc++ — useful when btop is
+#   than C++ btop but doesn't need a recent libstdc++ - useful when btop is
 #   not yet packaged on the target distro.
 #
 #   Keys: same as btop (Esc menu · q quit · f filter · p/m sort by cpu/mem).

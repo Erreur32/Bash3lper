@@ -6,9 +6,9 @@
 # tags:     system,info,kernel,cpu,distro
 # doc: |
 #   Pretty grouped report:
-#     • Kernel        — uname -a / -r / -m
-#     • Distribution  — /etc/os-release (or lsb_release fallback)
-#     • Hardware      — CPU model, cores, arch, virtualization
+#     • Kernel        - uname -a / -r / -m
+#     • Distribution  - /etc/os-release (or lsb_release fallback)
+#     • Hardware      - CPU model, cores, arch, virtualization
 #   Honors NO_COLOR=1.
 # examples:
 #   uname -a
@@ -66,7 +66,7 @@ run() {
         vendor=$(lscpu | awk -F': +' '/Vendor ID/{print $2; exit}')
         _row "CPU"     "${model:-unknown}"
         _row "Vendor"  "${vendor:-?}"
-        _row "Cores"   "${cores:-?} CPU(s) — ${threads:-?} thread(s)/core"
+        _row "Cores"   "${cores:-?} CPU(s) - ${threads:-?} thread(s)/core"
     else
         _row "CPU" "$(awk -F': ' '/model name/{print $2; exit}' /proc/cpuinfo)"
     fi

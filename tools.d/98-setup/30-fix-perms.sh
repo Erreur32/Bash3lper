@@ -6,7 +6,7 @@
 # tags:     permissions,maintenance
 # doc: |
 #   Runs the bundled `bashelper_fix_owner.sh` (chown + chmod -R u=rwX,go=).
-#   The capital X gives +x only to directories — files are left as-is.
+#   The capital X gives +x only to directories - files are left as-is.
 # examples:
 #   bash scripts/bashelper_fix_owner.sh
 

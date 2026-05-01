@@ -59,7 +59,7 @@
 **Documentation**
 
 >   Runs the bundled `bashelper_fix_owner.sh` (chown + chmod -R u=rwX,go=).
->   The capital X gives +x only to directories — files are left as-is.
+>   The capital X gives +x only to directories - files are left as-is.
 
 **Examples**
 
@@ -83,19 +83,19 @@
 >   Both file managers can show inline image thumbnails in their preview
 >   pane. They take different approaches:
 > 
->   • ranger  — needs two lines in ~/.config/ranger/rc.conf:
+>   • ranger  - needs two lines in ~/.config/ranger/rc.conf:
 >                   set preview_images true
 >                   set preview_images_method chafa
 >               This wrapper adds them idempotently (creates rc.conf if
 >               missing, makes a .bak before any change).
 > 
->   • yazi    — auto-detects the best protocol at startup (kitty graphics,
+>   • yazi    - auto-detects the best protocol at startup (kitty graphics,
 >               iTerm2, sixel, chafa fallback). Nothing to configure: if
 >               your terminal supports any of those, image preview just
 >               works. We just print the detected version and capabilities
 >               so you know what to expect.
 > 
->   After running, open ranger or yazi and navigate onto an image — the
+>   After running, open ranger or yazi and navigate onto an image - the
 >   right-hand preview pane should render it.
 
 **Examples**
@@ -125,7 +125,7 @@
 > 
 >   Then drops symlinks for the Debian-renamed binaries into ~/.local/bin
 >   so the upstream names work (`bat` instead of `batcat`, `fd` instead of `fdfind`).
->   ~/.local/bin must be in your PATH for those symlinks to take effect — most
+>   ~/.local/bin must be in your PATH for those symlinks to take effect - most
 >   distros add it automatically; if not, add this to ~/.bashrc:
 >       export PATH="$HOME/.local/bin:$PATH"
 > 

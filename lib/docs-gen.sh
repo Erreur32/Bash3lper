@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# docs-gen.sh — generate Markdown documentation from plugin metadata.
+# docs-gen.sh - generate Markdown documentation from plugin metadata.
 #
 # Output:
-#   docs/tools/INDEX.md             — top-level table of contents
-#   docs/tools/<category>.md        — one page per category
+#   docs/tools/INDEX.md             - top-level table of contents
+#   docs/tools/<category>.md        - one page per category
 #
 # Usage:
 #   bash3lper-docs-gen           # regenerate everything
@@ -24,7 +24,7 @@ docs_gen_all() {
 
 docs_gen_index() {
     cat <<EOF
-# Bash3lper — Tool catalog
+# Bash3lper - Tool catalog
 
 _Generated automatically from \`tools.d/\` on $(date +%F)._
 
@@ -43,7 +43,7 @@ EOF
         local f
         while IFS= read -r f; do
             plugin_parse "$f"
-            printf -- '- **[%s](%s.md#%s)** — %s' \
+            printf -- '- **[%s](%s.md#%s)** - %s' \
                 "$PLUG_TITLE" "$id" "$(_docs_anchor "$PLUG_TITLE")" "$PLUG_DESC"
             [ -n "$PLUG_TAGS" ] && printf '  _<sub>%s</sub>_' "$PLUG_TAGS"
             echo
@@ -73,8 +73,8 @@ EOF
 > ${PLUG_DESC}
 
 - **Status:** ${status}
-- **Requires:** \`${PLUG_REQUIRES:-—}\`
-- **Tags:** ${PLUG_TAGS:-—}
+- **Requires:** \`${PLUG_REQUIRES:--}\`
+- **Tags:** ${PLUG_TAGS:--}
 - **Plugin:** \`${f#${BASH3LPER_ROOT}/}\`
 
 EOF

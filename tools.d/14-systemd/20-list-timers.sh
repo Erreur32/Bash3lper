@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    List timers
-# desc:     systemd timers — when each one fires next, what it triggers
+# desc:     systemd timers - when each one fires next, what it triggers
 # requires: systemctl
 # install:  (systemd)
 # tags:     systemd,timers,cron,scheduled

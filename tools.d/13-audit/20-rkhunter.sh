@@ -7,9 +7,9 @@
 # tags:     audit,rootkit,malware,scan,intrusion
 # doc: |
 #   Two complementary scanners:
-#     • rkhunter   — file/dir signatures, known rootkit hashes, suspicious
+#     • rkhunter   - file/dir signatures, known rootkit hashes, suspicious
 #                    network ports, hidden processes, tampered binaries
-#     • chkrootkit — heuristics-based, faster, less noisy, fewer false +
+#     • chkrootkit - heuristics-based, faster, less noisy, fewer false +
 #
 #   This entry runs whichever is installed (rkhunter first; chkrootkit as
 #   a secondary scan if you want both). For rkhunter, refresh the

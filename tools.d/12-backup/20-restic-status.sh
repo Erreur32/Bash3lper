@@ -12,7 +12,7 @@
 #
 #   What it shows: snapshots list, cumulative size, raw vs. restore-size,
 #   and a `restic check` integrity verification (no --read-data so it stays
-#   fast — pass `full` at the prompt to opt into the long deep-read check).
+#   fast - pass `full` at the prompt to opt into the long deep-read check).
 # examples:
 #   restic snapshots
 #   restic stats latest

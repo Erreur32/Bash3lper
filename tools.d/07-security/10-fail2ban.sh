@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # title:    fail2ban status
-# desc:     Active jails and banned IPs — grouped & colored
+# desc:     Active jails and banned IPs - grouped & colored
 # requires: fail2ban-client
 # install:  apt install fail2ban
 # tags:     security,bans,ssh,intrusion
 # doc: |
 #   Pretty grouped report:
-#     • Service       — running state, jails configured
-#     • Per jail      — failed (current/total), banned (current/total)
-#     • Banned IPs    — listed inline; "(none)" when empty
+#     • Service       - running state, jails configured
+#     • Per jail      - failed (current/total), banned (current/total)
+#     • Banned IPs    - listed inline; "(none)" when empty
 #   Counts are colored: green = 0, yellow = some, red = many.
 #   Honors NO_COLOR=1.
 # examples:
@@ -52,7 +52,7 @@ run() {
         svc_state=$(systemctl is-active fail2ban 2>/dev/null || echo "unknown")
     fi
 
-    _hdr "🛡  fail2ban — service"
+    _hdr "🛡  fail2ban - service"
     case "$svc_state" in
         active)   printf "  ${C_KEY}%-18s${C_RST} ${C_OK}%s${C_RST}\n"   "State" "active" ;;
         inactive) printf "  ${C_KEY}%-18s${C_RST} ${C_BAD}%s${C_RST}\n"  "State" "inactive" ;;

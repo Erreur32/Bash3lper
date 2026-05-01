@@ -12,8 +12,8 @@
 #   actions before pulling the trigger.
 #
 #   Two modes:
-#     • Manual review — what this entry runs, against the cached package list
-#     • Automatic    — once enabled in /etc/apt/listchanges.conf, apt itself
+#     • Manual review - what this entry runs, against the cached package list
+#     • Automatic    - once enabled in /etc/apt/listchanges.conf, apt itself
 #                      will pause to show you the changelog at upgrade time
 # examples:
 #   apt-listchanges --apt --frontend=text

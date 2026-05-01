@@ -7,7 +7,7 @@
 # doc: |
 #   Audits a curated set of sysctl knobs that mitigate broad classes of
 #   local privilege-escalation kernel bugs (e.g. CVE-2024-1086 nf_tables
-#   needed unprivileged user namespaces — disabling them blunts that
+#   needed unprivileged user namespaces - disabling them blunts that
 #   class entirely). Read-only by default.
 #
 #   Knobs audited:
@@ -80,12 +80,12 @@ _sysctl_audit() {
 
 _sysctl_apply() {
     if [ "$(id -u)" -ne 0 ]; then
-        echo -e "  ${RED}root required${NOC} — re-run with sudo."
+        echo -e "  ${RED}root required${NOC} - re-run with sudo."
         return 1
     fi
     local f=/etc/sysctl.d/99-bash3lper-hardening.conf
     {
-        echo "# Written by bash3lper hardening — see tools.d/11-hardening/40-sysctl-hardening.sh"
+        echo "# Written by bash3lper hardening - see tools.d/11-hardening/40-sysctl-hardening.sh"
         local key
         while IFS= read -r key; do
             # Skip knobs the running kernel doesn't expose, otherwise sysctl
@@ -102,13 +102,13 @@ _sysctl_apply() {
 
 _sysctl_revert() {
     if [ "$(id -u)" -ne 0 ]; then
-        echo -e "  ${RED}root required${NOC} — re-run with sudo."
+        echo -e "  ${RED}root required${NOC} - re-run with sudo."
         return 1
     fi
     if [ -e /etc/sysctl.d/99-bash3lper-hardening.conf ]; then
         rm -f /etc/sysctl.d/99-bash3lper-hardening.conf
         sysctl --system >/dev/null
-        echo -e "  ${GREEN}removed and reloaded${NOC} — running values revert at next boot"
+        echo -e "  ${GREEN}removed and reloaded${NOC} - running values revert at next boot"
     else
         echo "  nothing to revert."
     fi

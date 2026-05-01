@@ -11,7 +11,7 @@
 #   sudo. NOPASSWD by default; use "--ask" to require a password.
 #
 #   Use case: you logged in as `debian32`, did `sudo ./bash3lper`, sudo
-#   refused with "user is not allowed to execute"  — run this as root once
+#   refused with "user is not allowed to execute"  - run this as root once
 #   to whitelist the user.
 #
 #   Manage from the shell:
@@ -20,7 +20,7 @@
 #     bashelper_grant-sudo.sh del <user>            # revoke
 #     bashelper_grant-sudo.sh list                  # list current grants
 #
-#   The rule limits sudo to bash3lper ONLY — it does not give a general
+#   The rule limits sudo to bash3lper ONLY - it does not give a general
 #   sudo shell. Removing the file in /etc/sudoers.d/ revokes access.
 # examples:
 #   bashelper_grant-sudo.sh                         # interactive

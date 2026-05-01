@@ -48,7 +48,7 @@ run() {
 
     # Local path: tilde-expand and verify it exists.
     case "$target" in
-        http://*|https://*|ftp://*) ;;  # URL — leave as-is
+        http://*|https://*|ftp://*) ;;  # URL - leave as-is
         *)
             target="${target/#\~/$HOME}"
             if [ ! -e "$target" ]; then

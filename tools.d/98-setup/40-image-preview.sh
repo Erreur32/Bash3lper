@@ -8,19 +8,19 @@
 #   Both file managers can show inline image thumbnails in their preview
 #   pane. They take different approaches:
 #
-#   • ranger  — needs two lines in ~/.config/ranger/rc.conf:
+#   • ranger  - needs two lines in ~/.config/ranger/rc.conf:
 #                   set preview_images true
 #                   set preview_images_method chafa
 #               This wrapper adds them idempotently (creates rc.conf if
 #               missing, makes a .bak before any change).
 #
-#   • yazi    — auto-detects the best protocol at startup (kitty graphics,
+#   • yazi    - auto-detects the best protocol at startup (kitty graphics,
 #               iTerm2, sixel, chafa fallback). Nothing to configure: if
 #               your terminal supports any of those, image preview just
 #               works. We just print the detected version and capabilities
 #               so you know what to expect.
 #
-#   After running, open ranger or yazi and navigate onto an image — the
+#   After running, open ranger or yazi and navigate onto an image - the
 #   right-hand preview pane should render it.
 # examples:
 #   ranger --copy-config=rc            # generate a default rc.conf
@@ -38,7 +38,7 @@ run() {
     # ── ranger ──────────────────────────────────────────────────────────
     printf "\n${C_HDR}ranger${C_RST}\n"
     if command -v ranger >/dev/null 2>&1; then
-        # Detect ranger version. `chafa` was added in 1.9.4 — earlier versions
+        # Detect ranger version. `chafa` was added in 1.9.4 - earlier versions
         # crash hard ("ImgDisplayUnsupportedException") if you set it. We
         # therefore pick a method that the *running* ranger actually accepts.
         local rver rmajor rminor rpatch
@@ -76,7 +76,7 @@ run() {
             mkdir -p "$rc_dir"
 
             if [ ! -f "$rc" ]; then
-                printf "  ${C_DIM}rc.conf not found — generating defaults via 'ranger --copy-config=rc'${C_RST}\n"
+                printf "  ${C_DIM}rc.conf not found - generating defaults via 'ranger --copy-config=rc'${C_RST}\n"
                 ranger --copy-config=rc >/dev/null 2>&1 || : > "$rc"
             fi
 
@@ -119,7 +119,7 @@ run() {
             fi
         fi
     else
-        printf "  ${C_WARN}ranger not installed${C_RST} — apt install ranger\n"
+        printf "  ${C_WARN}ranger not installed${C_RST} - apt install ranger\n"
     fi
 
     # ── yazi ────────────────────────────────────────────────────────────
@@ -127,10 +127,10 @@ run() {
     if command -v yazi >/dev/null 2>&1; then
         local yv; yv=$(yazi --version 2>/dev/null | head -1)
         printf "  ${C_OK}detected${C_RST} ${yv}\n"
-        printf "  ${C_DIM}Image preview is automatic — yazi picks the best${C_RST}\n"
+        printf "  ${C_DIM}Image preview is automatic - yazi picks the best${C_RST}\n"
         printf "  ${C_DIM}protocol (kitty/iTerm2/sixel) and falls back to chafa.${C_RST}\n"
     else
-        printf "  ${C_WARN}yazi not installed${C_RST} — cargo install --locked yazi-fm yazi-cli\n"
+        printf "  ${C_WARN}yazi not installed${C_RST} - cargo install --locked yazi-fm yazi-cli\n"
     fi
 
     # ── Terminal capabilities ───────────────────────────────────────────

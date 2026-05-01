@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    Big files in /var/log
-# desc:     Top 10 largest files under /var/log — sized & colored
+# desc:     Top 10 largest files under /var/log - sized & colored
 # requires: find
 # install:  (built-in)
 # tags:     disk,logs,find

@@ -6,7 +6,7 @@
 # tags:     network,capture,packets,diag,security
 # doc: |
 #   Packet sniffer. Filter syntax is BPF (`man pcap-filter`).
-#   This launcher captures 50 packets then exits — adjust below if needed.
+#   This launcher captures 50 packets then exits - adjust below if needed.
 # examples:
 #   tcpdump -i eth0 -n -c 50
 #   tcpdump -i any port 443

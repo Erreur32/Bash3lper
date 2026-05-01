@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    Last logins
-# desc:     last -F (recent successful logins) — colored
+# desc:     last -F (recent successful logins) - colored
 # requires: last
 # install:  apt install util-linux
 # tags:     security,users,audit

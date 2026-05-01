@@ -81,7 +81,7 @@
 
 ## Big files in /var/log
 
-> Top 10 largest files under /var/log — sized & colored
+> Top 10 largest files under /var/log - sized & colored
 
 - **Status:** ✅ available
 - **Requires:** `find`
@@ -104,7 +104,7 @@
 
 ## lsof open files
 
-> List open files (and sockets) — human SIZE, colored, paged
+> List open files (and sockets) - human SIZE, colored, paged
 
 - **Status:** ✅ available
 - **Requires:** `lsof`

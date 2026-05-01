@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 # title:    Quick stats (live)
-# desc:     Live dashboard — load/CPU/temps/RAM/disks/uptime, auto-refresh
+# desc:     Live dashboard - load/CPU/temps/RAM/disks/uptime, auto-refresh
 # requires: awk df free uname
-# install:  (built-in) — optional: lm-sensors, sysstat, hddtemp
+# install:  (built-in) - optional: lm-sensors, sysstat, hddtemp
 # tags:     system,info,stats,live,dashboard,load,uptime,temperature
 # doc: |
 #   Live auto-refreshing dashboard:
 #     • Uptime + boot time
-#     • Load 1/5/15  — colored bar (load1 / nproc)
-#     • CPU usage    — bar (Δ /proc/stat between ticks, no iostat needed)
-#     • CPU temp     — lm-sensors (CPU Temp/Core 0/Tdie/Tctl/Package id/temp1)
-#     • Motherboard  — lm-sensors (Sys Temp/Board Temp)
-#     • GPU temp     — lm-sensors (edge/junction/GPU/Tgpu)
-#     • HDD temps    — hddtemp -n /dev/<sd|hd|nvme>* (per disk)
-#     • Fan speed    — lm-sensors
-#     • Memory       — bar (used / total) + swap when present
-#     • Disk free    — / and $HOME
-#     • System info  — kernel, pkg manager, last update (apt/dnf/pacman/…)
+#     • Load 1/5/15  - colored bar (load1 / nproc)
+#     • CPU usage    - bar (Δ /proc/stat between ticks, no iostat needed)
+#     • CPU temp     - lm-sensors (CPU Temp/Core 0/Tdie/Tctl/Package id/temp1)
+#     • Motherboard  - lm-sensors (Sys Temp/Board Temp)
+#     • GPU temp     - lm-sensors (edge/junction/GPU/Tgpu)
+#     • HDD temps    - hddtemp -n /dev/<sd|hd|nvme>* (per disk)
+#     • Fan speed    - lm-sensors
+#     • Memory       - bar (used / total) + swap when present
+#     • Disk free    - / and $HOME
+#     • System info  - kernel, pkg manager, last update (apt/dnf/pacman/…)
 #   Press any key to exit. Refresh interval: BASH3LPER_STATS_INTERVAL (default 2s).
 # examples:
 #   BASH3LPER_STATS_INTERVAL=1 …    # 1-second refresh
@@ -238,12 +238,12 @@ run() {
         else                       printf '\e[H'
         fi
 
-        # — Header —
-        printf "${C_HDR}📊  Bash3lper — live stats${C_RST}  ${C_DIM}(%s @ %s)${C_RST}\e[K\n" \
+        # - Header -
+        printf "${C_HDR}📊  Bash3lper - live stats${C_RST}  ${C_DIM}(%s @ %s)${C_RST}\e[K\n" \
             "$hostname" "$(date '+%H:%M:%S')"
         printf "${C_HR}%s${C_RST}\e[K\n" "$LINE"
 
-        # — Uptime / Load —
+        # - Uptime / Load -
         local upretty boot la1 la5 la15 procs
         upretty=$(uptime -p 2>/dev/null | sed 's/^up //')
         boot=$(   uptime -s 2>/dev/null)
@@ -260,14 +260,14 @@ run() {
             "Load" "$(_bar "$la1_x100" "$ncpu_x100" 24)" \
             "$la1" "$la5" "$la15" "$ncpu" "$procs"
 
-        # — CPU usage —
+        # - CPU usage -
         local cpu_u cpu_s cpu_t
         read -r cpu_u cpu_s cpu_t < <(_sample_cpu)
         local cpu_t_int; cpu_t_int=$(awk -v x="$cpu_t" 'BEGIN{printf "%d", x}')
         printf "  ${C_KEY}%-14s${C_RST} %s  ${C_DIM}user=%s%% sys=%s%%${C_RST}\e[K\n" \
             "CPU" "$(_bar "$cpu_t_int" 100 24)" "$cpu_u" "$cpu_s"
 
-        # — Temps / fan —
+        # - Temps / fan -
         local t_cpu t_mb t_gpu fan_rpm
         read -r t_cpu t_mb t_gpu fan_rpm < <(_sample_temps)
         _print_temp() {  # label value
@@ -287,7 +287,7 @@ run() {
             printf "  ${C_KEY}%-14s${C_RST} ${C_DIM}n/a${C_RST}\e[K\n" "Fan"
         fi
 
-        # — Memory —
+        # - Memory -
         local mem_avail mem_used swapt swapf swapu
         mem_avail=$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)
         swapt=$(    awk '/^SwapTotal:/   {print $2}' /proc/meminfo)
@@ -309,14 +309,14 @@ run() {
             printf "  ${C_KEY}%-14s${C_RST} ${C_DIM}no swap${C_RST}\e[K\n" "Swap"
         fi
 
-        # — Disks (sampled each tick — cheap) —
+        # - Disks (sampled each tick - cheap) -
         local disk_root disk_home
         disk_root=$(df -h /     2>/dev/null | awk 'NR==2 {print $4" free / "$2}')
         disk_home=$(df -h "$HOME" 2>/dev/null | awk 'NR==2 {print $4" free / "$2}')
         printf "  ${C_KEY}%-14s${C_RST} ${C_VAL}%s${C_RST}\e[K\n" "Disk /"      "${disk_root:-n/a}"
         printf "  ${C_KEY}%-14s${C_RST} ${C_VAL}%s${C_RST}\e[K\n" "Disk \$HOME" "${disk_home:-n/a}"
 
-        # — HDD temps (hddtemp; silent if not installed) —
+        # - HDD temps (hddtemp; silent if not installed) -
         local hdds; hdds=$(_sample_hddtemps)
         if [ -n "$hdds" ]; then
             local pair name temp tc line=""
@@ -330,7 +330,7 @@ run() {
             printf "  ${C_KEY}%-14s${C_RST} ${C_DIM}no readable disks (try sudo)${C_RST}\e[K\n" "HDD temps"
         fi
 
-        # — Static system —
+        # - Static system -
         printf "  ${C_HR}%s${C_RST}\e[K\n" "$LINE"
         printf "  ${C_KEY}%-14s${C_RST} ${C_VAL}%s${C_RST}  ${C_DIM}(%s · last update %s)${C_RST}\e[K\n" \
             "Kernel" "$kernel" "$pm" "$last_update"
@@ -347,7 +347,7 @@ run() {
         printf "  ${C_KEY}%-22s${C_RST} ${C_VAL}%s${C_RST}\e[K\n" \
             "IP LAN ($lan_iface)" "$lan_ip"
 
-        # — Footer —
+        # - Footer -
         printf "\n${C_DIM}>>  press any key to exit · refresh every %ss · BASH3LPER_STATS_INTERVAL to tune${C_RST}\e[K\n" "$interval"
         # Erase any trailing rows from previous frames.
         printf '\e[J'

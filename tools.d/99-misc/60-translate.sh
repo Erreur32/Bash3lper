@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    Translate (online)
-# desc:     translate-shell — Google/Bing/Yandex backends, zero config
+# desc:     translate-shell - Google/Bing/Yandex backends, zero config
 # requires: trans
 # install:  apt install translate-shell
 # cmd:      trans [src:dst] "text"
@@ -10,9 +10,9 @@
 #   internet. Wraps the `trans` CLI from translate-shell.
 #
 #   This launcher gives you three modes:
-#     1. one-shot — type the text, get the translation
-#     2. REPL    — leave text empty to drop into `trans -shell`
-#     3. brief   — `-b` mode (one-line output, scriptable)
+#     1. one-shot - type the text, get the translation
+#     2. REPL    - leave text empty to drop into `trans -shell`
+#     3. brief   - `-b` mode (one-line output, scriptable)
 #
 #   Useful trans flags (when running directly):
 #     trans :fr "hello"               # auto-detect → French
@@ -40,7 +40,7 @@ run() {
 
     read -r -p "  Text (empty = open REPL): " text
     if [ -z "$text" ]; then
-        # REPL mode — `trans -shell` is interactive.
+        # REPL mode - `trans -shell` is interactive.
         if [ "$src" = "auto" ]; then
             run_traced "$(printf 'trans -shell -t %q' "$tgt")"
         else

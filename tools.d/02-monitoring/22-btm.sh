@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    bottom (btm)
-# desc:     Modern top with widgets — CPU, RAM, net, disks, GPU, process tree
+# desc:     Modern top with widgets - CPU, RAM, net, disks, GPU, process tree
 # requires: btm
 # install:  apt install bottom
 # cmd:      btm

@@ -7,8 +7,8 @@
 # tags:     benchmark,network,iperf,throughput
 # doc: |
 #   Two roles:
-#     [s] server — `iperf3 -s` (default port 5201). Runs until you Ctrl-C.
-#     [c] client — `iperf3 -c HOST` connects and reports throughput.
+#     [s] server - `iperf3 -s` (default port 5201). Runs until you Ctrl-C.
+#     [c] client - `iperf3 -c HOST` connects and reports throughput.
 #
 #   On the client side this launcher offers a few flags:
 #     -t SECS         test duration (default 10)

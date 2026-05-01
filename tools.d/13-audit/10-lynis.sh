@@ -10,7 +10,7 @@
 #   Runs the Lynis system audit: ~300 checks across boot loader, kernel,
 #   authentication, networking, scheduled tasks, file permissions, malware
 #   indicators, etc. Produces an actionable list of warnings + suggestions
-#   plus a hardening index score (0–100).
+#   plus a hardening index score (0-100).
 #
 #   This entry runs `--quick` (no interactive pause). For a deeper run:
 #     sudo lynis audit system --pentest          # extra remote-host probes

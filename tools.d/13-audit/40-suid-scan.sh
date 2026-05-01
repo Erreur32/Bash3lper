@@ -8,7 +8,7 @@
 #   Walks every local filesystem (-xdev) for files with the SUID or SGID
 #   bit set, then compares them against a list of well-known legitimate
 #   ones (sudo, mount, ping, su, passwd, …). Anything outside that list
-#   is flagged in red — those are the candidates worth investigating.
+#   is flagged in red - those are the candidates worth investigating.
 #
 #   What's "unusual" here is heuristic: a custom binary that legitimately
 #   needs SUID will also be flagged. Use the listing as a starting point,

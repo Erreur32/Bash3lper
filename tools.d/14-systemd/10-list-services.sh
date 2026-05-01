@@ -6,8 +6,8 @@
 # tags:     systemd,services,units,list
 # doc: |
 #   Two reports:
-#     • Running     — `systemctl list-units --type=service --state=running`
-#     • Enabled     — `systemctl list-unit-files --type=service --state=enabled`
+#     • Running     - `systemctl list-units --type=service --state=running`
+#     • Enabled     - `systemctl list-unit-files --type=service --state=enabled`
 #   The intersection (enabled AND running) is your normal steady state.
 #   An enabled service that's not running is worth investigating.
 # examples:

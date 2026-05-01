@@ -6,10 +6,10 @@
 # tags:     system,info,network,dns
 # doc: |
 #   Grouped report:
-#     • Identity   — short / FQDN / domain
-#     • Addresses  — IPv4 + IPv6 per interface (ip -br)
-#     • DNS        — nameservers (/etc/resolv.conf or resolvectl)
-#     • Gateway    — default route + public IP (best-effort)
+#     • Identity   - short / FQDN / domain
+#     • Addresses  - IPv4 + IPv6 per interface (ip -br)
+#     • DNS        - nameservers (/etc/resolv.conf or resolvectl)
+#     • Gateway    - default route + public IP (best-effort)
 # examples:
 #   hostname -s
 #   hostname -f

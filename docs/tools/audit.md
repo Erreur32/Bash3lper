@@ -16,7 +16,7 @@
 >   Runs the Lynis system audit: ~300 checks across boot loader, kernel,
 >   authentication, networking, scheduled tasks, file permissions, malware
 >   indicators, etc. Produces an actionable list of warnings + suggestions
->   plus a hardening index score (0–100).
+>   plus a hardening index score (0-100).
 > 
 >   This entry runs `--quick` (no interactive pause). For a deeper run:
 >     sudo lynis audit system --pentest          # extra remote-host probes
@@ -49,9 +49,9 @@
 **Documentation**
 
 >   Two complementary scanners:
->     • rkhunter   — file/dir signatures, known rootkit hashes, suspicious
+>     • rkhunter   - file/dir signatures, known rootkit hashes, suspicious
 >                    network ports, hidden processes, tampered binaries
->     • chkrootkit — heuristics-based, faster, less noisy, fewer false +
+>     • chkrootkit - heuristics-based, faster, less noisy, fewer false +
 > 
 >   This entry runs whichever is installed (rkhunter first; chkrootkit as
 >   a secondary scan if you want both). For rkhunter, refresh the
@@ -82,7 +82,7 @@
 
 >   Two complementary views:
 >     1. `sshd -T` dumps the *effective* sshd config (after Match blocks),
->        so you see what's really applied — not just what's in the file.
+>        so you see what's really applied - not just what's in the file.
 >        We highlight the most security-relevant directives.
 >     2. `ssh-audit localhost` scans key exchanges, ciphers, MACs, host
 >        keys and rates every algorithm (recommended / weak / deprecated).
@@ -113,7 +113,7 @@
 >   Walks every local filesystem (-xdev) for files with the SUID or SGID
 >   bit set, then compares them against a list of well-known legitimate
 >   ones (sudo, mount, ping, su, passwd, …). Anything outside that list
->   is flagged in red — those are the candidates worth investigating.
+>   is flagged in red - those are the candidates worth investigating.
 > 
 >   What's "unusual" here is heuristic: a custom binary that legitimately
 >   needs SUID will also be flagged. Use the listing as a starting point,

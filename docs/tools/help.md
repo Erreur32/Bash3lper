@@ -14,8 +14,8 @@
 **Documentation**
 
 >   Two layers:
->     1. `cheat-cheatsheets` — community-curated topics (tar, awk, sshd, …)
->     2. ~/.config/cheat/cheatsheets/personal — your own snippets, edit
+>     1. `cheat-cheatsheets` - community-curated topics (tar, awk, sshd, …)
+>     2. ~/.config/cheat/cheatsheets/personal - your own snippets, edit
 >        with `cheat -e TOPIC`
 > 
 >   Useful flags:

@@ -8,9 +8,9 @@
 # best:     yes
 # doc: |
 #   Interactive wrapper around rsync with three presets:
-#     • home    — copies $HOME, skips ~/.cache, ~/snap, ~/.local/share/Trash
-#     • etc     — copies /etc, preserving xattrs/ACLs (needs root for full read)
-#     • custom  — you type the source path and we apply the standard preset
+#     • home    - copies $HOME, skips ~/.cache, ~/snap, ~/.local/share/Trash
+#     • etc     - copies /etc, preserving xattrs/ACLs (needs root for full read)
+#     • custom  - you type the source path and we apply the standard preset
 #
 #   Always asks for confirmation before the destructive run, with a
 #   mandatory dry-run shown first (the same command + `-n`). Common flags:

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # title:    Translate (offline)
-# desc:     argos-translate — local neural translation, 100% offline
+# desc:     argos-translate - local neural translation, 100% offline
 # requires: bash
 # install:  python3 -m venv ~/.venvs/argos && source ~/.venvs/argos/bin/activate && pip install argostranslate
 # tags:     fun,language,translate,offline,local,argos,privacy
 # doc: |
 #   Privacy-first translator: nothing leaves your machine. Uses argos-translate
-#   (neural MT models, ~80–200 MB per language pair). Models are downloaded
+#   (neural MT models, ~80-200 MB per language pair). Models are downloaded
 #   once via `argospm` then run locally.
 #
 #   Where this tool looks for argos-translate (in order):
@@ -14,13 +14,13 @@
 #     2. ~/.venvs/argos/bin/argos-translate             (recommended venv)
 #     3. $BASH3LPER_ARGOS_BIN                           (override)
 #
-#   First-time setup (Debian — pick ONE):
-#     # Option A — venv (recommended, no system breakage)
+#   First-time setup (Debian - pick ONE):
+#     # Option A - venv (recommended, no system breakage)
 #     apt install python3-venv python3-pip
 #     python3 -m venv ~/.venvs/argos
 #     source ~/.venvs/argos/bin/activate
 #     pip install argostranslate
-#     # Option B — system-wide (Debian 12+ requires the override)
+#     # Option B - system-wide (Debian 12+ requires the override)
 #     pip install argostranslate --break-system-packages
 #
 #   Install language pairs (one-time, with internet):
@@ -91,12 +91,12 @@ run() {
 
     read -r -p "  Text (empty = read from stdin until EOF): " text
     if [ -z "$text" ]; then
-        echo "  Reading stdin — finish with Ctrl-D:"
+        echo "  Reading stdin - finish with Ctrl-D:"
         text=$(cat)
         [ -z "$text" ] && return 0
     fi
 
-    # Pass text as positional argument — works across argos-translate versions.
+    # Pass text as positional argument - works across argos-translate versions.
     # `printf %q` handles spaces, quotes and newlines safely for `eval`.
     run_traced "$(printf '%q --from-lang %q --to-lang %q -- %q' \
         "$argos" "$src" "$tgt" "$text")"

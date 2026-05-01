@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bashelper_grant-sudo.sh — grant/revoke a user the right to run
+# bashelper_grant-sudo.sh - grant/revoke a user the right to run
 # bash3lper via sudo (without password by default).
 #
 # Drops a single rule file in /etc/sudoers.d/, validates with `visudo -c`
@@ -60,14 +60,14 @@ write_rule() {
     local tmp; tmp="$(mktemp)"
     {
         echo "# Bash3lper sudoers rule"
-        echo "# Generated $(date -Iseconds) — managed by bashelper_grant-sudo.sh"
+        echo "# Generated $(date -Iseconds) - managed by bashelper_grant-sudo.sh"
         echo "# Removing this file revokes the grant."
         printf '%s ALL=(root) %s%s\n' "$user" "$pwflag" "$BIN"
     } > "$tmp"
 
     local out
     if ! out=$(visudo -cf "$tmp" 2>&1); then
-        ko "syntax check failed for the new rule — aborting, no change made"
+        ko "syntax check failed for the new rule - aborting, no change made"
         printf "%s\n" "$out" | sed "s/^/      ${C_DIM}/; s/$/${C_RST}/" >&2
         rm -f "$tmp"
         return 1
@@ -77,7 +77,7 @@ write_rule() {
 
     if ! out=$(visudo -c 2>&1); then
         rm -f "$file"
-        ko "global sudoers became invalid — change rolled back"
+        ko "global sudoers became invalid - change rolled back"
         printf "${C_DIM}      visudo -c said:${C_RST}\n" >&2
         printf "%s\n" "$out" | sed "s/^/      ${C_DIM}/; s/$/${C_RST}/" >&2
         printf "${C_DIM}      → another file in /etc/sudoers.d/ is already broken (not our rule).${C_RST}\n" >&2
@@ -151,7 +151,7 @@ cmd_list() {
 
 usage() {
     cat <<EOF
-${C_BOLD}bashelper_grant-sudo.sh${C_RST} — manage sudo access for Bash3lper
+${C_BOLD}bashelper_grant-sudo.sh${C_RST} - manage sudo access for Bash3lper
 
 Usage (run as root):
   $0 add <user> [--ask]   grant sudo on $BIN  (default = NOPASSWD)

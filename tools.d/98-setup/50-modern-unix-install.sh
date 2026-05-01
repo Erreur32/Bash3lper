@@ -11,7 +11,7 @@
 #
 #   Then drops symlinks for the Debian-renamed binaries into ~/.local/bin
 #   so the upstream names work (`bat` instead of `batcat`, `fd` instead of `fdfind`).
-#   ~/.local/bin must be in your PATH for those symlinks to take effect — most
+#   ~/.local/bin must be in your PATH for those symlinks to take effect - most
 #   distros add it automatically; if not, add this to ~/.bashrc:
 #       export PATH="$HOME/.local/bin:$PATH"
 #
@@ -49,7 +49,7 @@ run() {
     apt-get update
     # Use --no-install-recommends to keep the install lean.
     apt-get install -y --no-install-recommends "${pkgs[@]}" || {
-        echo "  Some packages may not exist on this Debian release — check the log above."
+        echo "  Some packages may not exist on this Debian release - check the log above."
     }
 
     # Debian binary-rename quirks → expose upstream names.

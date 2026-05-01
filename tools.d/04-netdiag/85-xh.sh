@@ -7,7 +7,7 @@
 # tags:     netdiag,http,curl,httpie,xh,api
 # doc: |
 #   HTTPie-compatible syntax in a Rust binary. Defaults that matter:
-#     • follows redirects automatically? NO — opt in with -F
+#     • follows redirects automatically? NO - opt in with -F
 #     • prints headers + body, prettified for JSON / HTML
 #     • uses HTTPS when scheme is missing
 #

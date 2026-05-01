@@ -71,7 +71,7 @@ run() {
     printf "  ${C_KEY}Action:${C_RST}\n"
     printf "   ${C_KEY}e${C_RST}) edit      ${C_DIM}(crontab -u %s -e)${C_RST}\n" "$user"
     printf "   ${C_KEY}l${C_RST}) list      ${C_DIM}(crontab -u %s -l)${C_RST}\n" "$user"
-    printf "   ${C_KEY}r${C_RST}) remove    ${C_BAD}(DESTRUCTIVE — backup first)${C_RST}\n"
+    printf "   ${C_KEY}r${C_RST}) remove    ${C_BAD}(DESTRUCTIVE - backup first)${C_RST}\n"
     printf "   ${C_KEY}q${C_RST}) cancel\n"
     local act; read -rp "  choice: " act
 

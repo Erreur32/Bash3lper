@@ -6,9 +6,9 @@
 # tags:     system,memory,ram,swap,info
 # doc: |
 #   Grouped report:
-#     • RAM     — total/used/free/buff/cached + usage bar
-#     • Swap    — total/used/free + usage bar
-#     • Top 5   — heaviest processes by RSS
+#     • RAM     - total/used/free/buff/cached + usage bar
+#     • Swap    - total/used/free + usage bar
+#     • Top 5   - heaviest processes by RSS
 # examples:
 #   free -h
 #   free -m -s 2

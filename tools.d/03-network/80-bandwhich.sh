@@ -7,9 +7,9 @@
 # tags:     network,bandwidth,bandwhich,process,tui
 # doc: |
 #   Splits the wire into three live tables:
-#     1. Process            — totals per binary
-#     2. Connection         — per-flow source/dest/port
-#     3. Remote address     — totals per remote IP (rDNS resolved)
+#     1. Process            - totals per binary
+#     2. Connection         - per-flow source/dest/port
+#     3. Remote address     - totals per remote IP (rDNS resolved)
 #
 #   Needs root or CAP_NET_RAW + CAP_NET_ADMIN to sniff the interface.
 #   Filter the interface with `-i IFACE`; otherwise it picks the first

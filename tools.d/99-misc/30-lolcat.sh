@@ -15,7 +15,7 @@
 #     -S N       seed for deterministic colors
 #     -a         animate (simulated typing of colors)
 #     -d N       duration of animation (in 'n' frames)
-#     -t         truecolor (24-bit) — needs a 24-bit terminal
+#     -t         truecolor (24-bit) - needs a 24-bit terminal
 #     -f         force coloring even when not on a TTY
 # examples:
 #   echo "Hello" | lolcat

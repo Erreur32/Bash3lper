@@ -14,9 +14,9 @@
 **Documentation**
 
 >   Interactive wrapper around rsync with three presets:
->     • home    — copies $HOME, skips ~/.cache, ~/snap, ~/.local/share/Trash
->     • etc     — copies /etc, preserving xattrs/ACLs (needs root for full read)
->     • custom  — you type the source path and we apply the standard preset
+>     • home    - copies $HOME, skips ~/.cache, ~/snap, ~/.local/share/Trash
+>     • etc     - copies /etc, preserving xattrs/ACLs (needs root for full read)
+>     • custom  - you type the source path and we apply the standard preset
 > 
 >   Always asks for confirmation before the destructive run, with a
 >   mandatory dry-run shown first (the same command + `-n`). Common flags:
@@ -52,7 +52,7 @@
 > 
 >   What it shows: snapshots list, cumulative size, raw vs. restore-size,
 >   and a `restic check` integrity verification (no --read-data so it stays
->   fast — pass `full` at the prompt to opt into the long deep-read check).
+>   fast - pass `full` at the prompt to opt into the long deep-read check).
 
 **Examples**
 

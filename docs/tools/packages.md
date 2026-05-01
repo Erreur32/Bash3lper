@@ -138,7 +138,7 @@
 >   Scans running processes against current shared libs and the running
 >   kernel; reports anything still mapping a now-deleted file (i.e.
 >   anything that was upgraded under it). Default mode here is `-r l`:
->     • -r l   list-only — never asks to restart, never restarts anything
+>     • -r l   list-only - never asks to restart, never restarts anything
 >   Use this after `apt upgrade` to know what to bounce manually.
 
 **Examples**
@@ -199,8 +199,8 @@
 >   actions before pulling the trigger.
 > 
 >   Two modes:
->     • Manual review — what this entry runs, against the cached package list
->     • Automatic    — once enabled in /etc/apt/listchanges.conf, apt itself
+>     • Manual review - what this entry runs, against the cached package list
+>     • Automatic    - once enabled in /etc/apt/listchanges.conf, apt itself
 >                      will pause to show you the changelog at upgrade time
 
 **Examples**

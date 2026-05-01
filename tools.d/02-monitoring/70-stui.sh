@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    s-tui
-# desc:     Stress-Terminal UI — CPU temperature, frequency and power graphs
+# desc:     Stress-Terminal UI - CPU temperature, frequency and power graphs
 # requires: s-tui
 # install:  apt install s-tui
 # tags:     cpu,temperature,power,interactive,benchmark

@@ -4,7 +4,7 @@
 
 ## Quick stats (live)
 
-> Live dashboard — load/CPU/temps/RAM/disks/uptime, auto-refresh
+> Live dashboard - load/CPU/temps/RAM/disks/uptime, auto-refresh
 
 - **Status:** ✅ available
 - **Requires:** `awk df free uname`
@@ -15,16 +15,16 @@
 
 >   Live auto-refreshing dashboard:
 >     • Uptime + boot time
->     • Load 1/5/15  — colored bar (load1 / nproc)
->     • CPU usage    — bar (Δ /proc/stat between ticks, no iostat needed)
->     • CPU temp     — lm-sensors (CPU Temp/Core 0/Tdie/Tctl/Package id/temp1)
->     • Motherboard  — lm-sensors (Sys Temp/Board Temp)
->     • GPU temp     — lm-sensors (edge/junction/GPU/Tgpu)
->     • HDD temps    — hddtemp -n /dev/<sd|hd|nvme>* (per disk)
->     • Fan speed    — lm-sensors
->     • Memory       — bar (used / total) + swap when present
->     • Disk free    — / and $HOME
->     • System info  — kernel, pkg manager, last update (apt/dnf/pacman/…)
+>     • Load 1/5/15  - colored bar (load1 / nproc)
+>     • CPU usage    - bar (Δ /proc/stat between ticks, no iostat needed)
+>     • CPU temp     - lm-sensors (CPU Temp/Core 0/Tdie/Tctl/Package id/temp1)
+>     • Motherboard  - lm-sensors (Sys Temp/Board Temp)
+>     • GPU temp     - lm-sensors (edge/junction/GPU/Tgpu)
+>     • HDD temps    - hddtemp -n /dev/<sd|hd|nvme>* (per disk)
+>     • Fan speed    - lm-sensors
+>     • Memory       - bar (used / total) + swap when present
+>     • Disk free    - / and $HOME
+>     • System info  - kernel, pkg manager, last update (apt/dnf/pacman/…)
 >   Press any key to exit. Refresh interval: BASH3LPER_STATS_INTERVAL (default 2s).
 
 **Examples**
@@ -52,9 +52,9 @@
 **Documentation**
 
 >   Pretty grouped report:
->     • Kernel        — uname -a / -r / -m
->     • Distribution  — /etc/os-release (or lsb_release fallback)
->     • Hardware      — CPU model, cores, arch, virtualization
+>     • Kernel        - uname -a / -r / -m
+>     • Distribution  - /etc/os-release (or lsb_release fallback)
+>     • Hardware      - CPU model, cores, arch, virtualization
 >   Honors NO_COLOR=1.
 
 **Examples**
@@ -82,9 +82,9 @@
 **Documentation**
 
 >   Grouped report:
->     • Boot      — boot timestamp, pretty uptime
->     • Load      — 1/5/15 min averages, color-coded against #CPU
->     • Sessions  — quick session count from `who`
+>     • Boot      - boot timestamp, pretty uptime
+>     • Load      - 1/5/15 min averages, color-coded against #CPU
+>     • Sessions  - quick session count from `who`
 
 **Examples**
 
@@ -109,10 +109,10 @@
 **Documentation**
 
 >   Grouped report:
->     • Identity   — short / FQDN / domain
->     • Addresses  — IPv4 + IPv6 per interface (ip -br)
->     • DNS        — nameservers (/etc/resolv.conf or resolvectl)
->     • Gateway    — default route + public IP (best-effort)
+>     • Identity   - short / FQDN / domain
+>     • Addresses  - IPv4 + IPv6 per interface (ip -br)
+>     • DNS        - nameservers (/etc/resolv.conf or resolvectl)
+>     • Gateway    - default route + public IP (best-effort)
 
 **Examples**
 
@@ -139,9 +139,9 @@
 **Documentation**
 
 >   Grouped report:
->     • RAM     — total/used/free/buff/cached + usage bar
->     • Swap    — total/used/free + usage bar
->     • Top 5   — heaviest processes by RSS
+>     • RAM     - total/used/free/buff/cached + usage bar
+>     • Swap    - total/used/free + usage bar
+>     • Top 5   - heaviest processes by RSS
 
 **Examples**
 
@@ -191,9 +191,9 @@
 **Documentation**
 
 >   Grouped report:
->     • Logins   — last 20 successful sessions (from /var/log/wtmp)
->     • Reboots  — last 5 boots
->     • Failed   — last 10 failed attempts (lastb, needs root)
+>     • Logins   - last 20 successful sessions (from /var/log/wtmp)
+>     • Reboots  - last 5 boots
+>     • Failed   - last 10 failed attempts (lastb, needs root)
 >   Override count with BASH3LPER_LAST_N (default 20).
 
 **Examples**

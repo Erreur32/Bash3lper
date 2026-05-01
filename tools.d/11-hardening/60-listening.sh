@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    listening services
-# desc:     Map TCP/UDP listeners to PID/binary — surface attack-surface
+# desc:     Map TCP/UDP listeners to PID/binary - surface attack-surface
 # requires: ss
 # install:  apt install iproute2
 # tags:     security,network,audit,exposure
@@ -20,7 +20,7 @@
 
 run() {
     if [ "$(id -u)" -ne 0 ]; then
-        echo -e "  ${YELLOW}note: running as non-root — PID/binary columns may be empty${NOC}"
+        echo -e "  ${YELLOW}note: running as non-root - PID/binary columns may be empty${NOC}"
         echo
     fi
     echo -e "${BOLD}── TCP listeners ──${NOC}"

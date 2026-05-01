@@ -70,7 +70,7 @@
 
 ## btop
 
-> Modern resource monitor (CPU/RAM/disk/net/proc) — C++ successor of bpytop
+> Modern resource monitor (CPU/RAM/disk/net/proc) - C++ successor of bpytop
 
 - **Status:** ✅ available
 - **Requires:** `btop`
@@ -99,7 +99,7 @@
 
 ## bottom (btm)
 
-> Modern top with widgets — CPU, RAM, net, disks, GPU, process tree
+> Modern top with widgets - CPU, RAM, net, disks, GPU, process tree
 
 - **Status:** ✅ available
 - **Requires:** `btm`
@@ -151,7 +151,7 @@
 **Documentation**
 
 >   Python rewrite of bashtop, by the same author as btop. Slightly slower
->   than C++ btop but doesn't need a recent libstdc++ — useful when btop is
+>   than C++ btop but doesn't need a recent libstdc++ - useful when btop is
 >   not yet packaged on the target distro.
 > 
 >   Keys: same as btop (Esc menu · q quit · f filter · p/m sort by cpu/mem).
@@ -248,7 +248,7 @@
 
 ## s-tui
 
-> Stress-Terminal UI — CPU temperature, frequency and power graphs
+> Stress-Terminal UI - CPU temperature, frequency and power graphs
 
 - **Status:** ✅ available
 - **Requires:** `s-tui`
@@ -296,7 +296,7 @@
 
 ## viddy
 
-> Modern `watch` — live diff highlighting, time-machine playback
+> Modern `watch` - live diff highlighting, time-machine playback
 
 - **Status:** ✅ available
 - **Requires:** `bash`
@@ -306,9 +306,9 @@
 **Documentation**
 
 >   Drop-in replacement for `watch` with three killer features:
->     • diff highlighting — changed bytes light up red/green
->     • time-machine     — pause and scroll back through every past frame
->     • pty mode         — works with curses programs (top, htop, …)
+>     • diff highlighting - changed bytes light up red/green
+>     • time-machine     - pause and scroll back through every past frame
+>     • pty mode         - works with curses programs (top, htop, …)
 > 
 >   Project page: https://github.com/sachaos/viddy
 > 

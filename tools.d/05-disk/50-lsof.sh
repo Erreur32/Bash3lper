@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    lsof open files
-# desc:     List open files (and sockets) — human SIZE, colored, paged
+# desc:     List open files (and sockets) - human SIZE, colored, paged
 # requires: lsof
 # install:  apt install lsof bat
 # tags:     disk,files,sockets,process,diag

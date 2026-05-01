@@ -88,10 +88,10 @@
 
 >   The reference disk benchmarker. This launcher offers four canned
 >   profiles run against a 1 GiB temp file:
->     [r]  random read     — IOPS-bound (DBs, browsing)
->     [w]  random write    — IOPS-bound (write workloads)
->     [s]  sequential read — throughput (large file scans)
->     [S]  sequential write— throughput (backups, ingest)
+>     [r]  random read     - IOPS-bound (DBs, browsing)
+>     [w]  random write    - IOPS-bound (write workloads)
+>     [s]  sequential read - throughput (large file scans)
+>     [S]  sequential write- throughput (backups, ingest)
 > 
 >   Each run uses libaio, queue depth 32, 4 KiB blocks, direct I/O.
 >   The test file is created in the directory you pick, then deleted
@@ -123,8 +123,8 @@
 **Documentation**
 
 >   Two roles:
->     [s] server — `iperf3 -s` (default port 5201). Runs until you Ctrl-C.
->     [c] client — `iperf3 -c HOST` connects and reports throughput.
+>     [s] server - `iperf3 -s` (default port 5201). Runs until you Ctrl-C.
+>     [c] client - `iperf3 -c HOST` connects and reports throughput.
 > 
 >   On the client side this launcher offers a few flags:
 >     -t SECS         test duration (default 10)

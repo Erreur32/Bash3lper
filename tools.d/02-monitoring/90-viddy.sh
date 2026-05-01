@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # title:    viddy
-# desc:     Modern `watch` — live diff highlighting, time-machine playback
+# desc:     Modern `watch` - live diff highlighting, time-machine playback
 # requires: bash
-# install:  (bundled — bin/viddy, static x86-64 binary)
+# install:  (bundled - bin/viddy, static x86-64 binary)
 # cmd:      viddy -d -t -n 2 <command>
 # tags:     monitoring,watch,viddy,live,diff,time-machine
 # doc: |
 #   Drop-in replacement for `watch` with three killer features:
-#     • diff highlighting — changed bytes light up red/green
-#     • time-machine     — pause and scroll back through every past frame
-#     • pty mode         — works with curses programs (top, htop, …)
+#     • diff highlighting - changed bytes light up red/green
+#     • time-machine     - pause and scroll back through every past frame
+#     • pty mode         - works with curses programs (top, htop, …)
 #
 #   Project page: https://github.com/sachaos/viddy
 #

@@ -42,7 +42,7 @@ run() {
         fi
         paths+=("$p")
     done
-    [ "${#paths[@]}" -eq 0 ] && { echo "  no paths — cancelled"; return 0; }
+    [ "${#paths[@]}" -eq 0 ] && { echo "  no paths - cancelled"; return 0; }
 
     read -r -p "  Tag (optional): " tag
     local tag_arg=""

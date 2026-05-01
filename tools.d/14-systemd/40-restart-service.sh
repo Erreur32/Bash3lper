@@ -8,7 +8,7 @@
 #   Interactive restart that protects against typos:
 #     1. autocompletes from the loaded units (with fzf if installed)
 #     2. shows the unit's current state
-#     3. RE-ASKS for the unit name to confirm — no double-tap "y" footgun
+#     3. RE-ASKS for the unit name to confirm - no double-tap "y" footgun
 #     4. runs `systemctl restart NAME`
 #     5. prints the resulting status
 #
@@ -41,7 +41,7 @@ run() {
     echo "  About to run: systemctl restart $unit"
     read -r -p "  Re-type the unit name to confirm: " confirm
     if [ "$confirm" != "$unit" ]; then
-        echo "  names differ — aborted."
+        echo "  names differ - aborted."
         return 1
     fi
 

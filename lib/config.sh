@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# config.sh — load ~/.config/bash3lper/config (KEY=value).
+# config.sh - load ~/.config/bash3lper/config (KEY=value).
 # Only knobs the user has explicitly set are honored; everything else stays at
 # its sensible auto-detected default.
 #

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# colors.sh — single source of truth for terminal colors.
+# colors.sh - single source of truth for terminal colors.
 # Auto-detects TTY: emits empty strings when stdout is not a terminal so logs
 # and pipes stay clean.
 

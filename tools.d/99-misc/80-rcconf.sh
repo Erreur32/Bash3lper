@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    rcconf live
-# desc:     Hybrid rcconf — toggle services enable/disable in a dialog TUI
+# desc:     Hybrid rcconf - toggle services enable/disable in a dialog TUI
 # requires: dialog
 # install:  apt install dialog
 # tags:     services,systemd,sysv,rcconf,toggle,interactive
@@ -29,7 +29,7 @@
 
 run() {
     if [ "$(id -u)" -ne 0 ]; then
-        echo "  rcconf must enable/disable services — re-run as root."
+        echo "  rcconf must enable/disable services - re-run as root."
         echo "  Tip: sudo bash3lper, or use the 'Grant sudo' entry first."
         return 1
     fi

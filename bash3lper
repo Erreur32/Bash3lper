@@ -3,7 +3,6 @@
 #
 # Behaviour:
 #   bash3lper           → launch the new TUI (plugin-based, single-key)
-#   bash3lper --legacy  → launch the previous Bash3lper.sh menu
 #   bash3lper --dial    → launch the whiptail/dialog front-end
 #   bash3lper --help
 #   bash3lper --version
@@ -23,6 +22,8 @@ source "${BASH3LPER_ROOT}/lib/config.sh"
 source "${BASH3LPER_ROOT}/lib/ui.sh"
 # shellcheck source=lib/plugin.sh
 source "${BASH3LPER_ROOT}/lib/plugin.sh"
+# shellcheck source=lib/favorites.sh
+source "${BASH3LPER_ROOT}/lib/favorites.sh"
 # shellcheck source=lib/menu.sh
 source "${BASH3LPER_ROOT}/lib/menu.sh"
 
@@ -36,7 +37,6 @@ Bash3lper ${BASH3LPER_VERSION}
 Usage: bash3lper [OPTION] [COMMAND]
   -h, --help        show this help
   -v, --version     show version
-      --legacy      launch the v1 menu (Bash3lper.sh)
       --dial        launch the dialog/whiptail front-end
       --no-banner   skip the ASCII banner this run
 
@@ -50,7 +50,6 @@ while [ $# -gt 0 ]; do
     case "$1" in
         -h|--help)    usage; exit 0 ;;
         -v|--version) echo "Bash3lper ${BASH3LPER_VERSION}"; exit 0 ;;
-        --legacy)     exec "${BASH3LPER_ROOT}/Bash3lper.sh" ;;
         --dial)       exec "${BASH3LPER_ROOT}/Bash3lper-dial.sh" ;;
         --no-banner)  export BASH3LPER_NO_BANNER=1; shift ;;
         docs)         # shellcheck source=lib/docs-gen.sh

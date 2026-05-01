@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# menu.sh — render category and tool menus, hotkey-driven.
+# menu.sh - render category and tool menus, hotkey-driven.
 
 # Pick a single-letter hotkey for a label, avoiding clashes.
 # Result is written into the global PICKED_KEY (NOT echoed). USED_KEYS must be
-# the caller's associative array (we mutate it in-place — no subshell).
+# the caller's associative array (we mutate it in-place - no subshell).
 # Try each char of the label first (case-sensitive: lowercase, then uppercase),
 # then fall back to a-z, A-Z, 0-9.
 _menu_pick_hotkey() {
@@ -46,7 +46,7 @@ menu_categories() {
     local choice ids=() labels=() hotkeys=() i cursor=0
     # Reserve global shortcuts so they can't collide with category hotkeys.
     declare -A USED_KEYS=(
-        [q]=q [Q]=q [/]='/' [d]=d [D]=D [i]=i [I]=I [?]='?' [+]='+'
+        [q]=q [Q]=q [/]='/' [d]=d [D]=D [i]=i [I]=I [?]='?' [+]='+' [F]=F
     )
     local PICKED_KEY=""
     while IFS=: read -r id label; do
@@ -74,7 +74,7 @@ menu_categories() {
         done
         echo
         write_legend \
-            "[Up/Dn] navigate  [Enter] select  [letter] hotkey" \
+            "[Up/Dn] navigate  [Enter] select  [letter] hotkey  [F] favorites" \
             "[/] search  [d] dialog  [+] install  [i] info  [?] help  [q] quit"
         printf '  %b\n' "$(_header_statusline)"
         echo
@@ -88,6 +88,7 @@ menu_categories() {
             '?')              menu_help ;;
             '/')              menu_search ;;
             i|I)              menu_info ;;
+            F)                menu_favorites ;;
             '+')              menu_install_missing ;;
             d|D)              [ -x "$BASH3LPER_ROOT/Bash3lper-dial.sh" ] && \
                                 "$BASH3LPER_ROOT/Bash3lper-dial.sh" ;;
@@ -302,9 +303,18 @@ menu_tools() {
             desc_text=""
             [ "$desc_w" -gt 0 ] && desc_text="${descs[i]:0:$desc_w}"
 
+            # 2-char status column: best="* " (yellow), fav="+ " (cyan).
+            # If both, show "*+" with each char in its own color.
+            local _b=" " _f=" "
+            [ "${bests[i]}" = "1" ] && _b="*"
+            fav_is_pinned "${files[i]}" 2>/dev/null && _f="+"
             local best_mark="  "
-            if [ "${bests[i]}" = "1" ]; then
+            if [ "$_b" = "*" ] && [ "$_f" = "+" ]; then
+                best_mark="${YELLOW}${BOLD}*${NOC}${BLUE}${BOLD}+${NOC}"
+            elif [ "$_b" = "*" ]; then
                 best_mark="${YELLOW}${BOLD}*${NOC} "
+            elif [ "$_f" = "+" ]; then
+                best_mark="${BLUE}${BOLD}+${NOC} "
             fi
             local title_disp="${titles[i]}"
             if [ "${bests[i]}" = "1" ]; then
@@ -325,7 +335,7 @@ menu_tools() {
             else
                 # Missing: show 'x' + description (same column layout as available
                 # tools). The install command is intentionally NOT displayed here
-                # — it can be huge (curl|tar pipelines) and would push the row
+                # - it can be huge (curl|tar pipelines) and would push the row
                 # off the side. It still shows up clearly when the user triggers
                 # install via [+] or by trying to launch the tool.
                 printf '  %s[%s%s%s] %s %s%-22s%s %sx %s %s%s%s\n' \
@@ -339,7 +349,7 @@ menu_tools() {
         done
         echo
         write_legend \
-            "[Up/Dn] navigate  [Enter] launch  [letter] hotkey" \
+            "[Up/Dn] navigate  [Enter] launch  [letter] hotkey  [*] pin/unpin" \
             "[?] doc on tool  [Esc/q/Left] back"
         printf '  %b\n' "$(_header_statusline)"
         echo
@@ -350,6 +360,7 @@ menu_tools() {
             DOWN)           (( cursor = (cursor + 1) % n )) ;;
             ENTER|RIGHT)    _menu_tools_activate "$cursor" ;;
             q|Q|ESC|LEFT)   return ;;
+            '*')            fav_toggle "${files[cursor]}" >/dev/null ;;
             '?')            menu_pick_doc files titles hotkeys ;;
             *)
                 for i in "${!hotkeys[@]}"; do
@@ -366,6 +377,118 @@ menu_tools() {
 
 # Show mini-doc for a chosen tool.
 # Args are *names* of arrays already populated by menu_tools (bash 4.3 namerefs).
+# Render the favorites menu - a flat list of pinned plugins from any
+# category. Same launch logic as menu_tools (activate, install on demand,
+# pin/unpin) but each row is prefixed with the category label so you know
+# where each tool lives.
+menu_favorites() {
+    local files=() titles=() descs=() avails=() installs=() hotkeys=() cmds=() bests=() cats=()
+    local f cat_id cat_label labels_map cursor=0 i
+    declare -A USED_KEYS=( [q]=q [Q]=q [?]='?' )
+    local PICKED_KEY=""
+
+    # Build a lookup of category-id → pretty label.
+    declare -A CAT_LABEL=()
+    while IFS=: read -r cat_id cat_label; do CAT_LABEL[$cat_id]="$cat_label"; done < <(plugin_list_categories)
+
+    while IFS= read -r f; do
+        plugin_parse "$f"
+        files+=("$f")
+        titles+=("$PLUG_TITLE")
+        descs+=("$PLUG_DESC")
+        installs+=("$PLUG_INSTALL")
+        cmds+=("$PLUG_CMD")
+        case "${PLUG_BEST,,}" in yes|true|1) bests+=(1) ;; *) bests+=(0) ;; esac
+        if plugin_available; then avails+=(1); else avails+=(0); fi
+        # Derive the category id from the directory name (drop NN- prefix).
+        local cdir; cdir=$(basename "$(dirname "$f")")
+        local cid="${cdir#*-}"
+        cats+=("${CAT_LABEL[$cid]:-$cid}")
+        _menu_pick_hotkey "$PLUG_TITLE"
+        hotkeys+=("$PICKED_KEY")
+    done < <(fav_list)
+
+    if [ "${#files[@]}" -eq 0 ]; then
+        write_header "FAVORITES"
+        echo -e "  ${YELLOW}No favorites pinned yet.${NOC}"
+        echo
+        echo -e "  ${DIM}Open any category, move the cursor onto a tool"
+        echo -e "  and press [*] to pin it. The menu reappears here.${NOC}"
+        echo
+        pause
+        return
+    fi
+    local n=${#files[@]}
+
+    while :; do
+        write_header "FAVORITES"
+
+        for i in "${!files[@]}"; do
+            local cursor_open letter_color
+            if [ "$i" -eq "$cursor" ]; then
+                cursor_open="${ORANGE1}>${NOC} "
+                letter_color="$ORANGE1"
+            else
+                cursor_open="  "
+                letter_color="$YELLOW"
+            fi
+
+            # Same dual-marker (best * / fav +) layout as menu_tools.
+            local _b=" " _f="+"   # always pinned here
+            [ "${bests[i]}" = "1" ] && _b="*"
+            local mark="${BLUE}${BOLD}+${NOC} "
+            [ "$_b" = "*" ] && mark="${YELLOW}${BOLD}*${NOC}${BLUE}${BOLD}+${NOC}"
+
+            if [ "${avails[i]}" = "1" ]; then
+                printf '  %s[%s%s%s] %s %s%-22s%s %s%-14s%s  %s%s%s\n' \
+                    "$cursor_open" \
+                    "$letter_color" "${hotkeys[i]}" "$NOC" \
+                    "$mark" \
+                    "$BOLD" "${titles[i]}" "$NOC" \
+                    "$DIM" "${cats[i]}" "$NOC" \
+                    "$DIM" "${descs[i]}" "$NOC"
+            else
+                printf '  %s[%s%s%s] %s %s%-22s%s %sx%s %s%-14s%s  %s%s%s\n' \
+                    "$cursor_open" \
+                    "$letter_color" "${hotkeys[i]}" "$NOC" \
+                    "$mark" \
+                    "$DIM" "${titles[i]}" "$NOC" \
+                    "$RED$BOLD" "$NOC" \
+                    "$DIM" "${cats[i]}" "$NOC" \
+                    "$DIM" "${descs[i]}" "$NOC"
+            fi
+        done
+        echo
+        write_legend \
+            "[Up/Dn] navigate  [Enter] launch  [letter] hotkey  [*] unpin" \
+            "[?] doc on tool  [Esc/q/Left] back"
+        echo
+        printf '  %s>%s ' "$ORANGE1" "$NOC"
+        local choice; choice=$(read_key)
+        case "$choice" in
+            UP)             (( cursor = (cursor - 1 + n) % n )) ;;
+            DOWN)           (( cursor = (cursor + 1) % n )) ;;
+            ENTER|RIGHT)    _menu_tools_activate "$cursor" ;;
+            q|Q|ESC|LEFT)   return ;;
+            '*')
+                fav_toggle "${files[cursor]}" >/dev/null
+                # The unpinned entry just disappeared - rebuild and break out.
+                menu_favorites; return
+                ;;
+            '?')            menu_pick_doc files titles hotkeys ;;
+            *)
+                for i in "${!hotkeys[@]}"; do
+                    if [ "${hotkeys[i]}" = "$choice" ]; then
+                        cursor=$i
+                        _menu_tools_activate "$i"
+                        break
+                    fi
+                done
+                ;;
+        esac
+    done
+}
+
 menu_pick_doc() {
     local -n _files=$1 _titles=$2 _hotkeys=$3
     printf '  Doc for which tool? '

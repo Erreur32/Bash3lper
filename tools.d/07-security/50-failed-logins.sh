@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # title:    Failed logins
-# desc:     lastb -F (failed login attempts, root only) — colored
+# desc:     lastb -F (failed login attempts, root only) - colored
 # requires: lastb
 # install:  apt install util-linux
 # tags:     security,users,audit,intrusion
 # doc: |
 #   Reads /var/log/btmp; needs root. Pair with fail2ban for active defense.
-#   Wrapper colors USER (cyan), TTY (dim), source IP/host (red — every line
+#   Wrapper colors USER (cyan), TTY (dim), source IP/host (red - every line
 #   here is a failed attempt). If you're not root, you'll see "Permission
-#   denied" — re-run with sudo.
+#   denied" - re-run with sudo.
 # examples:
 #   lastb -F | head -30
 #   lastb -p now                  # currently failing
@@ -23,7 +23,7 @@ run() {
     if ! lastb -F 2>/dev/null | head -1 | grep -q .; then
         # lastb prints permission errors on stderr; surface a friendlier hint.
         if [ "$(id -u)" -ne 0 ]; then
-            echo "  /var/log/btmp is root-only — re-run with sudo."
+            echo "  /var/log/btmp is root-only - re-run with sudo."
             return
         fi
     fi

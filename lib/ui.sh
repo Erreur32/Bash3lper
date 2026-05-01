@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ui.sh — header, banner, pause and single-key input.
+# ui.sh - header, banner, pause and single-key input.
 
 BASH3LPER_BANNER_MIN_COLS=70
 BASH3LPER_BANNER_MIN_LINES=20
@@ -76,7 +76,7 @@ pause() {
     local msg="${1:-Press any key to continue...}"
     printf '%s%s%s' "$YELLOW" "$msg" "$NOC"
     # Single keystroke (no Enter needed). Eats arrow-key escape sequences too,
-    # so ↑↓←→ also dismiss the prompt — same dynamic as the menu.
+    # so ↑↓←→ also dismiss the prompt - same dynamic as the menu.
     if [ -t 0 ]; then
         local k rest
         IFS= read -rsn1 k
@@ -97,7 +97,7 @@ read_key() {
     IFS= read -rsn1 k || return 1
     case "$k" in
         $'\x1b')
-            # Escape sequence — try to read the rest with a short timeout.
+            # Escape sequence - try to read the rest with a short timeout.
             if IFS= read -rsn2 -t 0.05 rest 2>/dev/null; then
                 case "$rest" in
                     '[A') echo UP ;;

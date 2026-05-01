@@ -13,15 +13,15 @@
 
 **Documentation**
 
->   Grouped report — every scheduled job source on the box:
->     • User crontabs    — every login user (UID ≥ 1000) with a non-empty
+>   Grouped report - every scheduled job source on the box:
+>     • User crontabs    - every login user (UID ≥ 1000) with a non-empty
 >                          crontab; root crontab too if present
->     • System crontab   — /etc/crontab
->     • Drop-ins         — /etc/cron.d/*
->     • Periodic dirs    — /etc/cron.{hourly,daily,weekly,monthly}/
->     • Anacron          — /etc/anacrontab (if installed)
->     • systemd timers   — `systemctl list-timers --all`
->     • Service status   — cron.service / atd.service active state
+>     • System crontab   - /etc/crontab
+>     • Drop-ins         - /etc/cron.d/*
+>     • Periodic dirs    - /etc/cron.{hourly,daily,weekly,monthly}/
+>     • Anacron          - /etc/anacrontab (if installed)
+>     • systemd timers   - `systemctl list-timers --all`
+>     • Service status   - cron.service / atd.service active state
 > 
 >   Comments and env lines are dimmed so real schedules pop. Honors NO_COLOR=1.
 

@@ -22,7 +22,7 @@
 
 run() {
     if [ "$(id -u)" -ne 0 ]; then
-        echo "  debsums reads protected files — re-run with sudo for full coverage."
+        echo "  debsums reads protected files - re-run with sudo for full coverage."
     fi
     echo "  Scanning… (silent output = nothing to report)"
     debsums -c

@@ -210,7 +210,7 @@ memory()
 # Function : network
 network()
 {
-    # Use iproute2 (ip) — `ifconfig` from net-tools is no longer installed by default.
+    # Use iproute2 (ip) - `ifconfig` from net-tools is no longer installed by default.
     INTERFACES=`ip -br link show | awk '{print $1}' | grep -v '^lo$'`
 
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    Image browser
-# desc:     TUI image gallery — fuzzy filename search with live chafa preview
+# desc:     TUI image gallery - fuzzy filename search with live chafa preview
 # requires: fzf chafa
 # install:  apt install fzf chafa
 # tags:     fun,images,tui,browser,fzf,chafa
@@ -11,7 +11,7 @@
 #   to quit the browser.
 #
 #   Why this and not a full file manager?
-#   • zero config — works as soon as fzf and chafa are installed
+#   • zero config - works as soon as fzf and chafa are installed
 #   • works over SSH on minimal terminals (chafa falls back to Unicode
 #     blocks in the preview pane and to sixels/kitty in fullscreen if
 #     your terminal supports it)
@@ -72,7 +72,7 @@ run() {
         # Esc / Ctrl-C → exit cleanly.
         [ -z "$selected" ] && return 0
 
-        # Slideshow the selection in fullscreen — chafa picks the best protocol
+        # Slideshow the selection in fullscreen - chafa picks the best protocol
         # automatically (sixel/kitty/iterm) and falls back to symbols.
         clear
         local f

@@ -7,7 +7,7 @@
 > Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead
 
 - **Status:** ✅ available
-- **Requires:** `—`
+- **Requires:** `-`
 - **Tags:** security,kernel,cve,patch,af_alg,copyfail
 - **Plugin:** `tools.d/11-hardening/10-algif-aead.sh`
 
@@ -18,7 +18,7 @@
 >   Issue
 >     A 2017 in-place optimization in the kernel's algif_aead module
 >     (AF_ALG socket family) can let cached pages end up in a writable
->     destination scatter-gather list — a kernel-memory disclosure path
+>     destination scatter-gather list - a kernel-memory disclosure path
 >     reachable from any user able to open an AF_ALG socket.
 > 
 >   Fix order (recommended)
@@ -29,7 +29,7 @@
 >        it can't be auto-loaded, and remove it from the running kernel.
 > 
 >   What this plugin does
->     Audit (default): only reports state — no changes.
+>     Audit (default): only reports state - no changes.
 >       - whether the module is loaded
 >       - whether a blacklist file already exists
 >       - any process currently holding an AF_ALG socket (lsof / ss)
@@ -39,7 +39,7 @@
 > 
 >   What this DOES NOT break
 >     dm-crypt/LUKS, kTLS, IPsec/XFRM, SSH, kernel keyrings, default
->     OpenSSL/GnuTLS/NSS builds — all use the in-kernel crypto API
+>     OpenSSL/GnuTLS/NSS builds - all use the in-kernel crypto API
 >     directly and do NOT go through AF_ALG.
 > 
 >   What this MAY affect
@@ -51,7 +51,7 @@
 > 
 >   Untrusted workloads (containers, sandboxes, CI runners)
 >     Block AF_ALG socket creation via seccomp regardless of patch state
->     — an extra defence-in-depth layer.
+>     - an extra defence-in-depth layer.
 
 **Examples**
 
@@ -69,7 +69,7 @@
 > Show running kernel, taint flags, mitigations summary
 
 - **Status:** ✅ available
-- **Requires:** `—`
+- **Requires:** `-`
 - **Tags:** security,kernel,info,mitigations
 - **Plugin:** `tools.d/11-hardening/20-kernel-status.sh`
 
@@ -95,7 +95,7 @@
 > Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups
 
 - **Status:** ✅ available
-- **Requires:** `—`
+- **Requires:** `-`
 - **Tags:** security,cve,audit,versions
 - **Plugin:** `tools.d/11-hardening/30-cve-quickcheck.sh`
 
@@ -137,7 +137,7 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 > Audit/apply kernel runtime hardening (kptr, dmesg, kexec, fs.protected, userns)
 
 - **Status:** ✅ available
-- **Requires:** `—`
+- **Requires:** `-`
 - **Tags:** security,sysctl,kernel,hardening,lpe
 - **Plugin:** `tools.d/11-hardening/40-sysctl-hardening.sh`
 
@@ -145,7 +145,7 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 
 >   Audits a curated set of sysctl knobs that mitigate broad classes of
 >   local privilege-escalation kernel bugs (e.g. CVE-2024-1086 nf_tables
->   needed unprivileged user namespaces — disabling them blunts that
+>   needed unprivileged user namespaces - disabling them blunts that
 >   class entirely). Read-only by default.
 > 
 >   Knobs audited:
@@ -176,14 +176,14 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 > List SUID/SGID binaries, flag those NOT shipped by a dpkg package
 
 - **Status:** ✅ available
-- **Requires:** `—`
+- **Requires:** `-`
 - **Tags:** security,suid,audit,privesc
 - **Plugin:** `tools.d/11-hardening/50-suid-audit.sh`
 
 **Documentation**
 
 >   Walks /usr /bin /sbin /opt /srv looking for files with the SUID or SGID
->   bit set. Cross-checks each path against `dpkg -S` — anything not
+>   bit set. Cross-checks each path against `dpkg -S` - anything not
 >   tracked by a Debian package is flagged in red (likely candidates for
 >   review: hand-rolled installers, leftovers from build-from-source,
 >   suspicious binaries).
@@ -200,7 +200,7 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 
 ## listening services
 
-> Map TCP/UDP listeners to PID/binary — surface attack-surface
+> Map TCP/UDP listeners to PID/binary - surface attack-surface
 
 - **Status:** ✅ available
 - **Requires:** `ss`

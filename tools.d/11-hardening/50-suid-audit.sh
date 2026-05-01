@@ -6,7 +6,7 @@
 # tags:     security,suid,audit,privesc
 # doc: |
 #   Walks /usr /bin /sbin /opt /srv looking for files with the SUID or SGID
-#   bit set. Cross-checks each path against `dpkg -S` — anything not
+#   bit set. Cross-checks each path against `dpkg -S` - anything not
 #   tracked by a Debian package is flagged in red (likely candidates for
 #   review: hand-rolled installers, leftovers from build-from-source,
 #   suspicious binaries).
@@ -53,6 +53,6 @@ run() {
         "$( [ "$unpkg" -gt 0 ] && echo "$RED$BOLD" || echo "$GREEN" )" \
         "$unpkg" "$NOC"
     if [ "$unpkg" -gt 0 ]; then
-        echo -e "  ${DIM}Review unpackaged SUID/SGID binaries — they are common LPE vectors.${NOC}"
+        echo -e "  ${DIM}Review unpackaged SUID/SGID binaries - they are common LPE vectors.${NOC}"
     fi
 }

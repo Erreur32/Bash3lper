@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    btop
-# desc:     Modern resource monitor (CPU/RAM/disk/net/proc) — C++ successor of bpytop
+# desc:     Modern resource monitor (CPU/RAM/disk/net/proc) - C++ successor of bpytop
 # requires: btop
 # install:  apt install btop
 # tags:     cpu,memory,disk,network,interactive

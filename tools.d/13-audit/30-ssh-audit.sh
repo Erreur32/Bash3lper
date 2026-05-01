@@ -8,7 +8,7 @@
 # doc: |
 #   Two complementary views:
 #     1. `sshd -T` dumps the *effective* sshd config (after Match blocks),
-#        so you see what's really applied — not just what's in the file.
+#        so you see what's really applied - not just what's in the file.
 #        We highlight the most security-relevant directives.
 #     2. `ssh-audit localhost` scans key exchanges, ciphers, MACs, host
 #        keys and rates every algorithm (recommended / weak / deprecated).
@@ -47,6 +47,6 @@ run() {
         echo "── ssh-audit ──"
         ssh-audit localhost 2>&1 || true
     else
-        echo "  ssh-audit not installed (apt install ssh-audit) — skipping algo audit."
+        echo "  ssh-audit not installed (apt install ssh-audit) - skipping algo audit."
     fi
 }

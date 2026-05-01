@@ -6,9 +6,9 @@
 # tags:     system,info,load
 # doc: |
 #   Grouped report:
-#     • Boot      — boot timestamp, pretty uptime
-#     • Load      — 1/5/15 min averages, color-coded against #CPU
-#     • Sessions  — quick session count from `who`
+#     • Boot      - boot timestamp, pretty uptime
+#     • Load      - 1/5/15 min averages, color-coded against #CPU
+#     • Sessions  - quick session count from `who`
 # examples:
 #   uptime
 #   uptime -p             # "up 4 days, 7 hours"

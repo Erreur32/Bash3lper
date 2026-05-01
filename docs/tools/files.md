@@ -86,7 +86,7 @@
 >   Multi-pane / multi-tab, sidebar with pinned dirs, image preview,
 >   metadata panel, fuzzy search, git status, themes.
 > 
->   Install on Debian 12 (NOT in apt repos — choose ONE, no cargo needed):
+>   Install on Debian 12 (NOT in apt repos - choose ONE, no cargo needed):
 >     • One-liner (prebuilt binary, drops in ~/.local/bin):
 >         bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"
 >     • Manual prebuilt release (audit before running):
@@ -255,7 +255,7 @@
 
 > Hackable, minimal, fast Rust file manager with Lua config
 
-- **Status:** ❌ not installed (`see "Install" section in doc (no cargo needed — prebuilt binary)`)
+- **Status:** ❌ not installed (`see "Install" section in doc (no cargo needed - prebuilt binary)`)
 - **Requires:** `xplr`
 - **Tags:** files,manager,interactive,vim,rust,lua,hackable
 - **Plugin:** `tools.d/10-files/80-xplr.sh`
@@ -267,7 +267,7 @@
 >   defined in Lua, so you can extend it into a fuzzy file picker, a
 >   bookmark manager, etc.
 > 
->   Install on Debian 12 (NOT in apt repos — choose ONE, no cargo needed):
+>   Install on Debian 12 (NOT in apt repos - choose ONE, no cargo needed):
 >     • Prebuilt static binary (recommended, drops in /usr/local/bin):
 >         curl -L -o /tmp/xplr.tgz \
 >           https://github.com/sayanarijit/xplr/releases/latest/download/xplr-linux.tar.gz
@@ -288,7 +288,7 @@
 >   Other:    :            command mode    ?         help
 >             q            quit            Q         quit-and-print
 > 
->   Config:   ~/.config/xplr/init.lua          (Lua — full power)
+>   Config:   ~/.config/xplr/init.lua          (Lua - full power)
 >   Plugins:  https://github.com/sayanarijit/xplr/wiki
 
 **Examples**

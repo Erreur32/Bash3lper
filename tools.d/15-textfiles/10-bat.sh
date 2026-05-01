@@ -9,7 +9,7 @@
 # doc: |
 #   Drop-in cat replacement: syntax highlighting, line numbers, git diff
 #   gutter, paging, themes. On Debian the binary is renamed `batcat` to
-#   avoid colliding with bacula-console-bat — this entry resolves both.
+#   avoid colliding with bacula-console-bat - this entry resolves both.
 #
 #   Common flags:
 #     -p, --plain               no decorations (raw highlight)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# plugin.sh — discover and parse tools.d/<category>/<id>.sh plugins.
+# plugin.sh - discover and parse tools.d/<category>/<id>.sh plugins.
 #
 # Plugin file format:
 #   #!/usr/bin/env bash
@@ -95,7 +95,7 @@ plugin_parse() {
     PLUG_TAGS=""; PLUG_DOC=""; PLUG_EXAMPLES=""; PLUG_CMD=""; PLUG_BEST=""
     local mode="" line stripped val
     while IFS= read -r line; do
-        # Stop scanning at the first non-comment line — the rest is bash code.
+        # Stop scanning at the first non-comment line - the rest is bash code.
         case "$line" in
             \#*) ;;
             '') continue ;;
@@ -172,7 +172,7 @@ plugin_available() {
 # Run the plugin in a subshell so it can't pollute our state. Sources the
 # plugin then calls its `run` function.
 # We re-source colors/system/ui inside the subshell so plugins are guaranteed
-# to find helpers like run_traced, detect_iface, log_action — even if the
+# to find helpers like run_traced, detect_iface, log_action - even if the
 # launching environment dropped exported bash functions (sudo with
 # `Defaults env_reset` strips BASH_FUNC_*, for instance).
 plugin_run() {

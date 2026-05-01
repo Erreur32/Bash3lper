@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# version.sh — single source of truth for the project version.
+# version.sh - single source of truth for the project version.
 #
 # Reads the VERSION file at the project root and exports BASH3LPER_VERSION.
 # Other scripts must source this file (or rely on the entrypoint sourcing it)
