@@ -6,7 +6,7 @@
 
 > Statistical benchmark of one or many commands
 
-- **Status:** ❌ not installed (`apt install hyperfine`)
+- **Status:** ✅ available
 - **Requires:** `hyperfine`
 - **Tags:** benchmark,perf,hyperfine,timing
 - **Plugin:** `tools.d/17-benchmark/10-hyperfine.sh`

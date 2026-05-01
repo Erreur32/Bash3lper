@@ -7,14 +7,14 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 | [System](system.md) | 9 |
 | [Monitoring](monitoring.md) | 13 |
 | [Network](network.md) | 10 |
-| [Network diag](netdiag.md) | 11 |
+| [Network diag](netdiag.md) | 12 |
 | [Disk](disk.md) | 6 |
 | [Logs](logs.md) | 7 |
 | [Security](security.md) | 6 |
 | [Packages](packages.md) | 9 |
 | [Cron](cron.md) | 3 |
 | [File managers](files.md) | 8 |
-| [Hardening (CVE mitigations)](hardening.md) | 6 |
+| [Hardening (CVE mitigations)](hardening.md) | 7 |
 | [Backup & sync](backup.md) | 5 |
 | [Audit & scan](audit.md) | 5 |
 | [systemd](systemd.md) | 5 |
@@ -59,6 +59,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[bandwhich](network.md#bandwhich)** - Live per-process / per-connection / per-remote bandwidth (TUI)  _<sub>network,bandwidth,bandwhich,process,tui</sub>_
 - **[croc](network.md#croc)** - End-to-end encrypted file transfer between any two computers  _<sub>network,transfer,croc,p2p,encrypted,send</sub>_
 - **[ss listening](netdiag.md#ss-listening)** - Listening TCP/UDP sockets with PID (modern netstat)  _<sub>network,sockets,ports,diag</sub>_
+- **[witr port owner](netdiag.md#witr-port-owner)** - "Who is on this port?" - PID + process name for a given TCP/UDP port  _<sub>network,ports,pid,process,diag</sub>_
 - **[ipcalc](netdiag.md#ipcalc)** - IP / CIDR subnet calculator - net, broadcast, range, hosts  _<sub>netdiag,ip,cidr,subnet,ipcalc,calculator</sub>_
 - **[mtr](netdiag.md#mtr)** - Continuous traceroute + ping per hop  _<sub>network,latency,routing,diag</sub>_
 - **[dig](netdiag.md#dig)** - DNS lookup tool (BIND utilities)  _<sub>network,dns,diag</sub>_
@@ -111,6 +112,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[algif_aead (copy.fail)](hardening.md#algifaead-copyfail)** - Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead  _<sub>security,kernel,cve,patch,af_alg,copyfail</sub>_
 - **[kernel status](hardening.md#kernel-status)** - Show running kernel, taint flags, mitigations summary  _<sub>security,kernel,info,mitigations</sub>_
 - **[CVE quick-check](hardening.md#cve-quick-check)** - Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups  _<sub>security,cve,audit,versions</sub>_
+- **[unattended-upgrades audit](hardening.md#unattended-upgrades-audit)** - Check + tune Debian/Ubuntu auto-security-updates (50unattended-upgrades, 20auto-upgrades)  _<sub>security,apt,auto-update,hardening,debian</sub>_
 - **[sysctl hardening](hardening.md#sysctl-hardening)** - Audit/apply kernel runtime hardening (kptr, dmesg, kexec, fs.protected, userns)  _<sub>security,sysctl,kernel,hardening,lpe</sub>_
 - **[SUID/SGID audit](hardening.md#suidsgid-audit)** - List SUID/SGID binaries, flag those NOT shipped by a dpkg package  _<sub>security,suid,audit,privesc</sub>_
 - **[listening services](hardening.md#listening-services)** - Map TCP/UDP listeners to PID/binary - surface attack-surface  _<sub>security,network,audit,exposure</sub>_

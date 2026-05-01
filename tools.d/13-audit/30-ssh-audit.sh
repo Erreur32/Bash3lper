@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # title:    SSH server audit
 # desc:     sshd_config effective settings + ssh-audit recommendations
-# requires: sshd
-# install:  apt install openssh-server  (optional: ssh-audit)
+# requires: sshd ssh-audit
+# install:  apt install openssh-server ssh-audit
 # cmd:      sshd -T  &&  ssh-audit localhost
 # tags:     audit,ssh,sshd,hardening,security
 # doc: |
@@ -26,18 +26,8 @@ run() {
     fi
 
     echo "── Effective sshd config (key directives) ──"
-    sshd -T 2>/dev/null | awk '
-        BEGIN { IGNORECASE=1 }
-        /^(permitrootlogin|passwordauthentication|pubkeyauthentication|
-            challengeresponseauthentication|kbdinteractiveauthentication|
-            x11forwarding|allowtcpforwarding|allowagentforwarding|
-            permitemptypasswords|usepam|maxauthtries|maxsessions|
-            clientaliveinterval|clientalivecountmax|loginGraceTime|
-            allowusers|allowgroups|denyusers|denygroups|
-            ciphers|macs|kexalgorithms|hostkeyalgorithms|protocol|port|
-            listenaddress)\b/ {
-            printf "  %s\n", $0
-        }'
+    local key_re='^(permitrootlogin|passwordauthentication|pubkeyauthentication|challengeresponseauthentication|kbdinteractiveauthentication|x11forwarding|allowtcpforwarding|allowagentforwarding|permitemptypasswords|usepam|maxauthtries|maxsessions|clientaliveinterval|clientalivecountmax|logingracetime|allowusers|allowgroups|denyusers|denygroups|ciphers|macs|kexalgorithms|hostkeyalgorithms|protocol|port|listenaddress)[[:space:]]'
+    sshd -T 2>/dev/null | awk -v re="$key_re" 'BEGIN{IGNORECASE=1} $0 ~ re {printf "  %s\n", $0}'
     echo
     echo "── Full count of directives ──"
     sshd -T 2>/dev/null | wc -l | xargs printf "  %s lines in effective config\n"

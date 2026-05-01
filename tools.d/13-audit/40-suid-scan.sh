@@ -27,7 +27,7 @@ run() {
 
     # Common legitimate setuid/setgid binaries on Debian-family systems.
     # Anything not in this set is flagged for review.
-    local known='^/(usr/)?(s?bin)/(su|sudo|sudoedit|mount|umount|ping|ping6|chsh|chfn|gpasswd|newgrp|passwd|expiry|fusermount3?|pkexec|chage|crontab|wall|write|dotlockfile|ssh-agent|at|polkit-agent-helper-1|unix_chkpwd|pam_extrausers_chkpwd|pam_timestamp_check|usernetctl|umount\.nfs.*|mount\.nfs.*|sg|cgexec|cgclassify|cgrulesengd|opieinfo|opiepasswd|exim4|postdrop|postqueue|netreport|userhelper|consolehelper|Xorg\.wrap)$'
+    local known='^/(usr/)?(s?bin)/(su|sudo|sudoedit|mount|umount|ping|ping6|chsh|chfn|gpasswd|newgrp|passwd|expiry|fusermount3?|pkexec|chage|crontab|wall|write|dotlockfile|ssh-agent|at|polkit-agent-helper-1|unix_chkpwd|pam_extrausers_chkpwd|pam_timestamp_check|usernetctl|umount[.]nfs.*|mount[.]nfs.*|sg|cgexec|cgclassify|cgrulesengd|opieinfo|opiepasswd|exim4|postdrop|postqueue|netreport|userhelper|consolehelper|Xorg[.]wrap)$'
 
     find / -xdev \( -perm -4000 -o -perm -2000 \) -type f -print 2>/dev/null \
       | sort \

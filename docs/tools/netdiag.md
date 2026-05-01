@@ -28,6 +28,31 @@
 
 ---
 
+## witr port owner
+
+> "Who is on this port?" - PID + process name for a given TCP/UDP port
+
+- **Status:** ✅ available
+- **Requires:** `witr`
+- **Tags:** network,ports,pid,process,diag
+- **Plugin:** `tools.d/04-netdiag/12-witr.sh`
+
+**Documentation**
+
+>   witr ("what is the running ...") prints the PID and process name owning a
+>   given port. Lighter than `ss -tulpn | grep :<port>` when you just want
+>   "who's holding 8080 again?".
+
+**Examples**
+
+```bash
+  witr 8080
+  witr 22
+  sudo witr 80                 # root sees PIDs of other users' sockets
+```
+
+---
+
 ## ipcalc
 
 > IP / CIDR subnet calculator - net, broadcast, range, hosts

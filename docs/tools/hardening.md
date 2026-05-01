@@ -94,8 +94,8 @@
 
 > Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups
 
-- **Status:** ✅ available
-- **Requires:** `-`
+- **Status:** ❌ not installed (`apt install debsecan`)
+- **Requires:** `debsecan`
 - **Tags:** security,cve,audit,versions
 - **Plugin:** `tools.d/11-hardening/30-cve-quickcheck.sh`
 
@@ -128,6 +128,50 @@
 ```bash
   bash tools.d/11-hardening/30-cve-quickcheck.sh
 Compare two version strings the way Debian does. Returns 0 if a < b.
+```
+
+---
+
+## unattended-upgrades audit
+
+> Check + tune Debian/Ubuntu auto-security-updates (50unattended-upgrades, 20auto-upgrades)
+
+- **Status:** ✅ available
+- **Requires:** `dpkg-query`
+- **Tags:** security,apt,auto-update,hardening,debian
+- **Plugin:** `tools.d/11-hardening/35-unattended-upgrades.sh`
+
+**Documentation**
+
+>   Two questions this answers:
+>     1. Is unattended-upgrades installed and actually running?
+>     2. Is its config sensible (security-only, mail on change, auto-reboot
+>        window, third-party origins included if you use any)?
+> 
+>   Files audited:
+>     /etc/apt/apt.conf.d/20auto-upgrades        - the timer toggle
+>     /etc/apt/apt.conf.d/50unattended-upgrades  - the policy
+>     systemd timer:  apt-daily.timer + apt-daily-upgrade.timer
+> 
+>   Recommended directives (tune to taste):
+>     Origins-Pattern - keep Debian-Security; add third-party `origin=` lines
+>                       only for vendors you trust (Docker, Tailscale, ...).
+>     Mail / MailReport "on-change"  - notify only when something happened.
+>     Remove-Unused-Dependencies "true"   - keep system clean.
+>     Automatic-Reboot "true" + Automatic-Reboot-Time "HH:MM" - reboot when
+>                       a kernel/libc upgrade requires it (off-hours).
+>     SyslogEnable "true"   - audit trail in journalctl -u unattended-upgrades.
+> 
+>   This plugin is read-only. To install / reconfigure it offers the canonical
+>   commands at the end.
+
+**Examples**
+
+```bash
+  sudo apt install unattended-upgrades apt-listchanges
+  sudo dpkg-reconfigure -plow unattended-upgrades
+  sudo unattended-upgrade --dry-run --debug
+  systemctl status apt-daily.timer apt-daily-upgrade.timer
 ```
 
 ---
