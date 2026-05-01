@@ -150,7 +150,7 @@
 
 > Activity Monitor for the terminal (Node.js)
 
-- **Status:** ❌ not installed (`npm install -g vtop`)
+- **Status:** ✅ available
 - **Requires:** `vtop`
 - **Tags:** cpu,memory,interactive,nodejs
 - **Plugin:** `tools.d/02-monitoring/60-vtop.sh`
@@ -193,6 +193,28 @@
   s-tui
   s-tui --csv                       # log to .s-tui.csv
   s-tui --t_thresh 90               # high-temp alert threshold
+```
+
+---
+
+## ttyload
+
+> Color graph of system load averages over time
+
+- **Status:** ✅ available
+- **Requires:** `ttyload`
+- **Tags:** load,history,interactive
+- **Plugin:** `tools.d/02-monitoring/80-ttyload.sh`
+
+**Documentation**
+
+>   Plots 1/5/15 min load averages as a moving graph. Press q to quit.
+
+**Examples**
+
+```bash
+  ttyload
+  ttyload -m                    # monochrome
 ```
 
 ---

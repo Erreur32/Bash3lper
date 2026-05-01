@@ -311,7 +311,7 @@ menu_tools() {
                 title_disp="${BOLD}${title_disp}${NOC}"
             fi
             if [ "${avails[i]}" = "1" ]; then
-                printf '  %s[%s%s%s] %s %s%-22s%s %b  %s%s%s\n' \
+                printf '  %s[%s%s%s] %s %s%-22s%s %s  %s%s%s\n' \
                     "$cursor_open" \
                     "$letter_color" "${hotkeys[i]}" "$NOC" \
                     "$best_mark" \

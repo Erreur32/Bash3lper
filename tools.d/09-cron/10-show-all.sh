@@ -150,5 +150,5 @@ run() {
         fi
     done
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

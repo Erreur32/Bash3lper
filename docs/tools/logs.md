@@ -2,6 +2,33 @@
 
 [← Back to index](INDEX.md)
 
+## lnav
+
+> Log navigator with syntax-aware queries (SQL on logs)
+
+- **Status:** ✅ available
+- **Requires:** `lnav`
+- **Tags:** logs,interactive,sql,timeline
+- **Plugin:** `tools.d/06-logs/05-lnav.sh`
+
+**Documentation**
+
+>   Auto-detects log formats and lets you query them with SQL. Handles
+>   gzipped files, follows live, merges multiple files by timestamp.
+> 
+>   Keys: e/E error nav · w/W warning nav · /regex search · :command
+
+**Examples**
+
+```bash
+  lnav                          # default: /var/log
+  lnav /var/log/syslog /var/log/auth.log
+  lnav -t                       # timestamp-merge stdin
+  lnav -c ';SELECT * FROM syslog_log WHERE log_level="error"'
+```
+
+---
+
 ## journalctl -xe
 
 > Recent system logs with explanations
@@ -123,33 +150,6 @@
   multitail -i /var/log/syslog -i /var/log/auth.log
   multitail -CS apache /var/log/apache2/access.log
   multitail -e ERROR /var/log/syslog
-```
-
----
-
-## lnav
-
-> Log navigator with syntax-aware queries (SQL on logs)
-
-- **Status:** ✅ available
-- **Requires:** `lnav`
-- **Tags:** logs,interactive,sql,timeline
-- **Plugin:** `tools.d/06-logs/60-lnav.sh`
-
-**Documentation**
-
->   Auto-detects log formats and lets you query them with SQL. Handles
->   gzipped files, follows live, merges multiple files by timestamp.
-> 
->   Keys: e/E error nav · w/W warning nav · /regex search · :command
-
-**Examples**
-
-```bash
-  lnav                          # default: /var/log
-  lnav /var/log/syslog /var/log/auth.log
-  lnav -t                       # timestamp-merge stdin
-  lnav -c ';SELECT * FROM syslog_log WHERE log_level="error"'
 ```
 
 ---

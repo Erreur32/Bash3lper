@@ -63,5 +63,5 @@ run() {
         who | awk -v c="${C_DIM}" -v r="${C_RST}" '{printf "    %s•%s %s\n", c, r, $0}'
     fi
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

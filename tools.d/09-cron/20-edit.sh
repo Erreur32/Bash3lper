@@ -112,5 +112,5 @@ run() {
         *) printf "  ${C_BAD}✗ unknown action${C_RST}\n" ;;
     esac
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

@@ -61,5 +61,5 @@ run() {
         printf "  ${C_DIM}lastb requires root — skipped${C_RST}\n"
     fi
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

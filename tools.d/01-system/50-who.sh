@@ -62,5 +62,5 @@ run() {
     printf "  ${C_KEY}%-14s${C_RST} ${C_VAL}%s${C_RST}\n" "Display" "${DISPLAY:-n/a}"
     printf "  ${C_KEY}%-14s${C_RST} ${C_VAL}%s${C_RST}\n" "SSH"     "${SSH_CONNECTION:-(local session)}"
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

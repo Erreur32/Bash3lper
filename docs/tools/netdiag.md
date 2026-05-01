@@ -32,7 +32,7 @@
 
 > Continuous traceroute + ping per hop
 
-- **Status:** ❌ not installed (`apt install mtr-tiny`)
+- **Status:** ✅ available
 - **Requires:** `mtr`
 - **Tags:** network,latency,routing,diag
 - **Plugin:** `tools.d/04-netdiag/20-mtr.sh`

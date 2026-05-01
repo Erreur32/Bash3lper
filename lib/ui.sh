@@ -73,10 +73,21 @@ write_header() {
 }
 
 pause() {
-    local msg="${1:-Press [Enter] to continue...}"
+    local msg="${1:-Press any key to continue...}"
     printf '%s%s%s' "$YELLOW" "$msg" "$NOC"
-    # shellcheck disable=SC2034
-    read -r _enter
+    # Single keystroke (no Enter needed). Eats arrow-key escape sequences too,
+    # so ↑↓←→ also dismiss the prompt — same dynamic as the menu.
+    if [ -t 0 ]; then
+        local k rest
+        IFS= read -rsn1 k
+        if [ "$k" = $'\x1b' ]; then
+            # CSI sequence (arrow / function key): drain it without echoing.
+            read -rsn2 -t 0.05 rest 2>/dev/null || true
+        fi
+    else
+        read -r _ 2>/dev/null || true
+    fi
+    printf '\n'
 }
 
 # Read a single key without requiring Enter. Returns the key on stdout.

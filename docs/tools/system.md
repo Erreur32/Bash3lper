@@ -2,6 +2,44 @@
 
 [← Back to index](INDEX.md)
 
+## Quick stats (live)
+
+> Live dashboard — load/CPU/temps/RAM/disks/uptime, auto-refresh
+
+- **Status:** ✅ available
+- **Requires:** `awk df free uname`
+- **Tags:** system,info,stats,live,dashboard,load,uptime,temperature
+- **Plugin:** `tools.d/01-system/05-stats.sh`
+
+**Documentation**
+
+>   Live auto-refreshing dashboard:
+>     • Uptime + boot time
+>     • Load 1/5/15  — colored bar (load1 / nproc)
+>     • CPU usage    — bar (Δ /proc/stat between ticks, no iostat needed)
+>     • CPU temp     — lm-sensors (CPU Temp/Core 0/Tdie/Tctl/Package id/temp1)
+>     • Motherboard  — lm-sensors (Sys Temp/Board Temp)
+>     • GPU temp     — lm-sensors (edge/junction/GPU/Tgpu)
+>     • HDD temps    — hddtemp -n /dev/<sd|hd|nvme>* (per disk)
+>     • Fan speed    — lm-sensors
+>     • Memory       — bar (used / total) + swap when present
+>     • Disk free    — / and $HOME
+>     • System info  — kernel, pkg manager, last update (apt/dnf/pacman/…)
+>   Press any key to exit. Refresh interval: BASH3LPER_STATS_INTERVAL (default 2s).
+
+**Examples**
+
+```bash
+  BASH3LPER_STATS_INTERVAL=1 …    # 1-second refresh
+  uptime ; cat /proc/loadavg      # raw load
+  sensors                         # raw lm-sensors output
+  hddtemp -n /dev/sda             # one disk's temperature
+  free -h                         # memory
+  df -h /                         # disk free
+```
+
+---
+
 ## OS info
 
 > Kernel, distro release, hardware platform, CPU, virt

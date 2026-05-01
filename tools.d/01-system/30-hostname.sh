@@ -85,5 +85,5 @@ run() {
         [ -n "$pub" ] && _row "Public IP" "$pub"
     fi
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

@@ -84,6 +84,6 @@ run() {
         printf "  ${C_DIM}no data${C_RST}\n"
     fi
 
-    printf "\n${C_DIM}↩  press any key to return to the menu  ${C_RST}"
+    printf "\n${C_DIM}>>  press any key to return to the menu  ${C_RST}"
     printf "${C_DIM}(env: BASH3LPER_CRON_SINCE / BASH3LPER_CRON_N)${C_RST}\n"
 }

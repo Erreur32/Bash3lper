@@ -97,5 +97,5 @@ run() {
               printf "  %s%-7s %-10s %5s %7.1f %s  %s%s\n", v, $1,$2,$3, rss_kb, u[j], $5, r
           }'
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

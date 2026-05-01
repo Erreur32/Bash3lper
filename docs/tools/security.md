@@ -4,7 +4,7 @@
 
 ## fail2ban status
 
-> List active jails and banned IPs
+> Active jails and banned IPs — grouped & colored
 
 - **Status:** ✅ available
 - **Requires:** `fail2ban-client`
@@ -13,14 +13,18 @@
 
 **Documentation**
 
->   fail2ban scans logs and bans IPs that exceed configured rate of failed
->   auth attempts. The CLI lets you inspect, ban or unban.
+>   Pretty grouped report:
+>     • Service       — running state, jails configured
+>     • Per jail      — failed (current/total), banned (current/total)
+>     • Banned IPs    — listed inline; "(none)" when empty
+>   Counts are colored: green = 0, yellow = some, red = many.
+>   Honors NO_COLOR=1.
 
 **Examples**
 
 ```bash
-  fail2ban-client status                # global summary
-  fail2ban-client status sshd           # one jail
+  fail2ban-client status                       # raw global summary
+  fail2ban-client status sshd                  # raw one jail
   fail2ban-client set sshd unbanip 1.2.3.4
   fail2ban-client set sshd banip 1.2.3.4
   fail2ban-client reload
@@ -81,7 +85,7 @@
 
 ## Last logins
 
-> last -F (recent successful logins)
+> last -F (recent successful logins) — colored
 
 - **Status:** ✅ available
 - **Requires:** `last`
@@ -91,6 +95,8 @@
 **Documentation**
 
 >   Shows /var/log/wtmp. Use lastlog for one-line-per-user summary.
+>   This wrapper colors USER (cyan), TTY (dim), FROM/IP (yellow),
+>   "still logged in" (green) and reboot/shutdown rows (orange).
 
 **Examples**
 
@@ -105,7 +111,7 @@
 
 ## Failed logins
 
-> lastb -F (failed login attempts, root only)
+> lastb -F (failed login attempts, root only) — colored
 
 - **Status:** ✅ available
 - **Requires:** `lastb`
@@ -115,6 +121,9 @@
 **Documentation**
 
 >   Reads /var/log/btmp; needs root. Pair with fail2ban for active defense.
+>   Wrapper colors USER (cyan), TTY (dim), source IP/host (red — every line
+>   here is a failed attempt). If you're not root, you'll see "Permission
+>   denied" — re-run with sudo.
 
 **Examples**
 
@@ -129,7 +138,7 @@
 
 ## w
 
-> Active sessions and what each user is running
+> Active sessions and what each user is running — colored
 
 - **Status:** ✅ available
 - **Requires:** `w`
@@ -139,6 +148,7 @@
 **Documentation**
 
 >   Combines `who` with the running command of each session and load avg.
+>   Wrapper colors header (orange), USER (cyan), FROM/IP (yellow), WHAT (green).
 
 **Examples**
 

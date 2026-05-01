@@ -75,5 +75,5 @@ run() {
     fi
     _row "Uptime" "$(uptime -p 2>/dev/null | sed 's/^up //')"
 
-    printf "\n${C_DIM}↩  press any key to return to the menu${C_RST}\n"
+    printf "\n${C_DIM}>>  press any key to return to the menu${C_RST}\n"
 }

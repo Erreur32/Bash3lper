@@ -12,9 +12,9 @@
 #   Keys: ↑↓ navigate · Enter descend · → inside · ← back · d delete
 #         n by name · s by size · g show graph · q quit
 # examples:
-#   ncdu /
-#   ncdu -x /                     # don't cross filesystem boundaries
+#   ncdu -x /                     # default: don't cross filesystem boundaries
+#   ncdu /                        # include every mount (slow, noisy)
 #   ncdu -o snapshot.ncdu /var    # snapshot mode
 #   ncdu -f snapshot.ncdu         # browse a snapshot
 
-run() { ncdu /; }
+run() { ncdu -x /; }

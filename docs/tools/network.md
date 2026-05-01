@@ -2,6 +2,33 @@
 
 [← Back to index](INDEX.md)
 
+## bmon
+
+> Per-interface bandwidth monitor with detailed stats
+
+- **Status:** ✅ available
+- **Requires:** `bmon`
+- **Tags:** network,bandwidth,interface,interactive
+- **Plugin:** `tools.d/03-network/05-bmon.sh`
+
+**Documentation**
+
+>   ncurses tool with 3 panes: interface list, traffic graph, detailed stats.
+> 
+>   Auto-selects the default-route interface (skips `lo`). Override:
+>     BASH3LPER_BMON_IFACE=eth0   # force interface
+>   Keys: ↑↓ select interface · g graph · d details · q quit
+
+**Examples**
+
+```bash
+  bmon
+  bmon -p eth0,wlan0            # specific interfaces
+  bmon -r 0.5                   # half-second refresh
+```
+
+---
+
 ## nload
 
 > Real-time bandwidth graph per interface
@@ -83,31 +110,6 @@
 
 ---
 
-## bmon
-
-> Per-interface bandwidth monitor with detailed stats
-
-- **Status:** ✅ available
-- **Requires:** `bmon`
-- **Tags:** network,bandwidth,interface,interactive
-- **Plugin:** `tools.d/03-network/40-bmon.sh`
-
-**Documentation**
-
->   ncurses tool with 3 panes: interface list, traffic graph, detailed stats.
-> 
->   Keys: ↑↓ select interface · g graph · d details · q quit
-
-**Examples**
-
-```bash
-  bmon
-  bmon -p eth0,wlan0            # specific interfaces
-  bmon -r 0.5                   # half-second refresh
-```
-
----
-
 ## vnstat
 
 > Long-term traffic accounting (hourly/daily/monthly)
@@ -175,28 +177,6 @@
 ```bash
   netwatch -e eth0
   netwatch -nt                  # no DNS, totals view
-```
-
----
-
-## ttyload
-
-> Color graph of system load averages over time
-
-- **Status:** ✅ available
-- **Requires:** `ttyload`
-- **Tags:** load,history,interactive
-- **Plugin:** `tools.d/03-network/80-ttyload.sh`
-
-**Documentation**
-
->   Plots 1/5/15 min load averages as a moving graph. Press q to quit.
-
-**Examples**
-
-```bash
-  ttyload
-  ttyload -m                    # monochrome
 ```
 
 ---
