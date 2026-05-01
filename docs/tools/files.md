@@ -2,6 +2,75 @@
 
 [← Back to index](INDEX.md)
 
+## yazi
+
+> Modern Rust file manager with image preview & async I/O
+
+- **Status:** ✅ available
+- **Requires:** `yazi`
+- **Tags:** files,manager,interactive,vim,preview,rust,async
+- **Plugin:** `tools.d/10-files/05-yazi.sh`
+
+**Documentation**
+
+>   The current "best of breed" terminal file manager: image previews
+>   (kitty/iTerm2 graphics protocol or sixel), async everything, plugin
+>   system in Lua, vim-like keys.
+> 
+>   Keys:    h j k l        navigate
+>            <space>        select         v        toggle visual
+>            y / x / p / d  yank / cut / paste / delete
+>            f              find           /        search
+>            ;              command        :        shell
+>            t              new tab        Tab/T    next/prev tab
+>            q              quit           Q        quit (no cd)
+
+**Examples**
+
+```bash
+  yazi                       # default
+  yazi --cwd-file /tmp/cwd   # quit-and-cd
+  ya pack -a yazi-rs/plugins/full-border  # plugin install (cli)
+```
+
+---
+
+## Midnight Commander
+
+> Two-pane orthodox file manager with built-in editor and shell
+
+- **Status:** ✅ available
+- **Requires:** `mc`
+- **Tags:** files,manager,interactive,classic,ftp,sftp
+- **Plugin:** `tools.d/10-files/10-mc.sh`
+
+**Documentation**
+
+>   The classic Norton-Commander-style two-pane file manager. Built-in viewer,
+>   editor (mcedit), shell, archive browsing, and VFS for FTP/SFTP/SMB.
+> 
+>   Keys:    F1 help     F2 user menu     F3 view     F4 edit
+>            F5 copy     F6 move/rename   F7 mkdir    F8 delete
+>            F9 menu     F10 quit         Tab swap panels
+>            Ctrl-O      drop to shell, Ctrl-O again returns
+>            Ctrl-\      directory hotlist
+>            Alt-?       find file
+>   VFS:     /#sh:user@host/path        (sftp)
+>            /#ftp:user@host/path       (ftp)
+
+**Examples**
+
+```bash
+  mc                                  # current dir
+  mc /etc /var/log                    # set both panels at start
+  mc -b                               # black/white (over slow links)
+  mc -e file.txt                      # mcedit only
+  mcedit file                         # standalone editor
+  mcview file                         # standalone viewer
+```
+
+---
+
 ## superfile (spf)
 
 > Pretty modern TUI file manager with multi-pane & previews (Go)
@@ -9,7 +78,7 @@
 - **Status:** ✅ available
 - **Requires:** `spf`
 - **Tags:** files,manager,interactive,modern,go,preview,tui
-- **Plugin:** `tools.d/10-files/05-superfile.sh`
+- **Plugin:** `tools.d/10-files/15-superfile.sh`
 
 **Documentation**
 
@@ -47,42 +116,6 @@
   spf /etc /var/log                # open multiple paths in tabs
   spf --help                       # CLI flags
   spf --print-last-dir /tmp/cwd    # quit-and-cd integration
-```
-
----
-
-## Midnight Commander
-
-> Two-pane orthodox file manager with built-in editor and shell
-
-- **Status:** ✅ available
-- **Requires:** `mc`
-- **Tags:** files,manager,interactive,classic,ftp,sftp
-- **Plugin:** `tools.d/10-files/10-mc.sh`
-
-**Documentation**
-
->   The classic Norton-Commander-style two-pane file manager. Built-in viewer,
->   editor (mcedit), shell, archive browsing, and VFS for FTP/SFTP/SMB.
-> 
->   Keys:    F1 help     F2 user menu     F3 view     F4 edit
->            F5 copy     F6 move/rename   F7 mkdir    F8 delete
->            F9 menu     F10 quit         Tab swap panels
->            Ctrl-O      drop to shell, Ctrl-O again returns
->            Ctrl-\      directory hotlist
->            Alt-?       find file
->   VFS:     /#sh:user@host/path        (sftp)
->            /#ftp:user@host/path       (ftp)
-
-**Examples**
-
-```bash
-  mc                                  # current dir
-  mc /etc /var/log                    # set both panels at start
-  mc -b                               # black/white (over slow links)
-  mc -e file.txt                      # mcedit only
-  mcedit file                         # standalone editor
-  mcview file                         # standalone viewer
 ```
 
 ---
@@ -183,39 +216,6 @@
   lf                                # current dir
   lf -last-dir-path /tmp/lf-cwd     # quit-and-cd integration
   lf -doc                           # show all settings/commands
-```
-
----
-
-## yazi
-
-> Modern Rust file manager with image preview & async I/O
-
-- **Status:** ✅ available
-- **Requires:** `yazi`
-- **Tags:** files,manager,interactive,vim,preview,rust,async
-- **Plugin:** `tools.d/10-files/50-yazi.sh`
-
-**Documentation**
-
->   The current "best of breed" terminal file manager: image previews
->   (kitty/iTerm2 graphics protocol or sixel), async everything, plugin
->   system in Lua, vim-like keys.
-> 
->   Keys:    h j k l        navigate
->            <space>        select         v        toggle visual
->            y / x / p / d  yank / cut / paste / delete
->            f              find           /        search
->            ;              command        :        shell
->            t              new tab        Tab/T    next/prev tab
->            q              quit           Q        quit (no cd)
-
-**Examples**
-
-```bash
-  yazi                       # default
-  yazi --cwd-file /tmp/cwd   # quit-and-cd
-  ya pack -a yazi-rs/plugins/full-border  # plugin install (cli)
 ```
 
 ---

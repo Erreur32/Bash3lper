@@ -4,7 +4,6 @@
 # requires: spf
 # install:  bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"
 # tags:     files,manager,interactive,modern,go,preview,tui
-# best:     yes
 # doc: |
 #   Eye-candy TUI written in Go (https://github.com/yorukot/superfile).
 #   Multi-pane / multi-tab, sidebar with pinned dirs, image preview,
@@ -38,4 +37,17 @@
 #   spf --help                       # CLI flags
 #   spf --print-last-dir /tmp/cwd    # quit-and-cd integration
 
-run() { spf; }
+run() {
+    # superfile evolves quickly. When the binary is newer than the user's
+    # config files, spf refuses to start with "missing fields: [...]".
+    # Run a probe in non-interactive mode and, if missing fields are
+    # detected, apply the official auto-fix once before launching.
+    local probe
+    probe=$(spf --help 2>&1 >/dev/null)  # cheap call, surfaces config errors
+    if printf '%s' "$probe" | grep -q 'missing fields'; then
+        echo "  superfile config out of date — running auto-fix…"
+        spf --fix-config-file 2>&1 | sed 's/^/    /' || true
+        spf --fix-hotkeys     2>&1 | sed 's/^/    /' || true
+    fi
+    spf
+}

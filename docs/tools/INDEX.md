@@ -94,12 +94,12 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[All crontabs & timers](cron.md#all-crontabs--timers)** — User crontabs, /etc/cron.{d,hourly,daily,...}, anacron, systemd timers  _<sub>cron,scheduling,timers,audit,systemd</sub>_
 - **[Edit / manage crontab](cron.md#edit--manage-crontab)** — Edit, list or remove a user's crontab (interactive picker)  _<sub>cron,scheduling,edit,interactive</sub>_
 - **[Cron logs](cron.md#cron-logs)** — Last cron job executions from journalctl / syslog  _<sub>cron,logs,journal,audit,debug</sub>_
-- **[superfile (spf)](files.md#superfile-spf)** — Pretty modern TUI file manager with multi-pane & previews (Go)  _<sub>files,manager,interactive,modern,go,preview,tui</sub>_
+- **[yazi](files.md#yazi)** — Modern Rust file manager with image preview & async I/O  _<sub>files,manager,interactive,vim,preview,rust,async</sub>_
 - **[Midnight Commander](files.md#midnight-commander)** — Two-pane orthodox file manager with built-in editor and shell  _<sub>files,manager,interactive,classic,ftp,sftp</sub>_
+- **[superfile (spf)](files.md#superfile-spf)** — Pretty modern TUI file manager with multi-pane & previews (Go)  _<sub>files,manager,interactive,modern,go,preview,tui</sub>_
 - **[nnn](files.md#nnn)** — Tiny, blazing-fast vim-keys file manager  _<sub>files,manager,interactive,minimal,vim</sub>_
 - **[ranger](files.md#ranger)** — Three-pane vim-keys file manager with previews (Python)  _<sub>files,manager,interactive,vim,preview,python</sub>_
 - **[lf](files.md#lf)** — Ranger-like file manager in Go (single binary, fast)  _<sub>files,manager,interactive,vim,preview,go</sub>_
-- **[yazi](files.md#yazi)** — Modern Rust file manager with image preview & async I/O  _<sub>files,manager,interactive,vim,preview,rust,async</sub>_
 - **[broot](files.md#broot)** — Tree-based fuzzy navigator with preview (Rust)  _<sub>files,manager,fuzzy,tree,rust,interactive</sub>_
 - **[xplr](files.md#xplr)** — Hackable, minimal, fast Rust file manager with Lua config  _<sub>files,manager,interactive,vim,rust,lua,hackable</sub>_
 - **[algif_aead (copy.fail)](hardening.md#algifaead-copyfail)** — Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead  _<sub>security,kernel,cve,patch,af_alg,copyfail</sub>_
