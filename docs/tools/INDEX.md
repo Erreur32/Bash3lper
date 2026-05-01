@@ -19,7 +19,7 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 | [Audit & scan](audit.md) | 5 |
 | [systemd](systemd.md) | 5 |
 | [Bash3lper setup](setup.md) | 4 |
-| [Misc](misc.md) | 7 |
+| [Misc](misc.md) | 8 |
 
 ## Quick search
 
@@ -124,3 +124,4 @@ _Generated automatically from `tools.d/` on 2026-05-01._
 - **[Image browser (fzf + chafa)](misc.md#image-browser-fzf--chafa)** — TUI image gallery — fuzzy filename search with live chafa preview  _<sub>fun,images,tui,browser,fzf,chafa</sub>_
 - **[Translate (online)](misc.md#translate-online)** — translate-shell — Google/Bing/Yandex backends, zero config  _<sub>fun,language,translate,online,google,trans</sub>_
 - **[Translate (offline)](misc.md#translate-offline)** — argos-translate — local neural translation, 100% offline  _<sub>fun,language,translate,offline,local,argos,privacy</sub>_
+- **[rcconf live](misc.md#rcconf-live)** — Hybrid rcconf — toggle services enable/disable in a dialog TUI  _<sub>services,systemd,sysv,rcconf,toggle,interactive</sub>_

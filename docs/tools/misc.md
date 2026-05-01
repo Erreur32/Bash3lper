@@ -287,3 +287,42 @@ Resolve the argos-translate binary across common install layouts.
 
 ---
 
+## rcconf live
+
+> Hybrid rcconf — toggle services enable/disable in a dialog TUI
+
+- **Status:** ✅ available
+- **Requires:** `dialog`
+- **Tags:** services,systemd,sysv,rcconf,toggle,interactive
+- **Plugin:** `tools.d/99-misc/80-rcconf.sh`
+
+**Documentation**
+
+>   Wrapper around the bundled `scripts/bashelper_rcconflive.sh`. Builds a
+>   full-screen `dialog` checklist of every service unit (systemd) or
+>   /etc/init.d entry (sysv), with currently-enabled units listed first
+>   (color-coded ON/OFF) so you can flip them with Space and apply with
+>   Enter. The list refreshes automatically after each apply, so you stay
+>   in the same loop.
+> 
+>   How it works under the hood:
+>     • detects systemd vs. sysv via `pidof systemd`
+>     • systemd: `systemctl list-unit-files --type=service`
+>                apply ⇒ systemctl enable / disable
+>     • sysv:    iterates `/etc/init.d/*` + checks /etc/rc?.d/S* presence
+>                apply ⇒ update-rc.d defaults / -f remove
+> 
+>   Needs root because it changes the boot-time service set. Esc exits the
+>   dialog cleanly.
+
+**Examples**
+
+```bash
+  bashelper_rcconflive.sh
+  systemctl list-unit-files --type=service --state=enabled
+  sudo update-rc.d NAME defaults     # sysv enable
+  sudo update-rc.d -f NAME remove    # sysv disable
+```
+
+---
+

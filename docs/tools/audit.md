@@ -6,7 +6,7 @@
 
 > Full Lynis security audit (read-only)
 
-- **Status:** ❌ not installed (`apt install lynis`)
+- **Status:** ✅ available
 - **Requires:** `lynis`
 - **Tags:** audit,security,scan,hardening,lynis
 - **Plugin:** `tools.d/13-audit/10-lynis.sh`
