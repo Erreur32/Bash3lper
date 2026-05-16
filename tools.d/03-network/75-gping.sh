@@ -2,7 +2,7 @@
 # title:    gping
 # desc:     Ping with a real-time chart (multi-host comparison)
 # requires: gping
-# install:  https://github.com/orf/gping/releases
+# install:  apt install gping
 # cmd:      gping HOST [HOST2 …]
 # tags:     network,ping,gping,visual,graph
 # doc: |

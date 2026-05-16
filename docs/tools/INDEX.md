@@ -1,6 +1,6 @@
 # Bash3lper - Tool catalog
 
-_Generated automatically from `tools.d/` on 2026-05-01._
+_Generated automatically from `tools.d/` on 2026-05-16._
 
 | Category | Tools |
 |----------|-------|

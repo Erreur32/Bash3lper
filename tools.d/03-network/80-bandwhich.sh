@@ -2,7 +2,7 @@
 # title:    bandwhich
 # desc:     Live per-process / per-connection / per-remote bandwidth (TUI)
 # requires: bandwhich
-# install:  cargo install bandwhich  ||  https://github.com/imsnif/bandwhich/releases
+# install:  cargo install bandwhich
 # cmd:      sudo bandwhich
 # tags:     network,bandwidth,bandwhich,process,tui
 # doc: |

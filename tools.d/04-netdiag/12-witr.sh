@@ -2,7 +2,7 @@
 # title:    witr port owner
 # desc:     "Who is on this port?" - PID + process name for a given TCP/UDP port
 # requires: witr
-# install:  curl -fsSL https://raw.githubusercontent.com/pranshuparmar/witr/main/install.sh | sh
+# install:  curl -fsSL https://raw.githubusercontent.com/pranshuparmar/witr/main/install.sh | bash
 # cmd:      witr <port>
 # tags:     network,ports,pid,process,diag
 # doc: |
