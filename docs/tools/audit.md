@@ -74,7 +74,7 @@
 > sshd_config effective settings + ssh-audit recommendations
 
 - **Install:** `apt install openssh-server ssh-audit`
-- **Requires:** `sshd ssh-audit`
+- **Requires:** `sshd`
 - **Tags:** audit,ssh,sshd,hardening,security
 - **Plugin:** `tools.d/13-audit/30-ssh-audit.sh`
 

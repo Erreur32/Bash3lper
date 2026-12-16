@@ -36,13 +36,16 @@
 
 **Documentation**
 
->   Backs up ~/.bashrc → ~/.bashrc.bak then deletes lines containing
->   "Bash3lper". Run `source ~/.bashrc` (or open a new shell) afterwards.
+>   Backs up ~/.bashrc to ~/.bashrc.bak, then removes only what "Add to
+>   .bashrc" wrote: the block between "# >>> bash3lper >>>" and
+>   "# <<< bash3lper <<<", or the 3 exact lines of the older format
+>   ("# Bash3lper", its alias, its PATH export). Your own lines that
+>   mention Bash3lper are kept. Run `source ~/.bashrc` afterwards.
 
 **Examples**
 
 ```bash
-  sed -i.bak '/Bash3lper/d' ~/.bashrc
+  sed -i.bak '/^# >>> bash3lper >>>$/,/^# <<< bash3lper <<<$/d' ~/.bashrc
 ```
 
 ---

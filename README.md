@@ -317,7 +317,7 @@ Debian-renamed binaries (`bat`/`batcat`, `fd`/`fdfind`).
 | `b` | bat★         | Pretty cat - syntax highlighting + git diff markers + line numbers|
 | `e` | eza          | `ls` with icons, git status, tree mode, colored types             |
 | `f` | fd           | Fast file finder, sane regex defaults, `.gitignore`-aware         |
-| `r` | ripgrep (rg)★| Recursive grep, faster, `.gitignore`-aware by default             |
+| `r` | ripgrep (rg) | Recursive grep, faster, `.gitignore`-aware by default             |
 | `z` | fzf files    | Pick a file with fuzzy search + bat preview                       |
 | `o` | ouch         | Compress / extract any format (tar, zip, 7z, gz, zst…) one CLI    |
 | `d` | dust         | Tree-shaped `du`, biggest first, no navigation needed             |

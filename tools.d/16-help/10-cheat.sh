@@ -2,7 +2,7 @@
 # title:    cheat
 # desc:     Curated + personal cheatsheets, searchable from the CLI
 # requires: cheat
-# install:  https://github.com/cheat/cheat/releases
+# install:  (not packaged in Debian 13, see https://github.com/cheat/cheat/releases)
 # cmd:      cheat TOPIC
 # tags:     help,docs,cheat,reference
 # best:     yes

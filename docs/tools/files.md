@@ -255,7 +255,7 @@
 
 > Hackable, minimal, fast Rust file manager with Lua config
 
-- **Install:** `see "Install" section in doc (no cargo needed - prebuilt binary)`
+- **Install:** `(not packaged in Debian 13, prebuilt binary: see the Install section of the doc)`
 - **Requires:** `xplr`
 - **Tags:** files,manager,interactive,vim,rust,lua,hackable
 - **Plugin:** `tools.d/10-files/80-xplr.sh`

@@ -39,7 +39,7 @@
 
 > ps with columns aligned, colors, and per-PID extras
 
-- **Install:** `cargo install procs  ||  https://github.com/dalance/procs/releases`
+- **Install:** `apt install procs`
 - **Requires:** `procs`
 - **Tags:** monitoring,ps,procs,processes
 - **Plugin:** `tools.d/02-monitoring/15-procs.sh`

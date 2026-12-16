@@ -6,7 +6,7 @@
 
 > Curated + personal cheatsheets, searchable from the CLI
 
-- **Install:** `https://github.com/cheat/cheat/releases`
+- **Install:** `(not packaged in Debian 13, see https://github.com/cheat/cheat/releases)`
 - **Requires:** `cheat`
 - **Tags:** help,docs,cheat,reference
 - **Plugin:** `tools.d/16-help/10-cheat.sh`

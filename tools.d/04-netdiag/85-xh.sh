@@ -2,7 +2,7 @@
 # title:    xh
 # desc:     curl/HTTPie replacement: colors, JSON, compact, fast
 # requires: xh
-# install:  cargo install xh  ||  https://github.com/ducaale/xh/releases
+# install:  apt install xh
 # cmd:      xh URL
 # tags:     netdiag,http,curl,httpie,xh,api
 # doc: |

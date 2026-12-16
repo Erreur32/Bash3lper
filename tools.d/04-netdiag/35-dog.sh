@@ -2,7 +2,7 @@
 # title:    dog
 # desc:     DNS lookup with colors + JSON, friendlier than dig
 # requires: dog
-# install:  https://github.com/ogham/dog/releases
+# install:  (not packaged in Debian 13, see https://github.com/ogham/dog/releases)
 # cmd:      dog NAME [TYPE]
 # tags:     netdiag,dns,dog,resolve
 # doc: |

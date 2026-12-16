@@ -8,7 +8,7 @@
 #   Interactive front-end for `crontab`:
 #     1) edit          → crontab -u <user> -e   (uses $EDITOR, default vi)
 #     2) list          → crontab -u <user> -l
-#     3) remove (-r)   → asks for confirmation, optional backup to /tmp
+#     3) remove (-r)   → asks for confirmation, private backup in ~/.bash3lper/
 #   Lists candidate users (root + UID ≥ 1000 with a real shell).
 # examples:
 #   crontab -e                    # current user
@@ -92,8 +92,14 @@ run() {
                 || printf "  ${C_DIM}(no crontab)${C_RST}\n"
             ;;
         r|R)
-            local backup="/tmp/crontab-${user}-$(date +%Y%m%d-%H%M%S).bak"
-            if crontab -u "$user" -l > "$backup" 2>/dev/null && [ -s "$backup" ]; then
+            # Private dir, not /tmp: a predictable world-readable name there
+            # exposed the crontab (and allowed symlink tricks).
+            local bdir="${BASH3LPER_HISTORY_DIR:-$HOME/.bash3lper}"
+            local backup
+            backup="${bdir}/crontab-${user}-$(date +%Y%m%d-%H%M%S).bak"
+            # shellcheck disable=SC2174  # only $bdir itself needs to be 700
+            mkdir -p -m 700 "$bdir"
+            if (umask 077; crontab -u "$user" -l > "$backup") 2>/dev/null && [ -s "$backup" ]; then
                 printf "  ${C_OK}✓${C_RST} backup saved: %s\n" "$backup"
             else
                 rm -f "$backup"

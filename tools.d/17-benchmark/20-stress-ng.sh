@@ -39,7 +39,21 @@ run() {
     case "$class" in
         c) stressor="--cpu $workers" ;;
         v) stressor="--vm $workers --vm-bytes 1G" ;;
-        d) stressor="--hdd $workers --hdd-bytes 1G" ;;
+        d)
+            # --hdd writes workers x 1G: ask where, refuse tmpfs (RAM on
+            # Debian 13 /tmp) and confirm, instead of filling the menu's $PWD.
+            local tdir reply
+            read -r -e -p "  Directory for the test files [/var/tmp]: " tdir
+            tdir="${tdir:-/var/tmp}"; tdir="${tdir/#\~/$HOME}"
+            [ -d "$tdir" ] || { echo "  not a directory: $tdir"; return 1; }
+            if [ "$(findmnt -n -o FSTYPE --target "$tdir" 2>/dev/null)" = "tmpfs" ]; then
+                echo "  $tdir is on tmpfs (RAM): pick a directory on the disk."
+                return 1
+            fi
+            read -r -p "  Writes up to ${workers} x 1G in ${tdir} (removed after). Go? [y/N]: " reply
+            [ "${reply,,}" = "y" ] || { echo "  aborted"; return 0; }
+            stressor="--hdd $workers --hdd-bytes 1G --temp-path $(printf '%q' "$tdir")"
+            ;;
         m) stressor="--matrix $workers" ;;
         *) echo "  unknown class"; return 1 ;;
     esac

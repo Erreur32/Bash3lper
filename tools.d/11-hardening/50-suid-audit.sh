@@ -45,7 +45,7 @@ run() {
                 -xdev \
                 -type f \
                 \( -perm -4000 -o -perm -2000 \) \
-                2>/dev/null | sort)
+                2>/dev/null | sort -u)   # -u: /usr/local is also under /usr
 
     echo
     printf '  total : %d   unpackaged : %s%d%s\n' \

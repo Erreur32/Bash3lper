@@ -2,7 +2,7 @@
 # title:    xplr
 # desc:     Hackable, minimal, fast Rust file manager with Lua config
 # requires: xplr
-# install:  see "Install" section in doc (no cargo needed - prebuilt binary)
+# install:  (not packaged in Debian 13, prebuilt binary: see the Install section of the doc)
 # tags:     files,manager,interactive,vim,rust,lua,hackable
 # doc: |
 #   Fully scriptable TUI written in Rust (https://github.com/sayanarijit/xplr).

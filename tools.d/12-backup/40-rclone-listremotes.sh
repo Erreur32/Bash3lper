@@ -41,7 +41,9 @@ run() {
         type=$(echo "$line" | awk '{print $NF}')
         [ -z "$name" ] && continue
         echo "── ${name}: (${type}) ──"
-        rclone about "${name}:" 2>/dev/null || echo "  (about not supported by ${type})"
+        # Bounded: an unreachable remote used to hang here for minutes.
+        timeout 30 rclone about --contimeout 10s "${name}:" 2>/dev/null \
+            || echo "  (no answer in 30s, or about not supported by ${type})"
         echo
     done <<<"$remotes"
 }

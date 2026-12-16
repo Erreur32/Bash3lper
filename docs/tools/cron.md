@@ -52,7 +52,7 @@
 >   Interactive front-end for `crontab`:
 >     1) edit          → crontab -u <user> -e   (uses $EDITOR, default vi)
 >     2) list          → crontab -u <user> -l
->     3) remove (-r)   → asks for confirmation, optional backup to /tmp
+>     3) remove (-r)   → asks for confirmation, private backup in ~/.bash3lper/
 >   Lists candidate users (root + UID ≥ 1000 with a real shell).
 
 **Examples**

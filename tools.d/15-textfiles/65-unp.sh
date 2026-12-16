@@ -20,7 +20,7 @@
 
 run() {
     local target
-    read -r -e -p "  Archive(s) (space-separated, ~ ok): " target
+    read -r -e -p "  Archive(s) (space-separated, ~ ok, quote names with spaces): " target
     [ -z "$target" ] && return 0
     run_traced "unp -- $target"
 }

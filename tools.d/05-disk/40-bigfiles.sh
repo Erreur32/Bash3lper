@@ -18,7 +18,7 @@ run() {
 
     find /var/log -type f -printf '%s\t%p\n' 2>/dev/null \
       | sort -nr | head -10 \
-      | awk -v c="$color" '
+      | awk -F'\t' -v c="$color" '
             BEGIN {
                 if (c) {
                     RST="\033[0m"; DIM="\033[2m"; HDR="\033[1;38;5;208m"
@@ -30,7 +30,7 @@ run() {
             }
             {
                 bytes=$1; path=$2
-                split("B K M G T", u); v=bytes; i=1
+                split("B K M G T", u, " "); v=bytes; i=1   # explicit sep: FS is a tab
                 while (v>=1024 && i<5) { v/=1024; i++ }
                 size=sprintf("%.1f%s", v, u[i])
                 col=OK

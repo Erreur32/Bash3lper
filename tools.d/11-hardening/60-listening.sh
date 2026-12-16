@@ -53,7 +53,7 @@ _ss_table() {
 
         case "$local_addr" in
             0.0.0.0:*|'[::]':*|'*:'*) color="$RED$BOLD"; tag="public" ;;
-            127.0.0.1:*|'[::1]':*)    color="$GREEN";    tag="loopback" ;;
+            127.*:*|'[::1]':*)        color="$GREEN";    tag="loopback" ;;   # all of 127/8 (eg 127.0.0.53%lo)
             *)                        color="$YELLOW";   tag="bound" ;;
         esac
         printf '  %-22s %s%-22s%s %s%s%s  %s\n' \

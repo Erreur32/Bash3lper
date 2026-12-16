@@ -144,7 +144,7 @@
 
 > DNS lookup with colors + JSON, friendlier than dig
 
-- **Install:** `https://github.com/ogham/dog/releases`
+- **Install:** `(not packaged in Debian 13, see https://github.com/ogham/dog/releases)`
 - **Requires:** `dog`
 - **Tags:** netdiag,dns,dog,resolve
 - **Plugin:** `tools.d/04-netdiag/35-dog.sh`
@@ -304,7 +304,7 @@
 
 > curl/HTTPie replacement: colors, JSON, compact, fast
 
-- **Install:** `cargo install xh  ||  https://github.com/ducaale/xh/releases`
+- **Install:** `apt install xh`
 - **Requires:** `xh`
 - **Tags:** netdiag,http,curl,httpie,xh,api
 - **Plugin:** `tools.d/04-netdiag/85-xh.sh`

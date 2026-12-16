@@ -13,15 +13,19 @@
 
 run() {
     local rc="${HOME}/.bashrc"
-    if grep -q 'Bash3lper' "$rc" 2>/dev/null; then
+    # Exact marker lines only (new block or the old "# Bash3lper" header):
+    # a user line that merely mentions Bash3lper must not count.
+    if grep -qxF -e '# >>> bash3lper >>>' -e '# Bash3lper' "$rc" 2>/dev/null; then
         echo "Already configured in $rc"
         return 0
     fi
+    # Written between markers so "Remove from .bashrc" deletes exactly this.
     {
         echo ""
-        echo "# Bash3lper"
+        echo "# >>> bash3lper >>>"
         echo "alias bashelper=\"${BASH3LPER_ROOT}/bash3lper\""
         echo "export PATH=\$PATH:${BASH3LPER_ROOT}"
+        echo "# <<< bash3lper <<<"
     } >> "$rc"
     echo "Added to $rc. Run: source $rc"
 }

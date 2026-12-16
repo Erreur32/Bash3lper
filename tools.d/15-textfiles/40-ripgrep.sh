@@ -5,7 +5,6 @@
 # install:  apt install ripgrep
 # cmd:      rg PATTERN PATH
 # tags:     text,files,grep,ripgrep,search
-# best:     yes
 # doc: |
 #   The Rust grep replacement. Defaults that matter:
 #     • respects .gitignore / .ignore / .rgignore by default

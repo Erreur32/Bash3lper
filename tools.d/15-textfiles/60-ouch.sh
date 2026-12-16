@@ -28,12 +28,12 @@ run() {
 
     case "$action" in
         d|decompress)
-            read -r -e -p "  Archive(s) (space-separated): " target
+            read -r -e -p "  Archive(s) (space-separated, quote names with spaces): " target
             [ -z "$target" ] && return 0
             run_traced "ouch decompress -- $target"
             ;;
         c|compress)
-            read -r -e -p "  Source files/dirs: " target
+            read -r -e -p "  Source files/dirs (quote names with spaces): " target
             [ -z "$target" ] && return 0
             read -r -e -p "  Output (e.g. out.tar.zst): " out
             [ -z "$out" ] && return 0

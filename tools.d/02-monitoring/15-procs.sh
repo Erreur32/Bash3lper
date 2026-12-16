@@ -2,7 +2,7 @@
 # title:    procs
 # desc:     ps with columns aligned, colors, and per-PID extras
 # requires: procs
-# install:  cargo install procs  ||  https://github.com/dalance/procs/releases
+# install:  apt install procs
 # cmd:      procs
 # tags:     monitoring,ps,procs,processes
 # doc: |

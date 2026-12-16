@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # title:    SSH server audit
 # desc:     sshd_config effective settings + ssh-audit recommendations
-# requires: sshd ssh-audit
+# requires: sshd
 # install:  apt install openssh-server ssh-audit
 # cmd:      sshd -T  &&  ssh-audit localhost
 # tags:     audit,ssh,sshd,hardening,security
