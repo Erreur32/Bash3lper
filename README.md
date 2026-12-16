@@ -133,6 +133,7 @@ install.
 | Text & Files  |  7 | bat, eza, fd, ripgrep, fzf-files, ouch, dust                   |
 | Help          |  3 | cheat (best), tldr, fzf-history                                |
 | Benchmark     |  4 | hyperfine, stress-ng, fio, iperf3                              |
+| AI (LLM)      |  1 | llmfit: which LLMs fit this machine (CPU/RAM/GPU/VRAM)         |
 | B. setup      |  5 | bashrc add/remove, fix-perms, image preview, modern-unix bulk  |
 | Misc          |  9 | clock, figlet, lolcat, chafa, image browser, translate, rcconf |
 
@@ -197,7 +198,7 @@ Includes a bundled `bin/viddy` (8.5 MB, x86-64 static) so the modern
 | `u` | curl -I             | Fetch HTTP headers only                               |
 | `x` | xh                  | curl/HTTPie replacement (colors, JSON, fast)          |
 
-### `[d]` Disk - `tools.d/05-disk/` · [docs](docs/tools/disk.md)
+### `[k]` Disk - `tools.d/05-disk/` · [docs](docs/tools/disk.md)
 
 | Key | Tool                  | Description                                                |
 |-----|-----------------------|------------------------------------------------------------|
@@ -338,7 +339,13 @@ Debian-renamed binaries (`bat`/`batcat`, `fd`/`fdfind`).
 | `f` | fio        | Sequential and random read/write throughput + IOPS (4 canned profiles)   |
 | `i` | iperf3     | Throughput TCP/UDP between two hosts (server + client interactive)       |
 
-### `[S]` Bash3lper setup - `tools.d/98-setup/` · [docs](docs/tools/setup.md)
+### `[A]` AI (LLM) - `tools.d/18-ai/` · [docs](docs/tools/ai.md)
+
+| Key | Tool    | Description                                                                 |
+|-----|---------|-----------------------------------------------------------------------------|
+| `l` | llmfit★ | Which LLMs fit this machine: TUI, fit table, recommendations, one model     |
+
+### `[3]` Bash3lper setup - `tools.d/98-setup/` · [docs](docs/tools/setup.md)
 
 | Key | Tool                  | Description                                                          |
 |-----|-----------------------|----------------------------------------------------------------------|

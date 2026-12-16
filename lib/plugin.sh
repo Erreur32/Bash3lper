@@ -41,6 +41,7 @@ declare -gA BASH3LPER_CATEGORY_LABELS=(
     [textfiles]="Text & Files"
     [help]="Help"
     [benchmark]="Benchmark"
+    [ai]="AI (LLM)"
     [setup]="Bash3lper setup"
     [misc]="Misc"
 )
