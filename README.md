@@ -21,7 +21,7 @@ install for anything missing.
 ## Install / run
 
 ```bash
-git clone https://git.echosystem.fr/Erreur32/Bash3lper.git
+git clone https://github.com/Erreur32/Bash3lper.git
 cd Bash3lper
 chmod +x bash3lper Bash3lper-dial.sh
 sudo ./bash3lper
