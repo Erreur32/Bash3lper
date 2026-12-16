@@ -89,6 +89,11 @@ underlying shell command in green, and a short description.
 | `d`             | main menu   | Switch to `dialog` front-end             |
 | `i`             | main menu   | About / info                             |
 | `?`             | tool list   | Show full doc for the tool under cursor  |
+| `Ctrl+C`        | running tool | Stop the tool only, back to the menu    |
+| `Ctrl+C`        | any menu    | Quit Bash3lper                           |
+
+Whatever way you leave (`q`, `Ctrl+C`, an error), the terminal is restored
+as it was before launch: cursor visible again and `stty` settings put back.
 
 ### Favorites (pinned tools)
 

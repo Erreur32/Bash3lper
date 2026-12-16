@@ -91,7 +91,7 @@ menu_categories() {
             '*')              menu_favorites ;;
             '+')              menu_install_missing ;;
             d|D)              [ -x "$BASH3LPER_ROOT/Bash3lper-dial.sh" ] && \
-                                "$BASH3LPER_ROOT/Bash3lper-dial.sh" ;;
+                                _menu_foreground "$BASH3LPER_ROOT/Bash3lper-dial.sh" ;;
             *)
                 for i in "${!hotkeys[@]}"; do
                     if [ "${hotkeys[i]}" = "$choice" ]; then
@@ -103,6 +103,22 @@ menu_categories() {
                 ;;
         esac
     done
+}
+
+# Run "$@" in the foreground with the cursor visible, so tools and prompts
+# behave as in a normal shell. Ctrl+C then stops only the running tool (ping,
+# watch, tail -f...) instead of killing the whole menu: the parent catches
+# SIGINT with a no-op while the child keeps the default action.
+_menu_foreground() {
+    local saved_int rc
+    saved_int=$(trap -p INT)
+    trap ':' INT
+    tput cnorm 2>/dev/null
+    "$@"
+    rc=$?
+    tput civis 2>/dev/null
+    eval "${saved_int:-trap - INT}"
+    return $rc
 }
 
 # Run an install command after confirmation. Returns 0 on success, 1 on failure
@@ -127,7 +143,7 @@ _menu_tools_activate() {
     local i="$1"
     if [ "${avails[i]}" = "1" ]; then
         clear
-        plugin_run "${files[i]}"
+        _menu_foreground plugin_run "${files[i]}"
         echo
         pause
         return
@@ -143,9 +159,10 @@ _menu_tools_activate() {
     esac
     echo -e "  Install command: ${YELLOW}${installs[i]}${NOC}"
     printf '  Run install now? [y/N]: '
-    local reply; read -r reply
+    local reply
+    tput cnorm 2>/dev/null; read -r reply; tput civis 2>/dev/null
     if [ "${reply,,}" = "y" ]; then
-        if _menu_install_run "${titles[i]}" "${installs[i]}"; then
+        if _menu_foreground _menu_install_run "${titles[i]}" "${installs[i]}"; then
             # Re-check availability after install.
             plugin_parse "${files[i]}"
             if plugin_available; then avails[i]=1; fi
@@ -195,11 +212,12 @@ menu_install_missing() {
     echo
     echo -e "  ${YELLOW}[a]${NOC} install ALL    ${YELLOW}[1-${#files[@]}]${NOC} install one (Enter to validate)    ${YELLOW}[q]${NOC} back"
     printf '  > '
-    local choice; read -r choice
+    local choice
+    tput cnorm 2>/dev/null; read -r choice; tput civis 2>/dev/null
     case "$choice" in
         a|A)
             for i in "${!files[@]}"; do
-                _menu_install_run "${titles[i]}" "${installs[i]}" || true
+                _menu_foreground _menu_install_run "${titles[i]}" "${installs[i]}" || true
             done
             echo
             pause
@@ -209,7 +227,7 @@ menu_install_missing() {
             if [[ "$choice" =~ ^[0-9]+$ ]] && \
                [ "$choice" -ge 1 ] && [ "$choice" -le "${#files[@]}" ]; then
                 local idx=$((choice-1))
-                _menu_install_run "${titles[idx]}" "${installs[idx]}" || true
+                _menu_foreground _menu_install_run "${titles[idx]}" "${installs[idx]}" || true
                 echo
                 pause
             else
@@ -534,7 +552,7 @@ menu_show_doc() {
 menu_search() {
     local term files=() titles=() descs=() cats=() i
     printf '  Search: '
-    read -r term
+    tput cnorm 2>/dev/null; read -r term; tput civis 2>/dev/null
     [ -z "$term" ] && return
     while IFS=: read -r id label; do
         local f
@@ -631,4 +649,4 @@ EOF
 
 export -f menu_categories menu_tools menu_pick_doc menu_show_doc \
           menu_search menu_help menu_info menu_install_missing \
-          _menu_install_run _menu_tools_activate
+          _menu_install_run _menu_tools_activate _menu_foreground

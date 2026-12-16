@@ -27,6 +27,13 @@ bash3lper_load_config() {
                 # Strip optional surrounding quotes.
                 val="${val%\"}"; val="${val#\"}"
                 val="${val%\'}"; val="${val#\'}"
+                # Expand a leading ~ (the stub suggests ~/.bash3lper): without
+                # this, mkdir would create a literal "~" directory in $PWD.
+                # shellcheck disable=SC2088  # the literal ~ is matched on purpose
+                case "$val" in
+                    '~')   val="$HOME" ;;
+                    '~/'*) val="${HOME}/${val#\~/}" ;;
+                esac
                 # Only set if the user has not exported it via env already.
                 if [ -z "${!key-}" ]; then
                     export "$key=$val"
