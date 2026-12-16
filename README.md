@@ -103,6 +103,9 @@ away regardless of which sub-menu it lives in. Storage:
 `~/.config/bash3lper/favorites` (one `category/tool.sh` per line; safe to
 hand-edit).
 
+Search (**`/`**) shows its hits in the same kind of list: launch a tool,
+install it, pin it or read its doc straight from the results.
+
 ---
 
 ## Categories
@@ -218,7 +221,7 @@ Includes a bundled `bin/viddy` (8.5 MB, x86-64 static) so the modern
 | `u` | journalctl errors | Errors and worse since boot                              |
 | `d` | dmesg -T          | Kernel ring buffer with human timestamps                 |
 | `m` | multitail         | Tail multiple files in split panes with coloring         |
-| `t` | tail -f syslog    | Plain `tail -f /var/log/syslog`                          |
+| `t` | tail -f syslog    | `tail -F /var/log/syslog`, or the journal without rsyslog |
 
 ### `[c]` Security - `tools.d/07-security/` · [docs](docs/tools/security.md)
 
@@ -273,7 +276,7 @@ Includes a bundled `bin/viddy` (8.5 MB, x86-64 static) so the modern
 | `a` | algif_aead         | Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead              |
 | `k` | kernel status      | Show running kernel, taint flags, mitigations summary                    |
 | `c` | CVE quick-check    | Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups       |
-| `s` | sysctl hardening   | Audit/apply kernel runtime hardening (kptr, dmesg, kexec, fs.protected…) |
+| `s` | sysctl hardening   | Audit/apply kernel hardening; userns/kexec locks only on explicit yes    |
 | `i` | SUID/SGID audit    | Lists SUID/SGID binaries; flags those NOT shipped by a `dpkg` package    |
 | `l` | listening services | Map TCP/UDP listeners to PID/binary - surface attack-surface             |
 
@@ -285,7 +288,7 @@ Includes a bundled `bin/viddy` (8.5 MB, x86-64 static) so the modern
 | `s` | restic status    | Snapshots, repo stats, integrity check (read-only)                |
 | `b` | restic backup    | Create an encrypted snapshot (interactive)                        |
 | `c` | rclone remotes   | Configured remotes with type and a usage hint                     |
-| `t` | tar.zst snapshot | Quick compressed archive of a directory (zstd, xattrs, ACLs)      |
+| `t` | tar.zst snapshot | Private zstd archive (xattrs, ACLs) in `/var/backups/bash3lper`   |
 
 ### `[a]` Audit & scan - `tools.d/13-audit/` · [docs](docs/tools/audit.md)
 
@@ -336,7 +339,7 @@ Debian-renamed binaries (`bat`/`batcat`, `fd`/`fdfind`).
 |-----|------------|--------------------------------------------------------------------------|
 | `h` | hyperfine★ | Statistical benchmark of one or many commands                            |
 | `s` | stress-ng  | CPU/IO/VM/disk stress test (4 canned profiles)                           |
-| `f` | fio        | Sequential and random read/write throughput + IOPS (4 canned profiles)   |
+| `f` | fio        | Read/write throughput + IOPS (4 profiles), in `/var/tmp`, never tmpfs    |
 | `i` | iperf3     | Throughput TCP/UDP between two hosts (server + client interactive)       |
 
 ### `[A]` AI (LLM) - `tools.d/18-ai/` · [docs](docs/tools/ai.md)
@@ -350,7 +353,7 @@ Debian-renamed binaries (`bat`/`batcat`, `fd`/`fdfind`).
 | Key | Tool                  | Description                                                          |
 |-----|-----------------------|----------------------------------------------------------------------|
 | `a` | Add to .bashrc        | Add `bashelper` alias and PATH entry to `~/.bashrc`                  |
-| `r` | Remove from .bashrc   | Strip `bash3lper`-related lines (with backup)                        |
+| `r` | Remove from .bashrc   | Remove only the block *Add* wrote (with backup), your lines stay     |
 | `f` | Fix Bash3lper perm.   | Reset ownership and `rwX` perms of the project tree                  |
 | `e` | Enable image preview  | Patch ranger `rc.conf` (chafa/ueberzug/w3m, version-aware) + yazi    |
 | `i` | Install modern Unix   | One-shot apt install of the modern toolkit + Debian symlinks         |
@@ -412,7 +415,7 @@ All keys are optional - defaults are auto-detected.
 # Force a specific network interface (default: first non-lo route)
 BASH3LPER_IFACE=ens3
 
-# Hosts pinged by Monitor32 / netwatch (default: 8.8.8.8 1.1.1.1)
+# Hosts pinged by Monitor32 (default: 8.8.8.8 1.1.1.1)
 BASH3LPER_PING_HOSTS="8.8.8.8 1.1.1.1"
 
 # Live-stats refresh interval in seconds (default: 2)
@@ -427,7 +430,8 @@ BASH3LPER_ARGOS_BIN=/path/to/argos-translate
 # Skip the ASCII banner this run (also: ./bash3lper --no-banner)
 BASH3LPER_NO_BANNER=1
 
-# Where the action history is appended (default: ~/.bash3lper/history.log)
+# Where the action history (and crontab backups) go; a leading ~ is expanded
+# (default: ~/.bash3lper/history.log)
 BASH3LPER_HISTORY_DIR=~/.bash3lper
 ```
 
@@ -460,6 +464,17 @@ Drop into a *new* category by making a `tools.d/NN-name/` directory and
 adding `[name]="Pretty Label"` in `lib/plugin.sh:BASH3LPER_CATEGORY_LABELS`.
 
 The pre-commit hook auto-regenerates `docs/tools/*.md` and stages them.
+
+How a plugin runs (keep it in mind when writing one):
+
+- `run` is called in a subshell with `set -u -o pipefail` inherited: give
+  every `local` a value (`local x=""`) and avoid `cmd | head | grep -q`
+  checks, which SIGPIPE can turn into a false "not found".
+- `exit` and `trap` inside a plugin only affect that subshell.
+- Ctrl+C stops the plugin and returns to the menu; the cursor is visible
+  while it runs.
+- An `install:` line is run as a shell command by the menu. For a hint
+  that is not a command, wrap it in parentheses: `(see https://...)`.
 
 ## License & credits
 

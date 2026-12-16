@@ -131,7 +131,9 @@ plugin_parse() {
         case "$stripped" in
             title:*)    val="${stripped#title:}";    PLUG_TITLE="$(_plug_trim "$val")"    ;;
             desc:*)     val="${stripped#desc:}";     PLUG_DESC="$(_plug_trim "$val")"     ;;
-            requires:*) val="${stripped#requires:}"; PLUG_REQUIRES="$(_plug_trim "$val")" ;;
+            requires:*) val="${stripped#requires:}"
+                        val="${val%%[[:space:]]#*}"   # allow "cmd   # note"
+                        PLUG_REQUIRES="$(_plug_trim "$val")" ;;
             install:*)  val="${stripped#install:}";  PLUG_INSTALL="$(_plug_trim "$val")"  ;;
             tags:*)     val="${stripped#tags:}";     PLUG_TAGS="$(_plug_trim "$val")"     ;;
             cmd:*)      val="${stripped#cmd:}";      PLUG_CMD="$(_plug_trim "$val")"      ;;
