@@ -84,7 +84,7 @@ underlying shell command in green, and a short description.
 | `←` / `Esc` / `q` | any menu  | Back / quit                              |
 | `*`             | tool list   | **Pin / unpin** this tool as a favorite  |
 | `*`             | main menu   | Open the **Favorites** menu              |
-| `/`             | main menu   | Search across all tools                  |
+| `/`             | main menu   | Search all tools, launch from the results |
 | `+`             | main menu   | Bulk-install every missing tool          |
 | `d`             | main menu   | Switch to `dialog` front-end             |
 | `i`             | main menu   | About / info                             |

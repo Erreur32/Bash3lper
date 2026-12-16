@@ -393,15 +393,16 @@ menu_tools() {
     done
 }
 
-# Show mini-doc for a chosen tool.
-# Args are *names* of arrays already populated by menu_tools (bash 4.3 namerefs).
-# Render the favorites menu - a flat list of pinned plugins from any
-# category. Same launch logic as menu_tools (activate, install on demand,
-# pin/unpin) but each row is prefixed with the category label so you know
-# where each tool lives.
-menu_favorites() {
+# Flat list of tools coming from any category: used by the favorites menu
+# and by search results. Same keys as menu_tools (arrows, hotkeys, Enter
+# launches, install on demand, [*] pin/unpin, [?] doc), plus a column with
+# the category of each tool.
+#   $1 = header, $2 = mode: "favorites" or "search", rest = plugin files.
+# Arrays are locals so _menu_tools_activate and menu_pick_doc see them.
+_menu_flat_list() {
+    local header="$1" mode="$2"; shift 2
     local files=() titles=() descs=() avails=() installs=() hotkeys=() cmds=() bests=() cats=()
-    local f cat_id cat_label labels_map cursor=0 i
+    local f cat_id cat_label cursor=0 i
     declare -A USED_KEYS=( [q]=q [Q]=q [?]='?' )
     local PICKED_KEY=""
 
@@ -409,7 +410,7 @@ menu_favorites() {
     declare -A CAT_LABEL=()
     while IFS=: read -r cat_id cat_label; do CAT_LABEL[$cat_id]="$cat_label"; done < <(plugin_list_categories)
 
-    while IFS= read -r f; do
+    for f in "$@"; do
         plugin_parse "$f"
         files+=("$f")
         titles+=("$PLUG_TITLE")
@@ -424,14 +425,18 @@ menu_favorites() {
         cats+=("${CAT_LABEL[$cid]:-$cid}")
         _menu_pick_hotkey "$PLUG_TITLE"
         hotkeys+=("$PICKED_KEY")
-    done < <(fav_list)
+    done
 
     if [ "${#files[@]}" -eq 0 ]; then
-        write_header "FAVORITES"
-        echo -e "  ${YELLOW}No favorites pinned yet.${NOC}"
-        echo
-        echo -e "  ${DIM}Open any category, move the cursor onto a tool"
-        echo -e "  and press [*] to pin it. The menu reappears here.${NOC}"
+        write_header "$header"
+        if [ "$mode" = "favorites" ]; then
+            echo -e "  ${YELLOW}No favorites pinned yet.${NOC}"
+            echo
+            echo -e "  ${DIM}Open any category, move the cursor onto a tool"
+            echo -e "  and press [*] to pin it. The menu reappears here.${NOC}"
+        else
+            echo -e "  ${YELLOW}No match.${NOC}"
+        fi
         echo
         pause
         return
@@ -439,7 +444,7 @@ menu_favorites() {
     local n=${#files[@]}
 
     while :; do
-        write_header "FAVORITES"
+        write_header "$header"
 
         for i in "${!files[@]}"; do
             local cursor_open letter_color
@@ -452,10 +457,19 @@ menu_favorites() {
             fi
 
             # Same dual-marker (best * / fav +) layout as menu_tools.
-            local _b=" " _f="+"   # always pinned here
+            local _b=" " _f=" "
             [ "${bests[i]}" = "1" ] && _b="*"
-            local mark="${BLUE}${BOLD}+${NOC} "
-            [ "$_b" = "*" ] && mark="${YELLOW}${BOLD}*${NOC}${BLUE}${BOLD}+${NOC}"
+            if [ "$mode" = "favorites" ] || fav_is_pinned "${files[i]}" 2>/dev/null; then
+                _f="+"
+            fi
+            local mark="  "
+            if [ "$_b" = "*" ] && [ "$_f" = "+" ]; then
+                mark="${YELLOW}${BOLD}*${NOC}${BLUE}${BOLD}+${NOC}"
+            elif [ "$_b" = "*" ]; then
+                mark="${YELLOW}${BOLD}*${NOC} "
+            elif [ "$_f" = "+" ]; then
+                mark="${BLUE}${BOLD}+${NOC} "
+            fi
 
             if [ "${avails[i]}" = "1" ]; then
                 printf '  %s[%s%s%s] %s %s%-22s%s %s%-14s%s  %s%s%s\n' \
@@ -477,8 +491,10 @@ menu_favorites() {
             fi
         done
         echo
+        local pin_hint="[*] pin/unpin"
+        [ "$mode" = "favorites" ] && pin_hint="[*] unpin"
         write_legend \
-            "[Up/Dn] navigate  [Enter] launch  [letter] hotkey  [*] unpin" \
+            "[Up/Dn] navigate  [Enter] launch  [letter] hotkey  ${pin_hint}" \
             "[?] doc on tool  [Esc/q/Left] back"
         echo
         printf '  %s>%s ' "$ORANGE1" "$NOC"
@@ -490,8 +506,10 @@ menu_favorites() {
             q|Q|ESC|LEFT)   return ;;
             '*')
                 fav_toggle "${files[cursor]}" >/dev/null
-                # The unpinned entry just disappeared - rebuild and break out.
-                menu_favorites; return
+                if [ "$mode" = "favorites" ]; then
+                    # The unpinned entry just disappeared: rebuild the list.
+                    menu_favorites; return
+                fi
                 ;;
             '?')            menu_pick_doc files titles hotkeys ;;
             *)
@@ -507,6 +525,15 @@ menu_favorites() {
     done
 }
 
+# Favorites menu: every pinned plugin, whatever its category.
+menu_favorites() {
+    local favs=()
+    mapfile -t favs < <(fav_list)
+    _menu_flat_list "FAVORITES" favorites "${favs[@]}"
+}
+
+# Ask for a hotkey, then show that tool's mini-doc.
+# Args are *names* of arrays already populated by the caller (namerefs).
 menu_pick_doc() {
     local -n _files=$1 _titles=$2 _hotkeys=$3
     printf '  Doc for which tool? '
@@ -548,37 +575,24 @@ menu_show_doc() {
     pause
 }
 
-# Search tools across all categories.
+# Search tools across all categories, then show the hits as a list the
+# user can launch from (same keys as the favorites menu).
+# Plain text, case-insensitive (grep -F: "(" or "*" cannot break it); looks
+# at title, description, tags and the command shown in the menu.
 menu_search() {
-    local term files=() titles=() descs=() cats=() i
+    local term id label f hits=()
     printf '  Search: '
     tput cnorm 2>/dev/null; read -r term; tput civis 2>/dev/null
     [ -z "$term" ] && return
     while IFS=: read -r id label; do
-        local f
         while IFS= read -r f; do
             plugin_parse "$f"
-            if grep -iqE -- "$term" <<<"$PLUG_TITLE $PLUG_DESC $PLUG_TAGS"; then
-                files+=("$f")
-                titles+=("$PLUG_TITLE")
-                descs+=("$PLUG_DESC")
-                cats+=("$label")
+            if grep -iqF -- "$term" <<<"$PLUG_TITLE $PLUG_DESC $PLUG_TAGS $PLUG_CMD"; then
+                hits+=("$f")
             fi
         done < <(plugin_list "$id")
     done < <(plugin_list_categories)
-    write_header "Search: $term"
-    if [ "${#files[@]}" -eq 0 ]; then
-        echo "   No match."
-    else
-        for i in "${!files[@]}"; do
-            printf '   %s%-22s%s %s%-15s%s %s\n' \
-                "$BOLD" "${titles[i]}" "$NOC" \
-                "$DIM"  "${cats[i]}"   "$NOC" \
-                "${descs[i]}"
-        done
-    fi
-    echo
-    pause
+    _menu_flat_list "Search: $term" search "${hits[@]}"
 }
 
 menu_info() {
@@ -635,7 +649,8 @@ menu_help() {
 
    - Press the highlighted letter to launch a tool or open a category.
    - In a category list, press [?] then a letter to read the tool doc.
-   - [/]  search across all tools by name/description/tag
+   - [/]  search all tools (name, description, tags, command),
+          then launch, pin or read the doc right from the results
    - [d]  open the dialog (whiptail) front-end
    - [q]  quit (Esc also works most places)
 
@@ -649,4 +664,5 @@ EOF
 
 export -f menu_categories menu_tools menu_pick_doc menu_show_doc \
           menu_search menu_help menu_info menu_install_missing \
-          _menu_install_run _menu_tools_activate _menu_foreground
+          _menu_install_run _menu_tools_activate _menu_foreground \
+          menu_favorites _menu_flat_list
