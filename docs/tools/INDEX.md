@@ -23,7 +23,7 @@ _Generated automatically from `tools.d/` on 2026-12-16._
 | [Benchmark](benchmark.md) | 4 |
 | [AI (LLM)](ai.md) | 1 |
 | [Bash3lper setup](setup.md) | 5 |
-| [Misc](misc.md) | 9 |
+| [Misc](misc.md) | 8 |
 
 ## Quick search
 
@@ -158,7 +158,6 @@ _Generated automatically from `tools.d/` on 2026-12-16._
 - **[lolcat](misc.md#lolcat)** - Rainbow-color any input. Pipe stdin through it for instant joy.  _<sub>fun,color,rainbow,pipe</sub>_
 - **[chafa](misc.md#chafa)** - Render images, GIFs and videos as terminal art (sixel / kitty / ANSI)  _<sub>fun,images,ascii,sixel,terminal,chafa</sub>_
 - **[Image browser](misc.md#image-browser)** - TUI image gallery - fuzzy filename search with live chafa preview  _<sub>fun,images,tui,browser,fzf,chafa</sub>_
-- **[Translate (online)](misc.md#translate-online)** - translate-shell - Google/Bing/Yandex backends, zero config  _<sub>fun,language,translate,online,google,trans</sub>_
 - **[Translate (offline)](misc.md#translate-offline)** - argos-translate - local neural translation, 100% offline  _<sub>fun,language,translate,offline,local,argos,privacy</sub>_
 - **[rcconf live](misc.md#rcconf-live)** - Hybrid rcconf - toggle services enable/disable in a dialog TUI  _<sub>services,systemd,sysv,rcconf,toggle,interactive</sub>_
 - **[About / Erreur32](misc.md#about--erreur32)** - About the author + ANSI banners (erreur32 + echosystem)  _<sub>about,info,banner,easter</sub>_

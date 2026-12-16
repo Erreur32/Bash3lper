@@ -135,7 +135,7 @@ install.
 | Benchmark     |  4 | hyperfine, stress-ng, fio, iperf3                              |
 | AI (LLM)      |  1 | llmfit: which LLMs fit this machine (CPU/RAM/GPU/VRAM)         |
 | B. setup      |  5 | bashrc add/remove, fix-perms, image preview, modern-unix bulk  |
-| Misc          |  9 | clock, figlet, lolcat, chafa, image browser, translate, rcconf |
+| Misc          |  8 | clock, figlet, lolcat, chafa, image browser, translate, rcconf |
 
 ### `[s]` System - `tools.d/01-system/` · [docs](docs/tools/system.md)
 
@@ -364,10 +364,9 @@ Debian-renamed binaries (`bat`/`batcat`, `fd`/`fdfind`).
 | `l` | lolcat              | Rainbow-color any input. Pipe stdin through it for instant joy.      |
 | `c` | chafa               | Render images, GIFs and videos as terminal art (sixel/kitty/ANSI)    |
 | `i` | Image browser       | TUI gallery - fuzzy filename search with live chafa preview          |
-| `r` | Translate (online)  | `translate-shell` - Google/Bing/Yandex backends, zero config         |
-| `a` | Translate (offline) | `argos-translate` - local neural translation, 100% offline           |
+| `r` | Translate (offline) | `argos-translate` - local neural translation, 100% offline           |
 | `o` | rcconf live         | Hybrid rcconf (systemd + sysv) - toggle services in a `dialog` TUI   |
-| `b` | About / Erreur32    | About the author + ANSI banners                                      |
+| `a` | About / Erreur32    | About the author + ANSI banners                                      |
 
 ★ = `best:yes` (recommended default of its category, shown bold + `*`)
 
