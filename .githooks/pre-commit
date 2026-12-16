@@ -13,7 +13,8 @@ repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root" || exit 1
 
 # Look at staged changes only — unstaged edits should not trigger regen.
-changed=$(git diff --cached --name-only --diff-filter=ACMR)
+# D included: removing a plugin must drop it from the docs too.
+changed=$(git diff --cached --name-only --diff-filter=ACMRD)
 
 if ! grep -qE '^(tools\.d/|lib/docs-gen\.sh$)' <<<"$changed"; then
     exit 0
@@ -27,7 +28,7 @@ if ! ./bash3lper docs >/tmp/bash3lper-docs.log 2>&1; then
 fi
 
 # Stage any regenerated doc file. If nothing changed, this is a no-op.
-git add docs/tools/ 2>/dev/null || true
+git add -A docs/tools/ 2>/dev/null || true
 
 # Warn (but don't block) if the regen produced changes that weren't
 # already staged — surfaces the auto-staged files in the commit list.

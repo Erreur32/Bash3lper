@@ -6,7 +6,7 @@
 
 > Curated + personal cheatsheets, searchable from the CLI
 
-- **Status:** ❌ not installed (`https://github.com/cheat/cheat/releases`)
+- **Install:** `https://github.com/cheat/cheat/releases`
 - **Requires:** `cheat`
 - **Tags:** help,docs,cheat,reference
 - **Plugin:** `tools.d/16-help/10-cheat.sh`
@@ -40,7 +40,7 @@
 
 > Community examples for any command, no scrolling through 30 KB of man
 
-- **Status:** ✅ available
+- **Install:** `apt install tealdeer`
 - **Requires:** `tldr`
 - **Tags:** help,docs,tldr,examples,reference
 - **Plugin:** `tools.d/16-help/20-tldr.sh`
@@ -75,7 +75,7 @@
 
 > Magical shell history - SQLite-backed, fuzzy, optional sync
 
-- **Status:** ❌ not installed (`curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh`)
+- **Install:** `curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh`
 - **Requires:** `atuin`
 - **Tags:** help,history,atuin,shell,search,sync
 - **Plugin:** `tools.d/16-help/25-atuin.sh`
@@ -124,7 +124,7 @@
 
 > Fuzzy-search your full ~/.bash_history; copy or re-run
 
-- **Status:** ✅ available
+- **Install:** `apt install fzf`
 - **Requires:** `fzf`
 - **Tags:** help,history,fzf,shell,bash
 - **Plugin:** `tools.d/16-help/30-fzf-history.sh`

@@ -6,7 +6,7 @@
 
 > Syntax highlighting + git diff markers + line numbers
 
-- **Status:** ✅ available
+- **Install:** `apt install bat`
 - **Requires:** `bash`
 - **Tags:** text,files,view,syntax,bat,batcat
 - **Plugin:** `tools.d/15-textfiles/10-bat.sh`
@@ -42,7 +42,7 @@ Resolve bat or Debian-renamed batcat.
 
 > ls with icons, git status, tree mode, colored types
 
-- **Status:** ❌ not installed (`apt install eza`)
+- **Install:** `apt install eza`
 - **Requires:** `eza`
 - **Tags:** text,files,ls,eza,list
 - **Plugin:** `tools.d/15-textfiles/20-eza.sh`
@@ -75,7 +75,7 @@ Resolve bat or Debian-renamed batcat.
 
 > Fast file finder, sane regex defaults, .gitignore-aware
 
-- **Status:** ✅ available
+- **Install:** `apt install fd-find`
 - **Requires:** `bash`
 - **Tags:** text,files,find,fd,search
 - **Plugin:** `tools.d/15-textfiles/30-fd.sh`
@@ -110,7 +110,7 @@ Debian renamed fd → fdfind. Some users symlink it back to ~/.local/bin/fd.
 
 > Recursive grep, faster, .gitignore-aware, by default
 
-- **Status:** ✅ available
+- **Install:** `apt install ripgrep`
 - **Requires:** `rg`
 - **Tags:** text,files,grep,ripgrep,search
 - **Plugin:** `tools.d/15-textfiles/40-ripgrep.sh`
@@ -149,7 +149,7 @@ Debian renamed fd → fdfind. Some users symlink it back to ~/.local/bin/fd.
 
 > Pick a file with fuzzy search + bat preview
 
-- **Status:** ✅ available
+- **Install:** `apt install fzf`
 - **Requires:** `fzf`
 - **Tags:** text,files,fuzzy,fzf,find,interactive
 - **Plugin:** `tools.d/15-textfiles/50-fzf-files.sh`
@@ -181,7 +181,7 @@ Debian renamed fd → fdfind. Some users symlink it back to ~/.local/bin/fd.
 
 > Compress / extract any format (tar, zip, 7z, gz, zst, …) one CLI
 
-- **Status:** ❌ not installed (`curl -fsSL https://github.com/ouch-org/ouch/releases/latest/download/ouch-x86_64-unknown-linux-gnu.tar.gz | sudo tar -xzf - -C /usr/local/bin --strip-components=1 --wildcards '*/ouch' && sudo chmod +x /usr/local/bin/ouch`)
+- **Install:** `curl -fsSL https://github.com/ouch-org/ouch/releases/latest/download/ouch-x86_64-unknown-linux-gnu.tar.gz | sudo tar -xzf - -C /usr/local/bin --strip-components=1 --wildcards '*/ouch' && sudo chmod +x /usr/local/bin/ouch`
 - **Requires:** `ouch`
 - **Tags:** text,files,archive,compress,extract,ouch
 - **Plugin:** `tools.d/15-textfiles/60-ouch.sh`
@@ -212,7 +212,7 @@ Debian renamed fd → fdfind. Some users symlink it back to ~/.local/bin/fd.
 
 > Universal "unpack anything" - tar, zip, 7z, rar, deb, rpm, dmg, ...
 
-- **Status:** ❌ not installed (`apt install unp`)
+- **Install:** `apt install unp`
 - **Requires:** `unp`
 - **Tags:** text,files,archive,extract,unp
 - **Plugin:** `tools.d/15-textfiles/65-unp.sh`
@@ -241,7 +241,7 @@ Debian renamed fd → fdfind. Some users symlink it back to ~/.local/bin/fd.
 
 > Tree-shaped du, biggest first, no navigation needed
 
-- **Status:** ❌ not installed (`apt install du-dust`)
+- **Install:** `apt install du-dust`
 - **Requires:** `dust`
 - **Tags:** disk,du,dust,report,size
 - **Plugin:** `tools.d/15-textfiles/70-dust.sh`

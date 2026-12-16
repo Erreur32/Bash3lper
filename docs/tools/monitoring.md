@@ -6,7 +6,7 @@
 
 > Interactive process viewer (de-facto top replacement)
 
-- **Status:** ✅ available
+- **Install:** `apt install htop`
 - **Requires:** `htop`
 - **Tags:** cpu,memory,interactive,classic
 - **Plugin:** `tools.d/02-monitoring/10-htop.sh`
@@ -39,7 +39,7 @@
 
 > ps with columns aligned, colors, and per-PID extras
 
-- **Status:** ❌ not installed (`cargo install procs  ||  https://github.com/dalance/procs/releases`)
+- **Install:** `cargo install procs  ||  https://github.com/dalance/procs/releases`
 - **Requires:** `procs`
 - **Tags:** monitoring,ps,procs,processes
 - **Plugin:** `tools.d/02-monitoring/15-procs.sh`
@@ -72,7 +72,7 @@
 
 > Modern resource monitor (CPU/RAM/disk/net/proc) - C++ successor of bpytop
 
-- **Status:** ✅ available
+- **Install:** `apt install btop`
 - **Requires:** `btop`
 - **Tags:** cpu,memory,disk,network,interactive
 - **Plugin:** `tools.d/02-monitoring/20-btop.sh`
@@ -101,7 +101,7 @@
 
 > Modern top with widgets - CPU, RAM, net, disks, GPU, process tree
 
-- **Status:** ❌ not installed (`apt install btm`)
+- **Install:** `apt install btm`
 - **Requires:** `btm`
 - **Tags:** monitoring,top,bottom,btm,tui,dashboard
 - **Plugin:** `tools.d/02-monitoring/22-btm.sh`
@@ -143,7 +143,7 @@
 
 > TUI for Docker - containers, images, volumes, logs, stats
 
-- **Status:** ❌ not installed (`curl -Ls https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash`)
+- **Install:** `curl -Ls https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash`
 - **Requires:** `lazydocker`
 - **Tags:** monitoring,docker,containers,tui,lazydocker
 - **Plugin:** `tools.d/02-monitoring/25-lazydocker.sh`
@@ -182,7 +182,7 @@
 
 > Python predecessor of btop (same UI, lighter dependency)
 
-- **Status:** ❌ not installed (`apt install bpytop`)
+- **Install:** `apt install bpytop`
 - **Requires:** `bpytop`
 - **Tags:** cpu,memory,disk,network,interactive,python
 - **Plugin:** `tools.d/02-monitoring/30-bpytop.sh`
@@ -209,7 +209,7 @@
 
 > Cross-platform Python monitor (CPU/mem/disk/net/sensors/docker)
 
-- **Status:** ❌ not installed (`apt install glances`)
+- **Install:** `apt install glances`
 - **Requires:** `glances`
 - **Tags:** cpu,memory,network,disk,sensors,interactive,web
 - **Plugin:** `tools.d/02-monitoring/40-glances.sh`
@@ -240,7 +240,7 @@
 
 > Graphical (charts) terminal monitor (Node.js)
 
-- **Status:** ❌ not installed (`npm install -g gtop`)
+- **Install:** `npm install -g gtop`
 - **Requires:** `gtop`
 - **Tags:** cpu,memory,disk,network,interactive,nodejs
 - **Plugin:** `tools.d/02-monitoring/50-gtop.sh`
@@ -264,7 +264,7 @@
 
 > Activity Monitor for the terminal (Node.js)
 
-- **Status:** ❌ not installed (`npm install -g vtop`)
+- **Install:** `npm install -g vtop`
 - **Requires:** `vtop`
 - **Tags:** cpu,memory,interactive,nodejs
 - **Plugin:** `tools.d/02-monitoring/60-vtop.sh`
@@ -289,7 +289,7 @@
 
 > Stress-Terminal UI - CPU temperature, frequency and power graphs
 
-- **Status:** ❌ not installed (`apt install s-tui`)
+- **Install:** `apt install s-tui`
 - **Requires:** `s-tui`
 - **Tags:** cpu,temperature,power,interactive,benchmark
 - **Plugin:** `tools.d/02-monitoring/70-stui.sh`
@@ -315,7 +315,7 @@
 
 > Color graph of system load averages over time
 
-- **Status:** ❌ not installed (`apt install ttyload`)
+- **Install:** `apt install ttyload`
 - **Requires:** `ttyload`
 - **Tags:** load,history,interactive
 - **Plugin:** `tools.d/02-monitoring/80-ttyload.sh`
@@ -337,7 +337,7 @@
 
 > Modern `watch` - live diff highlighting, time-machine playback
 
-- **Status:** ✅ available
+- **Install:** `(bundled - bin/viddy, static x86-64 binary)`
 - **Requires:** `bash`
 - **Tags:** monitoring,watch,viddy,live,diff,time-machine
 - **Plugin:** `tools.d/02-monitoring/90-viddy.sh`
@@ -388,7 +388,7 @@ fall back to whatever's on PATH, then point to the install hint.
 
 > Run a command periodically, refresh the screen each tick (procps)
 
-- **Status:** ✅ available
+- **Install:** `apt install procps`
 - **Requires:** `watch`
 - **Tags:** monitoring,watch,refresh,periodic
 - **Plugin:** `tools.d/02-monitoring/95-watch.sh`

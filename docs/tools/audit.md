@@ -6,7 +6,7 @@
 
 > Full Lynis security audit (read-only)
 
-- **Status:** ❌ not installed (`apt install lynis`)
+- **Install:** `apt install lynis`
 - **Requires:** `lynis`
 - **Tags:** audit,security,scan,hardening,lynis
 - **Plugin:** `tools.d/13-audit/10-lynis.sh`
@@ -41,7 +41,7 @@
 
 > Scan for rootkits, backdoors and known local exploits
 
-- **Status:** ✅ available
+- **Install:** `apt install rkhunter chkrootkit`
 - **Requires:** `bash`
 - **Tags:** audit,rootkit,malware,scan,intrusion
 - **Plugin:** `tools.d/13-audit/20-rkhunter.sh`
@@ -73,7 +73,7 @@
 
 > sshd_config effective settings + ssh-audit recommendations
 
-- **Status:** ❌ not installed (`apt install openssh-server ssh-audit`)
+- **Install:** `apt install openssh-server ssh-audit`
 - **Requires:** `sshd ssh-audit`
 - **Tags:** audit,ssh,sshd,hardening,security
 - **Plugin:** `tools.d/13-audit/30-ssh-audit.sh`
@@ -103,7 +103,7 @@
 
 > List every setuid / setgid binary, flag the unusual ones
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `find`
 - **Tags:** audit,suid,sgid,permissions,intrusion
 - **Plugin:** `tools.d/13-audit/40-suid-scan.sh`
@@ -133,7 +133,7 @@
 
 > Who has sudo, with what rules, and where it's defined
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `bash`
 - **Tags:** audit,sudo,sudoers,permissions
 - **Plugin:** `tools.d/13-audit/50-sudoers-list.sh`

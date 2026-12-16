@@ -6,7 +6,7 @@
 
 > Big ASCII clock
 
-- **Status:** ❌ not installed (`apt install tty-clock`)
+- **Install:** `apt install tty-clock`
 - **Requires:** `tty-clock`
 - **Tags:** fun,clock
 - **Plugin:** `tools.d/99-misc/10-clock.sh`
@@ -30,7 +30,7 @@
 
 > ASCII-art text rendering with 460+ fonts (and optional lolcat)
 
-- **Status:** ✅ available
+- **Install:** `apt install figlet`
 - **Requires:** `figlet`
 - **Tags:** fun,ascii,banner,text,figlet,lolcat
 - **Plugin:** `tools.d/99-misc/20-figlet.sh`
@@ -78,7 +78,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 > Rainbow-color any input. Pipe stdin through it for instant joy.
 
-- **Status:** ❌ not installed (`apt install lolcat`)
+- **Install:** `apt install lolcat`
 - **Requires:** `lolcat`
 - **Tags:** fun,color,rainbow,pipe
 - **Plugin:** `tools.d/99-misc/30-lolcat.sh`
@@ -114,7 +114,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 > Render images, GIFs and videos as terminal art (sixel / kitty / ANSI)
 
-- **Status:** ❌ not installed (`apt install chafa`)
+- **Install:** `apt install chafa`
 - **Requires:** `chafa`
 - **Tags:** fun,images,ascii,sixel,terminal,chafa
 - **Plugin:** `tools.d/99-misc/40-chafa.sh`
@@ -160,7 +160,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 > TUI image gallery - fuzzy filename search with live chafa preview
 
-- **Status:** ❌ not installed (`apt install fzf chafa`)
+- **Install:** `apt install fzf chafa`
 - **Requires:** `fzf chafa`
 - **Tags:** fun,images,tui,browser,fzf,chafa
 - **Plugin:** `tools.d/99-misc/50-image-browser.sh`
@@ -201,7 +201,7 @@ paths so the fzf list stays readable.
 
 > argos-translate - local neural translation, 100% offline
 
-- **Status:** ✅ available
+- **Install:** `python3 -m venv ~/.venvs/argos && source ~/.venvs/argos/bin/activate && pip install argostranslate`
 - **Requires:** `bash`
 - **Tags:** fun,language,translate,offline,local,argos,privacy
 - **Plugin:** `tools.d/99-misc/70-translate-offline.sh`
@@ -249,7 +249,7 @@ Resolve the argos-translate binary across common install layouts.
 
 > Hybrid rcconf - toggle services enable/disable in a dialog TUI
 
-- **Status:** ❌ not installed (`apt install dialog`)
+- **Install:** `apt install dialog`
 - **Requires:** `dialog`
 - **Tags:** services,systemd,sysv,rcconf,toggle,interactive
 - **Plugin:** `tools.d/99-misc/80-rcconf.sh`
@@ -288,7 +288,7 @@ Resolve the argos-translate binary across common install layouts.
 
 > About the author + ANSI banners (erreur32 + echosystem)
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `bash`
 - **Tags:** about,info,banner,easter
 - **Plugin:** `tools.d/99-misc/90-about.sh`

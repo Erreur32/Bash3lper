@@ -6,7 +6,7 @@
 
 > Statistical benchmark of one or many commands
 
-- **Status:** ❌ not installed (`apt install hyperfine`)
+- **Install:** `apt install hyperfine`
 - **Requires:** `hyperfine`
 - **Tags:** benchmark,perf,hyperfine,timing
 - **Plugin:** `tools.d/17-benchmark/10-hyperfine.sh`
@@ -40,7 +40,7 @@
 
 > CPU/IO/VM/disk stress test (great with monitoring side-by-side)
 
-- **Status:** ❌ not installed (`apt install stress-ng`)
+- **Install:** `apt install stress-ng`
 - **Requires:** `stress-ng`
 - **Tags:** benchmark,stress,cpu,io,memory,load
 - **Plugin:** `tools.d/17-benchmark/20-stress-ng.sh`
@@ -79,7 +79,7 @@
 
 > Sequential and random read/write throughput + IOPS
 
-- **Status:** ❌ not installed (`apt install fio`)
+- **Install:** `apt install fio`
 - **Requires:** `fio`
 - **Tags:** benchmark,disk,io,iops,fio
 - **Plugin:** `tools.d/17-benchmark/30-fio.sh`
@@ -118,7 +118,7 @@
 
 > Throughput TCP/UDP between two hosts (server + client)
 
-- **Status:** ❌ not installed (`apt install iperf3`)
+- **Install:** `apt install iperf3`
 - **Requires:** `iperf3`
 - **Tags:** benchmark,network,iperf,throughput
 - **Plugin:** `tools.d/17-benchmark/40-iperf3.sh`

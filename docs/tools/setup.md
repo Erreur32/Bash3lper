@@ -6,7 +6,7 @@
 
 > Add bash3lper alias and PATH entry to ~/.bashrc
 
-- **Status:** ✅ available
+- **Install:** `(bundled)`
 - **Requires:** `bash`
 - **Tags:** install,shell,bashrc
 - **Plugin:** `tools.d/98-setup/10-bashrc-add.sh`
@@ -29,7 +29,7 @@
 
 > Strip bash3lper-related lines from ~/.bashrc (with backup)
 
-- **Status:** ✅ available
+- **Install:** `(bundled)`
 - **Requires:** `bash`
 - **Tags:** install,shell,bashrc,uninstall
 - **Plugin:** `tools.d/98-setup/20-bashrc-del.sh`
@@ -51,7 +51,7 @@
 
 > Reset ownership and rwX perms of the project tree
 
-- **Status:** ✅ available
+- **Install:** `(bundled)`
 - **Requires:** `bash`
 - **Tags:** permissions,maintenance
 - **Plugin:** `tools.d/98-setup/30-fix-perms.sh`
@@ -73,7 +73,7 @@
 
 > Patch ranger rc.conf for chafa preview; verify yazi auto-detection
 
-- **Status:** ✅ available
+- **Install:** `apt install chafa ranger`
 - **Requires:** `bash`
 - **Tags:** setup,images,preview,ranger,yazi,chafa
 - **Plugin:** `tools.d/98-setup/40-image-preview.sh`
@@ -112,7 +112,7 @@
 
 > One-shot install of bat, eza, fd, ripgrep, fzf, tldr, dust, hyperfine, …
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `apt-get`
 - **Tags:** setup,modern,bulk-install,modern-unix
 - **Plugin:** `tools.d/98-setup/50-modern-unix-install.sh`

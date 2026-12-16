@@ -26,7 +26,7 @@ docs_gen_index() {
     cat <<EOF
 # Bash3lper - Tool catalog
 
-_Generated automatically from \`tools.d/\` on $(date +%F)._
+_Generated automatically from \`tools.d/\`._
 
 | Category | Tools |
 |----------|-------|
@@ -61,18 +61,15 @@ docs_gen_category() {
 EOF
     while IFS= read -r f; do
         plugin_parse "$f"
-        local status
-        if plugin_available; then
-            status="✅ available"
-        else
-            status="❌ not installed (\`${PLUG_INSTALL:-?}\`)"
-        fi
+        # No "installed / not installed" status here: it described the machine
+        # that ran the generator, so every commit flipped it. The menu shows
+        # the live status; the doc only carries machine-independent facts.
         cat <<EOF
 ## ${PLUG_TITLE}
 
 > ${PLUG_DESC}
 
-- **Status:** ${status}
+- **Install:** \`${PLUG_INSTALL:-?}\`
 - **Requires:** \`${PLUG_REQUIRES:--}\`
 - **Tags:** ${PLUG_TAGS:--}
 - **Plugin:** \`${f#${BASH3LPER_ROOT}/}\`

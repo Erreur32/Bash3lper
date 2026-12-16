@@ -6,7 +6,7 @@
 
 > User crontabs, /etc/cron.{d,hourly,daily,...}, anacron, systemd timers
 
-- **Status:** ✅ available
+- **Install:** `apt install cron`
 - **Requires:** `crontab`
 - **Tags:** cron,scheduling,timers,audit,systemd
 - **Plugin:** `tools.d/09-cron/10-show-all.sh`
@@ -42,7 +42,7 @@
 
 > Edit, list or remove a user's crontab (interactive picker)
 
-- **Status:** ✅ available
+- **Install:** `apt install cron`
 - **Requires:** `crontab`
 - **Tags:** cron,scheduling,edit,interactive
 - **Plugin:** `tools.d/09-cron/20-edit.sh`
@@ -70,7 +70,7 @@
 
 > Last cron job executions from journalctl / syslog
 
-- **Status:** ✅ available
+- **Install:** `apt install systemd`
 - **Requires:** `journalctl`
 - **Tags:** cron,logs,journal,audit,debug
 - **Plugin:** `tools.d/09-cron/30-logs.sh`

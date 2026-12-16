@@ -6,7 +6,7 @@
 
 > Which LLMs fit this machine? Scores models vs CPU/RAM/GPU/VRAM
 
-- **Status:** ❌ not installed (`curl -fsSL https://raw.githubusercontent.com/AlexsJones/llmfit/main/install.sh | sh`)
+- **Install:** `curl -fsSL https://raw.githubusercontent.com/AlexsJones/llmfit/main/install.sh | sh`
 - **Requires:** `llmfit`
 - **Tags:** ai,llm,gpu,vram,ollama,models,hardware
 - **Plugin:** `tools.d/18-ai/10-llmfit.sh`

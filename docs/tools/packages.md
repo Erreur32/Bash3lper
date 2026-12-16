@@ -6,7 +6,7 @@
 
 > Refresh package lists and show upgradable packages
 
-- **Status:** ✅ available
+- **Install:** `(system)`
 - **Requires:** `apt`
 - **Tags:** packages,apt,update,debian
 - **Plugin:** `tools.d/08-packages/10-apt-update.sh`
@@ -29,7 +29,7 @@
 
 > Upgrade all packages, prune leftovers
 
-- **Status:** ✅ available
+- **Install:** `(system)`
 - **Requires:** `apt`
 - **Tags:** packages,apt,upgrade,debian
 - **Plugin:** `tools.d/08-packages/20-apt-upgrade.sh`
@@ -56,7 +56,7 @@
 
 > Curated install groups (monitoring, network, build, utils, security)
 
-- **Status:** ✅ available
+- **Install:** `(system)`
 - **Requires:** `apt`
 - **Tags:** packages,apt,install,curated
 - **Plugin:** `tools.d/08-packages/30-apt-essentials.sh`
@@ -78,7 +78,7 @@
 
 > All installed packages (paged)
 
-- **Status:** ✅ available
+- **Install:** `(system)`
 - **Requires:** `dpkg-query`
 - **Tags:** packages,dpkg,debian,inventory
 - **Plugin:** `tools.d/08-packages/40-dpkg-list.sh`
@@ -103,7 +103,7 @@
 
 > Refresh the locate database
 
-- **Status:** ✅ available
+- **Install:** `apt install plocate`
 - **Requires:** `updatedb`
 - **Tags:** packages,locate,index
 - **Plugin:** `tools.d/08-packages/50-updatedb.sh`
@@ -128,7 +128,7 @@
 
 > Which services need restart after libs/kernel were upgraded
 
-- **Status:** ✅ available
+- **Install:** `apt install needrestart`
 - **Requires:** `needrestart`
 - **Tags:** packages,upgrade,restart,services,kernel
 - **Plugin:** `tools.d/08-packages/60-needrestart.sh`
@@ -158,7 +158,7 @@ to the kernel check only, and services needing a restart would never show.
 
 > Verify what unattended-upgrades would install (no changes)
 
-- **Status:** ✅ available
+- **Install:** `apt install unattended-upgrades`
 - **Requires:** `unattended-upgrade`
 - **Tags:** packages,security,upgrades,unattended,verify
 - **Plugin:** `tools.d/08-packages/70-unattended-dryrun.sh`
@@ -188,7 +188,7 @@ to the kernel check only, and services needing a restart would never show.
 
 > Show changelogs for queued upgrades before you apt upgrade
 
-- **Status:** ✅ available
+- **Install:** `apt install apt-listchanges`
 - **Requires:** `apt-listchanges`
 - **Tags:** packages,upgrade,changelog,review
 - **Plugin:** `tools.d/08-packages/80-apt-listchanges.sh`
@@ -220,7 +220,7 @@ to the kernel check only, and services needing a restart would never show.
 
 > Detect modified or missing files from installed .deb packages
 
-- **Status:** ❌ not installed (`apt install debsums`)
+- **Install:** `apt install debsums`
 - **Requires:** `debsums`
 - **Tags:** packages,integrity,security,audit,debsums
 - **Plugin:** `tools.d/08-packages/90-debsums.sh`

@@ -6,7 +6,7 @@
 
 > Active jails and banned IPs - grouped & colored
 
-- **Status:** ❌ not installed (`apt install fail2ban`)
+- **Install:** `apt install fail2ban`
 - **Requires:** `fail2ban-client`
 - **Tags:** security,bans,ssh,intrusion
 - **Plugin:** `tools.d/07-security/10-fail2ban.sh`
@@ -36,7 +36,7 @@
 
 > Uncomplicated firewall status (verbose)
 
-- **Status:** ❌ not installed (`apt install ufw`)
+- **Install:** `apt install ufw`
 - **Requires:** `ufw`
 - **Tags:** security,firewall,iptables
 - **Plugin:** `tools.d/07-security/20-ufw.sh`
@@ -63,7 +63,7 @@
 
 > last -F (recent successful logins) - colored
 
-- **Status:** ❌ not installed (`apt install util-linux`)
+- **Install:** `apt install util-linux`
 - **Requires:** `last`
 - **Tags:** security,users,audit
 - **Plugin:** `tools.d/07-security/40-last-logins.sh`
@@ -89,7 +89,7 @@
 
 > lastb -F (failed login attempts, root only) - colored
 
-- **Status:** ❌ not installed (`apt install util-linux`)
+- **Install:** `apt install util-linux`
 - **Requires:** `lastb`
 - **Tags:** security,users,audit,intrusion
 - **Plugin:** `tools.d/07-security/50-failed-logins.sh`
@@ -116,7 +116,7 @@
 
 > Active sessions and what each user is running - colored
 
-- **Status:** ✅ available
+- **Install:** `apt install procps`
 - **Requires:** `w`
 - **Tags:** users,sessions,activity
 - **Plugin:** `tools.d/07-security/60-w.sh`
@@ -141,7 +141,7 @@
 
 > Allow a non-root user to run bash3lper via sudo (add/del/list)
 
-- **Status:** ✅ available
+- **Install:** `apt install sudo`
 - **Requires:** `visudo`
 - **Tags:** security,sudo,users,permissions,access
 - **Plugin:** `tools.d/07-security/70-grant-sudo.sh`

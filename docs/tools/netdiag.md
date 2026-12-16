@@ -6,7 +6,7 @@
 
 > Listening TCP/UDP sockets with PID (modern netstat)
 
-- **Status:** ✅ available
+- **Install:** `apt install iproute2`
 - **Requires:** `ss`
 - **Tags:** network,sockets,ports,diag
 - **Plugin:** `tools.d/04-netdiag/10-ss.sh`
@@ -32,7 +32,7 @@
 
 > "Who is on this port?" - PID + process name for a given TCP/UDP port
 
-- **Status:** ❌ not installed (`curl -fsSL https://raw.githubusercontent.com/pranshuparmar/witr/main/install.sh | bash`)
+- **Install:** `curl -fsSL https://raw.githubusercontent.com/pranshuparmar/witr/main/install.sh | bash`
 - **Requires:** `witr`
 - **Tags:** network,ports,pid,process,diag
 - **Plugin:** `tools.d/04-netdiag/12-witr.sh`
@@ -57,7 +57,7 @@
 
 > IP / CIDR subnet calculator - net, broadcast, range, hosts
 
-- **Status:** ❌ not installed (`apt install ipcalc`)
+- **Install:** `apt install ipcalc`
 - **Requires:** `ipcalc`
 - **Tags:** netdiag,ip,cidr,subnet,ipcalc,calculator
 - **Plugin:** `tools.d/04-netdiag/15-ipcalc.sh`
@@ -92,7 +92,7 @@
 
 > Continuous traceroute + ping per hop
 
-- **Status:** ✅ available
+- **Install:** `apt install mtr-tiny`
 - **Requires:** `mtr`
 - **Tags:** network,latency,routing,diag
 - **Plugin:** `tools.d/04-netdiag/20-mtr.sh`
@@ -117,7 +117,7 @@
 
 > DNS lookup tool (BIND utilities)
 
-- **Status:** ✅ available
+- **Install:** `apt install dnsutils`
 - **Requires:** `dig`
 - **Tags:** network,dns,diag
 - **Plugin:** `tools.d/04-netdiag/30-dig.sh`
@@ -144,7 +144,7 @@
 
 > DNS lookup with colors + JSON, friendlier than dig
 
-- **Status:** ❌ not installed (`https://github.com/ogham/dog/releases`)
+- **Install:** `https://github.com/ogham/dog/releases`
 - **Requires:** `dog`
 - **Tags:** netdiag,dns,dog,resolve
 - **Plugin:** `tools.d/04-netdiag/35-dog.sh`
@@ -178,7 +178,7 @@
 
 > Trace network path to a host
 
-- **Status:** ✅ available
+- **Install:** `apt install traceroute`
 - **Requires:** `traceroute`
 - **Tags:** network,routing,diag
 - **Plugin:** `tools.d/04-netdiag/40-traceroute.sh`
@@ -203,7 +203,7 @@
 
 > Quick port scan of the local machine
 
-- **Status:** ✅ available
+- **Install:** `apt install nmap`
 - **Requires:** `nmap`
 - **Tags:** network,ports,scan,security,diag
 - **Plugin:** `tools.d/04-netdiag/50-nmap-local.sh`
@@ -229,7 +229,7 @@
 
 > Capture and decode 50 packets on the active interface
 
-- **Status:** ✅ available
+- **Install:** `apt install tcpdump`
 - **Requires:** `tcpdump`
 - **Tags:** network,capture,packets,diag,security
 - **Plugin:** `tools.d/04-netdiag/60-tcpdump.sh`
@@ -255,7 +255,7 @@
 
 > Send 4 ICMP echo requests
 
-- **Status:** ✅ available
+- **Install:** `apt install iputils-ping`
 - **Requires:** `ping`
 - **Tags:** network,latency,diag
 - **Plugin:** `tools.d/04-netdiag/70-ping.sh`
@@ -279,7 +279,7 @@
 
 > Fetch HTTP headers only
 
-- **Status:** ✅ available
+- **Install:** `apt install curl`
 - **Requires:** `curl`
 - **Tags:** network,http,diag
 - **Plugin:** `tools.d/04-netdiag/80-curl-head.sh`
@@ -304,7 +304,7 @@
 
 > curl/HTTPie replacement: colors, JSON, compact, fast
 
-- **Status:** ❌ not installed (`cargo install xh  ||  https://github.com/ducaale/xh/releases`)
+- **Install:** `cargo install xh  ||  https://github.com/ducaale/xh/releases`
 - **Requires:** `xh`
 - **Tags:** netdiag,http,curl,httpie,xh,api
 - **Plugin:** `tools.d/04-netdiag/85-xh.sh`

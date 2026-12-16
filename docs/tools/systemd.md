@@ -6,7 +6,7 @@
 
 > systemd units currently in failed state
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `systemctl`
 - **Tags:** systemd,services,health
 - **Plugin:** `tools.d/14-systemd/05-failed-units.sh`
@@ -30,7 +30,7 @@
 
 > Running and enabled service units, side-by-side
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `systemctl`
 - **Tags:** systemd,services,units,list
 - **Plugin:** `tools.d/14-systemd/10-list-services.sh`
@@ -58,7 +58,7 @@
 
 > systemd timers - when each one fires next, what it triggers
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `systemctl`
 - **Tags:** systemd,timers,cron,scheduled
 - **Plugin:** `tools.d/14-systemd/20-list-timers.sh`
@@ -84,7 +84,7 @@
 
 > systemd-analyze - what slowed the last boot down
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `systemd-analyze`
 - **Tags:** systemd,boot,performance,analyze
 - **Plugin:** `tools.d/14-systemd/30-analyze-blame.sh`
@@ -111,7 +111,7 @@
 
 > Pick a unit and restart it (with confirmation + post-status)
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `systemctl`
 - **Tags:** systemd,services,restart,ops
 - **Plugin:** `tools.d/14-systemd/40-restart-service.sh`

@@ -6,7 +6,7 @@
 
 > Live dashboard - load/CPU/temps/RAM/disks/uptime, auto-refresh
 
-- **Status:** ✅ available
+- **Install:** `(built-in) - optional: lm-sensors, sysstat, hddtemp`
 - **Requires:** `awk df free uname`
 - **Tags:** system,info,stats,live,dashboard,load,uptime,temperature
 - **Plugin:** `tools.d/01-system/05-stats.sh`
@@ -44,7 +44,7 @@
 
 > Kernel, distro release, hardware platform, CPU, virt
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `uname`
 - **Tags:** system,info,kernel,cpu,distro
 - **Plugin:** `tools.d/01-system/10-osinfo.sh`
@@ -74,7 +74,7 @@
 
 > Detailed hardware tree (CPU, memory, disks, NICs, USB, PCI)
 
-- **Status:** ❌ not installed (`apt install lshw`)
+- **Install:** `apt install lshw`
 - **Requires:** `lshw`
 - **Tags:** system,hardware,lshw,info,inventory
 - **Plugin:** `tools.d/01-system/15-lshw.sh`
@@ -109,7 +109,7 @@
 
 > Boot time, load averages, logged-in users
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `uptime`
 - **Tags:** system,info,load
 - **Plugin:** `tools.d/01-system/20-uptime.sh`
@@ -136,7 +136,7 @@
 
 > Local name, FQDN, IPs, DNS servers, default route
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `hostname`
 - **Tags:** system,info,network,dns
 - **Plugin:** `tools.d/01-system/30-hostname.sh`
@@ -166,7 +166,7 @@
 
 > Free/used/cached RAM, swap, top memory consumers
 
-- **Status:** ✅ available
+- **Install:** `apt install procps`
 - **Requires:** `free`
 - **Tags:** system,memory,ram,swap,info
 - **Plugin:** `tools.d/01-system/40-meminfo.sh`
@@ -193,7 +193,7 @@
 
 > Currently logged-in users (TTY, login time, source, idle, cmd)
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `who`
 - **Tags:** system,users,session
 - **Plugin:** `tools.d/01-system/50-who.sh`
@@ -218,7 +218,7 @@
 
 > Recent login history from /var/log/wtmp + reboots + bad attempts
 
-- **Status:** ❌ not installed (`apt install util-linux`)
+- **Install:** `apt install util-linux`
 - **Requires:** `last`
 - **Tags:** system,users,security,audit
 - **Plugin:** `tools.d/01-system/60-last.sh`
@@ -246,7 +246,7 @@
 
 > Bash3lper consolidated dashboard (system+net+disk+services)
 
-- **Status:** ✅ available
+- **Install:** `(bundled)`
 - **Requires:** `bash`
 - **Tags:** system,info,dashboard,bundled
 - **Plugin:** `tools.d/01-system/70-monitor32.sh`

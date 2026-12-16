@@ -6,7 +6,7 @@
 
 > Modern Rust file manager with image preview & async I/O
 
-- **Status:** ✅ available
+- **Install:** `curl -fsSL https://github.com/sxyazi/yazi/releases/latest/download/yazi-x86_64-unknown-linux-musl.zip -o /tmp/yazi.zip && sudo unzip -j -o /tmp/yazi.zip 'yazi-x86_64-unknown-linux-musl/yazi' 'yazi-x86_64-unknown-linux-musl/ya' -d /usr/local/bin && sudo chmod +x /usr/local/bin/yazi /usr/local/bin/ya && rm /tmp/yazi.zip`
 - **Requires:** `yazi`
 - **Tags:** files,manager,interactive,vim,preview,rust,async
 - **Plugin:** `tools.d/10-files/05-yazi.sh`
@@ -39,7 +39,7 @@
 
 > Two-pane orthodox file manager with built-in editor and shell
 
-- **Status:** ❌ not installed (`apt install mc`)
+- **Install:** `apt install mc`
 - **Requires:** `mc`
 - **Tags:** files,manager,interactive,classic,ftp,sftp
 - **Plugin:** `tools.d/10-files/10-mc.sh`
@@ -75,7 +75,7 @@
 
 > Pretty modern TUI file manager with multi-pane & previews (Go)
 
-- **Status:** ❌ not installed (`bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"`)
+- **Install:** `bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"`
 - **Requires:** `spf`
 - **Tags:** files,manager,interactive,modern,go,preview,tui
 - **Plugin:** `tools.d/10-files/15-superfile.sh`
@@ -124,7 +124,7 @@
 
 > Tiny, blazing-fast vim-keys file manager
 
-- **Status:** ❌ not installed (`apt install nnn`)
+- **Install:** `apt install nnn`
 - **Requires:** `nnn`
 - **Tags:** files,manager,interactive,minimal,vim
 - **Plugin:** `tools.d/10-files/20-nnn.sh`
@@ -158,7 +158,7 @@
 
 > Three-pane vim-keys file manager with previews (Python)
 
-- **Status:** ❌ not installed (`apt install ranger`)
+- **Install:** `apt install ranger`
 - **Requires:** `ranger`
 - **Tags:** files,manager,interactive,vim,preview,python
 - **Plugin:** `tools.d/10-files/30-ranger.sh`
@@ -191,7 +191,7 @@
 
 > Ranger-like file manager in Go (single binary, fast)
 
-- **Status:** ❌ not installed (`apt install lf`)
+- **Install:** `apt install lf`
 - **Requires:** `lf`
 - **Tags:** files,manager,interactive,vim,preview,go
 - **Plugin:** `tools.d/10-files/40-lf.sh`
@@ -224,7 +224,7 @@
 
 > Tree-based fuzzy navigator with preview (Rust)
 
-- **Status:** ❌ not installed (`apt install broot`)
+- **Install:** `apt install broot`
 - **Requires:** `broot`
 - **Tags:** files,manager,fuzzy,tree,rust,interactive
 - **Plugin:** `tools.d/10-files/60-broot.sh`
@@ -255,7 +255,7 @@
 
 > Hackable, minimal, fast Rust file manager with Lua config
 
-- **Status:** ❌ not installed (`see "Install" section in doc (no cargo needed - prebuilt binary)`)
+- **Install:** `see "Install" section in doc (no cargo needed - prebuilt binary)`
 - **Requires:** `xplr`
 - **Tags:** files,manager,interactive,vim,rust,lua,hackable
 - **Plugin:** `tools.d/10-files/80-xplr.sh`

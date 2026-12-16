@@ -6,7 +6,7 @@
 
 > Mirror a directory with sane presets (excludes, archive mode, dry-run)
 
-- **Status:** ✅ available
+- **Install:** `apt install rsync`
 - **Requires:** `rsync`
 - **Tags:** backup,rsync,sync,mirror
 - **Plugin:** `tools.d/12-backup/10-rsync-helper.sh`
@@ -39,7 +39,7 @@
 
 > Snapshots, repo stats, integrity check (read-only)
 
-- **Status:** ❌ not installed (`apt install restic`)
+- **Install:** `apt install restic`
 - **Requires:** `restic`
 - **Tags:** backup,restic,snapshots,stats
 - **Plugin:** `tools.d/12-backup/20-restic-status.sh`
@@ -69,7 +69,7 @@
 
 > Create an encrypted snapshot (interactive)
 
-- **Status:** ❌ not installed (`apt install restic`)
+- **Install:** `apt install restic`
 - **Requires:** `restic`
 - **Tags:** backup,restic,snapshot,encrypted
 - **Plugin:** `tools.d/12-backup/30-restic-backup.sh`
@@ -103,7 +103,7 @@
 
 > Configured remotes with type and a usage hint
 
-- **Status:** ❌ not installed (`apt install rclone`)
+- **Install:** `apt install rclone`
 - **Requires:** `rclone`
 - **Tags:** backup,rclone,cloud,sync
 - **Plugin:** `tools.d/12-backup/40-rclone-listremotes.sh`
@@ -137,7 +137,7 @@
 
 > Quick compressed archive of a directory (zstd)
 
-- **Status:** ✅ available
+- **Install:** `apt install tar zstd`
 - **Requires:** `tar zstd`
 - **Tags:** backup,tar,zstd,snapshot,quick
 - **Plugin:** `tools.d/12-backup/50-tar-snapshot.sh`

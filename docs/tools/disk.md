@@ -6,7 +6,7 @@
 
 > Interactive disk usage analyzer (ncurses du)
 
-- **Status:** ✅ available
+- **Install:** `apt install ncdu`
 - **Requires:** `ncdu`
 - **Tags:** disk,usage,interactive,navigate
 - **Plugin:** `tools.d/05-disk/10-ncdu.sh`
@@ -34,7 +34,7 @@
 
 > Pretty `df` replacement, colored, grouped
 
-- **Status:** ❌ not installed (`apt install duf`)
+- **Install:** `apt install duf`
 - **Requires:** `duf`
 - **Tags:** disk,filesystems,info
 - **Plugin:** `tools.d/05-disk/20-duf.sh`
@@ -59,7 +59,7 @@
 
 > Mounted filesystems with type and free space
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `df`
 - **Tags:** disk,filesystems,info
 - **Plugin:** `tools.d/05-disk/30-df.sh`
@@ -83,7 +83,7 @@
 
 > Top 10 largest files under /var/log - sized & colored
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `find`
 - **Tags:** disk,logs,find
 - **Plugin:** `tools.d/05-disk/40-bigfiles.sh`
@@ -106,7 +106,7 @@
 
 > List open files (and sockets) - human SIZE, colored, paged
 
-- **Status:** ❌ not installed (`apt install lsof bat`)
+- **Install:** `apt install lsof bat`
 - **Requires:** `lsof`
 - **Tags:** disk,files,sockets,process,diag
 - **Plugin:** `tools.d/05-disk/50-lsof.sh`
@@ -138,7 +138,7 @@
 
 > Coreutils progress watcher - cp / mv / dd / tar / gzip etc.
 
-- **Status:** ❌ not installed (`apt install progress`)
+- **Install:** `apt install progress`
 - **Requires:** `progress`
 - **Tags:** disk,progress,cp,mv,dd,tar,monitor
 - **Plugin:** `tools.d/05-disk/60-progress.sh`

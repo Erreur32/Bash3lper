@@ -6,7 +6,7 @@
 
 > Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead
 
-- **Status:** ✅ available
+- **Install:** `?`
 - **Requires:** `-`
 - **Tags:** security,kernel,cve,patch,af_alg,copyfail
 - **Plugin:** `tools.d/11-hardening/10-algif-aead.sh`
@@ -68,7 +68,7 @@
 
 > Show running kernel, taint flags, mitigations summary
 
-- **Status:** ✅ available
+- **Install:** `?`
 - **Requires:** `-`
 - **Tags:** security,kernel,info,mitigations
 - **Plugin:** `tools.d/11-hardening/20-kernel-status.sh`
@@ -94,7 +94,7 @@
 
 > Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups
 
-- **Status:** ❌ not installed (`apt install debsecan`)
+- **Install:** `apt install debsecan`
 - **Requires:** `debsecan`
 - **Tags:** security,cve,audit,versions
 - **Plugin:** `tools.d/11-hardening/30-cve-quickcheck.sh`
@@ -136,7 +136,7 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 
 > Check + tune Debian/Ubuntu auto-security-updates (50unattended-upgrades, 20auto-upgrades)
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `dpkg-query`
 - **Tags:** security,apt,auto-update,hardening,debian
 - **Plugin:** `tools.d/11-hardening/35-unattended-upgrades.sh`
@@ -180,7 +180,7 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 
 > Audit/apply kernel runtime hardening (kptr, dmesg, kexec, fs.protected, userns)
 
-- **Status:** ✅ available
+- **Install:** `?`
 - **Requires:** `-`
 - **Tags:** security,sysctl,kernel,hardening,lpe
 - **Plugin:** `tools.d/11-hardening/40-sysctl-hardening.sh`
@@ -227,7 +227,7 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 
 > List SUID/SGID binaries, flag those NOT shipped by a dpkg package
 
-- **Status:** ✅ available
+- **Install:** `?`
 - **Requires:** `-`
 - **Tags:** security,suid,audit,privesc
 - **Plugin:** `tools.d/11-hardening/50-suid-audit.sh`
@@ -254,7 +254,7 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 
 > Map TCP/UDP listeners to PID/binary - surface attack-surface
 
-- **Status:** ✅ available
+- **Install:** `apt install iproute2`
 - **Requires:** `ss`
 - **Tags:** security,network,audit,exposure
 - **Plugin:** `tools.d/11-hardening/60-listening.sh`

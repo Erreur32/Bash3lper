@@ -6,7 +6,7 @@
 
 > Log navigator with syntax-aware queries (SQL on logs)
 
-- **Status:** ❌ not installed (`apt install lnav`)
+- **Install:** `apt install lnav`
 - **Requires:** `lnav`
 - **Tags:** logs,interactive,sql,timeline
 - **Plugin:** `tools.d/06-logs/05-lnav.sh`
@@ -33,7 +33,7 @@
 
 > Recent system logs with explanations
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `journalctl`
 - **Tags:** logs,systemd,journal
 - **Plugin:** `tools.d/06-logs/10-journal-recent.sh`
@@ -60,7 +60,7 @@
 
 > Follow systemd journal live (Ctrl-C to stop)
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `journalctl`
 - **Tags:** logs,systemd,journal,live
 - **Plugin:** `tools.d/06-logs/20-journal-follow.sh`
@@ -84,7 +84,7 @@
 
 > Errors and worse since boot
 
-- **Status:** ✅ available
+- **Install:** `(systemd)`
 - **Requires:** `journalctl`
 - **Tags:** logs,systemd,journal,errors
 - **Plugin:** `tools.d/06-logs/30-journal-errors.sh`
@@ -109,7 +109,7 @@
 
 > Kernel ring buffer with human timestamps
 
-- **Status:** ✅ available
+- **Install:** `apt install util-linux`
 - **Requires:** `dmesg`
 - **Tags:** logs,kernel,boot
 - **Plugin:** `tools.d/06-logs/40-dmesg.sh`
@@ -134,7 +134,7 @@
 
 > Tail multiple files in split panes with coloring
 
-- **Status:** ❌ not installed (`apt install multitail`)
+- **Install:** `apt install multitail`
 - **Requires:** `multitail`
 - **Tags:** logs,interactive,multi
 - **Plugin:** `tools.d/06-logs/50-multitail.sh`
@@ -160,7 +160,7 @@ missing. Use the files that exist, else follow the journal in multitail.
 
 > Plain `tail -f /var/log/syslog`
 
-- **Status:** ✅ available
+- **Install:** `(built-in)`
 - **Requires:** `tail`
 - **Tags:** logs,live,classic
 - **Plugin:** `tools.d/06-logs/70-tail-syslog.sh`

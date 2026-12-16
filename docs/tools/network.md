@@ -6,7 +6,7 @@
 
 > Per-interface bandwidth monitor with detailed stats
 
-- **Status:** ❌ not installed (`apt install bmon`)
+- **Install:** `apt install bmon`
 - **Requires:** `bmon`
 - **Tags:** network,bandwidth,interface,interactive
 - **Plugin:** `tools.d/03-network/05-bmon.sh`
@@ -33,7 +33,7 @@
 
 > Real-time bandwidth graph per interface
 
-- **Status:** ❌ not installed (`apt install nload`)
+- **Install:** `apt install nload`
 - **Requires:** `nload`
 - **Tags:** network,bandwidth,interactive
 - **Plugin:** `tools.d/03-network/10-nload.sh`
@@ -58,7 +58,7 @@
 
 > Bandwidth usage per host pair, like top for traffic
 
-- **Status:** ❌ not installed (`apt install iftop`)
+- **Install:** `apt install iftop`
 - **Requires:** `iftop`
 - **Tags:** network,bandwidth,host,interactive
 - **Plugin:** `tools.d/03-network/20-iftop.sh`
@@ -87,7 +87,7 @@
 
 > Bandwidth grouped by *process* (not host)
 
-- **Status:** ❌ not installed (`apt install nethogs`)
+- **Install:** `apt install nethogs`
 - **Requires:** `nethogs`
 - **Tags:** network,bandwidth,process,interactive
 - **Plugin:** `tools.d/03-network/30-nethogs.sh`
@@ -114,7 +114,7 @@
 
 > Long-term traffic accounting (hourly/daily/monthly)
 
-- **Status:** ❌ not installed (`apt install vnstat`)
+- **Install:** `apt install vnstat`
 - **Requires:** `vnstat`
 - **Tags:** network,bandwidth,history,daemon
 - **Plugin:** `tools.d/03-network/50-vnstat.sh`
@@ -141,7 +141,7 @@
 
 > Animated progress bars for tx/rx
 
-- **Status:** ❌ not installed (`apt install speedometer`)
+- **Install:** `apt install speedometer`
 - **Requires:** `speedometer`
 - **Tags:** network,bandwidth,interactive
 - **Plugin:** `tools.d/03-network/60-speedometer.sh`
@@ -163,7 +163,7 @@
 
 > Ping with a real-time chart (multi-host comparison)
 
-- **Status:** ❌ not installed (`apt install gping`)
+- **Install:** `apt install gping`
 - **Requires:** `gping`
 - **Tags:** network,ping,gping,visual,graph
 - **Plugin:** `tools.d/03-network/75-gping.sh`
@@ -194,7 +194,7 @@
 
 > Live per-process / per-connection / per-remote bandwidth (TUI)
 
-- **Status:** ❌ not installed (`cargo install bandwhich`)
+- **Install:** `cargo install bandwhich`
 - **Requires:** `bandwhich`
 - **Tags:** network,bandwidth,bandwhich,process,tui
 - **Plugin:** `tools.d/03-network/80-bandwhich.sh`
@@ -230,7 +230,7 @@
 
 > End-to-end encrypted file transfer between any two computers
 
-- **Status:** ✅ available
+- **Install:** `curl https://getcroc.schollz.com | bash`
 - **Requires:** `croc`
 - **Tags:** network,transfer,croc,p2p,encrypted,send
 - **Plugin:** `tools.d/03-network/90-croc.sh`
