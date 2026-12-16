@@ -6,7 +6,7 @@
 
 > Big ASCII clock
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install tty-clock`)
 - **Requires:** `tty-clock`
 - **Tags:** fun,clock
 - **Plugin:** `tools.d/99-misc/10-clock.sh`
@@ -78,7 +78,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 > Rainbow-color any input. Pipe stdin through it for instant joy.
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install lolcat`)
 - **Requires:** `lolcat`
 - **Tags:** fun,color,rainbow,pipe
 - **Plugin:** `tools.d/99-misc/30-lolcat.sh`
@@ -114,7 +114,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 > Render images, GIFs and videos as terminal art (sixel / kitty / ANSI)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install chafa`)
 - **Requires:** `chafa`
 - **Tags:** fun,images,ascii,sixel,terminal,chafa
 - **Plugin:** `tools.d/99-misc/40-chafa.sh`
@@ -160,7 +160,7 @@ Build a list of "fontname<TAB>fontdir" from all known font directories.
 
 > TUI image gallery - fuzzy filename search with live chafa preview
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install fzf chafa`)
 - **Requires:** `fzf chafa`
 - **Tags:** fun,images,tui,browser,fzf,chafa
 - **Plugin:** `tools.d/99-misc/50-image-browser.sh`
@@ -201,7 +201,7 @@ paths so the fzf list stays readable.
 
 > translate-shell - Google/Bing/Yandex backends, zero config
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`(not packaged in Debian 13, see https://github.com/soimort/translate-shell)`)
 - **Requires:** `trans`
 - **Tags:** fun,language,translate,online,google,trans
 - **Plugin:** `tools.d/99-misc/60-translate.sh`
@@ -291,7 +291,7 @@ Resolve the argos-translate binary across common install layouts.
 
 > Hybrid rcconf - toggle services enable/disable in a dialog TUI
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install dialog`)
 - **Requires:** `dialog`
 - **Tags:** services,systemd,sysv,rcconf,toggle,interactive
 - **Plugin:** `tools.d/99-misc/80-rcconf.sh`

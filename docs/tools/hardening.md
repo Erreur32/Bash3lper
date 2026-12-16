@@ -205,12 +205,20 @@ Compare two version strings the way Debian does. Returns 0 if a < b.
 > 
 >   Apply: writes /etc/sysctl.d/99-bash3lper-hardening.conf and runs
 >         `sysctl --system`. Reversible by deleting that file.
+>         Asks for confirmation. Two knobs break things and are only
+>         written when you say yes to each one (default no):
+>           unprivileged_userns_clone=0  breaks rootless podman/docker,
+>             flatpak/bubblewrap, the Chromium sandbox, PrivateUsers=
+>           kexec_load_disabled=1        one-way lock until reboot,
+>             breaks kdump and kexec reboots
+>         CLI `apply` writes the safe knobs only; `apply-all` writes all.
 
 **Examples**
 
 ```bash
   bash tools.d/11-hardening/40-sysctl-hardening.sh
-  sudo bash tools.d/11-hardening/40-sysctl-hardening.sh apply
+  sudo bash tools.d/11-hardening/40-sysctl-hardening.sh apply      # safe knobs
+  sudo bash tools.d/11-hardening/40-sysctl-hardening.sh apply-all  # + risky ones
 ```
 
 ---

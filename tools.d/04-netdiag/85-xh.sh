@@ -32,7 +32,7 @@
 #   xh -h https://example.com          # headers only
 
 run() {
-    local method url body
+    local method url body=""
     read -r -p "  Method [GET]: " method; method="${method:-GET}"
     read -r -p "  URL: " url
     [ -z "$url" ] && return 0

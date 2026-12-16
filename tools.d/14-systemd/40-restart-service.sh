@@ -23,7 +23,8 @@ run() {
     local unit confirm
 
     if command -v fzf >/dev/null 2>&1; then
-        unit=$(systemctl list-units --type=service --no-pager --no-legend \
+        # --plain: without it, failed units start with a ● and awk picked that.
+        unit=$(systemctl list-units --type=service --no-pager --no-legend --plain \
                 | awk '{print $1}' \
                 | fzf --prompt="restart> " --height=40% --reverse \
                       --preview='systemctl status {} 2>/dev/null | head -25')

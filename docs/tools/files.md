@@ -39,7 +39,7 @@
 
 > Two-pane orthodox file manager with built-in editor and shell
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install mc`)
 - **Requires:** `mc`
 - **Tags:** files,manager,interactive,classic,ftp,sftp
 - **Plugin:** `tools.d/10-files/10-mc.sh`
@@ -75,7 +75,7 @@
 
 > Pretty modern TUI file manager with multi-pane & previews (Go)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`bash -c "$(curl -sLSf https://superfile.netlify.app/install.sh)"`)
 - **Requires:** `spf`
 - **Tags:** files,manager,interactive,modern,go,preview,tui
 - **Plugin:** `tools.d/10-files/15-superfile.sh`
@@ -124,7 +124,7 @@
 
 > Tiny, blazing-fast vim-keys file manager
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install nnn`)
 - **Requires:** `nnn`
 - **Tags:** files,manager,interactive,minimal,vim
 - **Plugin:** `tools.d/10-files/20-nnn.sh`
@@ -158,7 +158,7 @@
 
 > Three-pane vim-keys file manager with previews (Python)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install ranger`)
 - **Requires:** `ranger`
 - **Tags:** files,manager,interactive,vim,preview,python
 - **Plugin:** `tools.d/10-files/30-ranger.sh`
@@ -191,7 +191,7 @@
 
 > Ranger-like file manager in Go (single binary, fast)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install lf`)
 - **Requires:** `lf`
 - **Tags:** files,manager,interactive,vim,preview,go
 - **Plugin:** `tools.d/10-files/40-lf.sh`

@@ -14,7 +14,9 @@
 # examples:
 #   needrestart -r l                      # list-only
 #   needrestart -r a                      # auto-restart safe units
-#   needrestart -k -r l                   # also flag pending kernel reboot
+#   needrestart -k -r l                   # kernel check only (no services)
 #   needrestart -p                        # nagios-style one-line output
 
-run() { needrestart -r l -k; }
+# Plain `-r l` runs every check (services + kernel). Adding -k would limit it
+# to the kernel check only, and services needing a restart would never show.
+run() { needrestart -r l; }

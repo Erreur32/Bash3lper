@@ -52,7 +52,9 @@ run() {
         return 1
     fi
 
-    if ! _imgbrowse_find "$dir" | head -1 | grep -q .; then
+    # No `| head | grep -q` here: with pipefail, SIGPIPE on a big tree read as
+    # "no images". Capture the first hit instead.
+    if [ -z "$(_imgbrowse_find "$dir" | head -1)" ]; then
         echo "  no images found under: $dir"
         return 0
     fi

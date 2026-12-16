@@ -6,7 +6,7 @@
 
 > Log navigator with syntax-aware queries (SQL on logs)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install lnav`)
 - **Requires:** `lnav`
 - **Tags:** logs,interactive,sql,timeline
 - **Plugin:** `tools.d/06-logs/05-lnav.sh`
@@ -150,6 +150,8 @@
   multitail -i /var/log/syslog -i /var/log/auth.log
   multitail -CS apache /var/log/apache2/access.log
   multitail -e ERROR /var/log/syslog
+Debian 12+ no longer installs rsyslog by default: syslog/auth.log may be
+missing. Use the files that exist, else follow the journal in multitail.
 ```
 
 ---
@@ -175,6 +177,8 @@
   tail -F /var/log/syslog       # also reopens on rotate
   tail -n 200 -f /var/log/syslog
   tail -f /var/log/{syslog,auth.log}
+Debian 12+ no longer installs rsyslog by default: no /var/log/syslog.
+Fall back to the journal so the tool still does what it says.
 ```
 
 ---

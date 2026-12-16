@@ -146,8 +146,11 @@ run() {
     # ── Dynamic samplers ────────────────────────────────────────────────
     # Keep prev /proc/stat snapshot across ticks to compute true CPU%.
     local prev_idle=0 prev_total=0
+    local cpu_sample="0 0 0"
 
-    _sample_cpu() {  # echoes "user_pct sys_pct total_pct"
+    # Sets cpu_sample="user_pct sys_pct total_pct". Called directly (never in
+    # a subshell) so the prev_* counters really advance between ticks.
+    _sample_cpu() {
         local _ u n s i w x y rest
         read -r _ u n s i w x y rest < /proc/stat
         local idle=$(( i + w ))
@@ -158,10 +161,10 @@ run() {
         local dt=$(( total - prev_total ))
         prev_u=$u; prev_n=$n; prev_s=$s
         prev_idle=$idle; prev_total=$total
-        if [ "$dt" -le 0 ]; then echo "0 0 0"; return; fi
-        awk -v du="$du" -v dn="$dn" -v ds="$ds" -v di="$di" -v dt="$dt" 'BEGIN{
+        if [ "$dt" -le 0 ]; then cpu_sample="0 0 0"; return; fi
+        cpu_sample=$(awk -v du="$du" -v dn="$dn" -v ds="$ds" -v di="$di" -v dt="$dt" 'BEGIN{
             printf "%.1f %.1f %.1f", (du+dn)*100/dt, ds*100/dt, (dt-di)*100/dt
-        }'
+        }')
     }
 
     # Echoes "cpu_temp mb_temp gpu_temp fan"  (each "-" when unavailable).
@@ -224,12 +227,13 @@ run() {
     local interval="${BASH3LPER_STATS_INTERVAL:-2}"
     local prev_u=0 prev_n=0 prev_s=0
     # Prime the CPU counters so the first tick already shows real usage.
-    _sample_cpu >/dev/null
+    _sample_cpu
     sleep 0.1
 
     # Hide cursor; restore + show on exit (Ctrl-C, return).
     local _cursor_was_visible=1
-    [ -t 1 ] && { printf '\e[?25l'; trap 'printf "\e[?25h\n"; trap - INT TERM EXIT' INT TERM EXIT; }
+    # Ctrl+C must leave the loop (exit 130); the EXIT trap shows the cursor.
+    [ -t 1 ] && { printf '\e[?25l'; trap 'printf "\e[?25h\n"; trap - EXIT' EXIT; trap 'exit 130' INT TERM; }
 
     local first=1
     while :; do
@@ -262,7 +266,8 @@ run() {
 
         # - CPU usage -
         local cpu_u cpu_s cpu_t
-        read -r cpu_u cpu_s cpu_t < <(_sample_cpu)
+        _sample_cpu
+        read -r cpu_u cpu_s cpu_t <<<"$cpu_sample"
         local cpu_t_int; cpu_t_int=$(awk -v x="$cpu_t" 'BEGIN{printf "%d", x}')
         printf "  ${C_KEY}%-14s${C_RST} %s  ${C_DIM}user=%s%% sys=%s%%${C_RST}\e[K\n" \
             "CPU" "$(_bar "$cpu_t_int" 100 24)" "$cpu_u" "$cpu_s"

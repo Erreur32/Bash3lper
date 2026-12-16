@@ -2,7 +2,7 @@
 # title:    bottom (btm)
 # desc:     Modern top with widgets - CPU, RAM, net, disks, GPU, process tree
 # requires: btm
-# install:  apt install bottom
+# install:  apt install btm
 # cmd:      btm
 # tags:     monitoring,top,bottom,btm,tui,dashboard
 # doc: |

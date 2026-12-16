@@ -13,4 +13,13 @@
 #   tail -n 200 -f /var/log/syslog
 #   tail -f /var/log/{syslog,auth.log}
 
-run() { tail -f /var/log/syslog; }
+# Debian 12+ no longer installs rsyslog by default: no /var/log/syslog.
+# Fall back to the journal so the tool still does what it says.
+run() {
+    if [ -r /var/log/syslog ]; then
+        tail -F /var/log/syslog
+    else
+        echo "  /var/log/syslog absent (no rsyslog): following the journal instead."
+        journalctl -f
+    fi
+}

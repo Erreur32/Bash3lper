@@ -74,7 +74,7 @@
 
 > Detailed hardware tree (CPU, memory, disks, NICs, USB, PCI)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install lshw`)
 - **Requires:** `lshw`
 - **Tags:** system,hardware,lshw,info,inventory
 - **Plugin:** `tools.d/01-system/15-lshw.sh`
@@ -218,7 +218,7 @@
 
 > Recent login history from /var/log/wtmp + reboots + bad attempts
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install util-linux`)
 - **Requires:** `last`
 - **Tags:** system,users,security,audit
 - **Plugin:** `tools.d/01-system/60-last.sh`

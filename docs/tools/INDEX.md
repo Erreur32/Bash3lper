@@ -1,12 +1,12 @@
 # Bash3lper - Tool catalog
 
-_Generated automatically from `tools.d/` on 2026-05-16._
+_Generated automatically from `tools.d/` on 2026-12-16._
 
 | Category | Tools |
 |----------|-------|
 | [System](system.md) | 9 |
 | [Monitoring](monitoring.md) | 13 |
-| [Network](network.md) | 10 |
+| [Network](network.md) | 9 |
 | [Network diag](netdiag.md) | 12 |
 | [Disk](disk.md) | 6 |
 | [Logs](logs.md) | 7 |
@@ -21,6 +21,7 @@ _Generated automatically from `tools.d/` on 2026-05-16._
 | [Text & Files](textfiles.md) | 8 |
 | [Help](help.md) | 4 |
 | [Benchmark](benchmark.md) | 4 |
+| [AI (LLM)](ai.md) | 1 |
 | [Bash3lper setup](setup.md) | 5 |
 | [Misc](misc.md) | 9 |
 
@@ -54,7 +55,6 @@ _Generated automatically from `tools.d/` on 2026-05-16._
 - **[nethogs](network.md#nethogs)** - Bandwidth grouped by *process* (not host)  _<sub>network,bandwidth,process,interactive</sub>_
 - **[vnstat](network.md#vnstat)** - Long-term traffic accounting (hourly/daily/monthly)  _<sub>network,bandwidth,history,daemon</sub>_
 - **[speedometer](network.md#speedometer)** - Animated progress bars for tx/rx  _<sub>network,bandwidth,interactive</sub>_
-- **[netwatch](network.md#netwatch)** - Real-time per-host throughput (from netdiag)  _<sub>network,bandwidth,host</sub>_
 - **[gping](network.md#gping)** - Ping with a real-time chart (multi-host comparison)  _<sub>network,ping,gping,visual,graph</sub>_
 - **[bandwhich](network.md#bandwhich)** - Live per-process / per-connection / per-remote bandwidth (TUI)  _<sub>network,bandwidth,bandwhich,process,tui</sub>_
 - **[croc](network.md#croc)** - End-to-end encrypted file transfer between any two computers  _<sub>network,transfer,croc,p2p,encrypted,send</sub>_
@@ -147,6 +147,7 @@ _Generated automatically from `tools.d/` on 2026-05-16._
 - **[stress-ng](benchmark.md#stress-ng)** - CPU/IO/VM/disk stress test (great with monitoring side-by-side)  _<sub>benchmark,stress,cpu,io,memory,load</sub>_
 - **[fio](benchmark.md#fio)** - Sequential and random read/write throughput + IOPS  _<sub>benchmark,disk,io,iops,fio</sub>_
 - **[iperf3](benchmark.md#iperf3)** - Throughput TCP/UDP between two hosts (server + client)  _<sub>benchmark,network,iperf,throughput</sub>_
+- **[llmfit](ai.md#llmfit)** - Which LLMs fit this machine? Scores models vs CPU/RAM/GPU/VRAM  _<sub>ai,llm,gpu,vram,ollama,models,hardware</sub>_
 - **[Add to .bashrc](setup.md#add-to-bashrc)** - Add bash3lper alias and PATH entry to ~/.bashrc  _<sub>install,shell,bashrc</sub>_
 - **[Remove from .bashrc](setup.md#remove-from-bashrc)** - Strip bash3lper-related lines from ~/.bashrc (with backup)  _<sub>install,shell,bashrc,uninstall</sub>_
 - **[Fix Bash3lper perm.](setup.md#fix-bash3lper-perm)** - Reset ownership and rwX perms of the project tree  _<sub>permissions,maintenance</sub>_

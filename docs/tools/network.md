@@ -6,7 +6,7 @@
 
 > Per-interface bandwidth monitor with detailed stats
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install bmon`)
 - **Requires:** `bmon`
 - **Tags:** network,bandwidth,interface,interactive
 - **Plugin:** `tools.d/03-network/05-bmon.sh`
@@ -33,7 +33,7 @@
 
 > Real-time bandwidth graph per interface
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install nload`)
 - **Requires:** `nload`
 - **Tags:** network,bandwidth,interactive
 - **Plugin:** `tools.d/03-network/10-nload.sh`
@@ -58,7 +58,7 @@
 
 > Bandwidth usage per host pair, like top for traffic
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install iftop`)
 - **Requires:** `iftop`
 - **Tags:** network,bandwidth,host,interactive
 - **Plugin:** `tools.d/03-network/20-iftop.sh`
@@ -87,7 +87,7 @@
 
 > Bandwidth grouped by *process* (not host)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install nethogs`)
 - **Requires:** `nethogs`
 - **Tags:** network,bandwidth,process,interactive
 - **Plugin:** `tools.d/03-network/30-nethogs.sh`
@@ -114,7 +114,7 @@
 
 > Long-term traffic accounting (hourly/daily/monthly)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install vnstat`)
 - **Requires:** `vnstat`
 - **Tags:** network,bandwidth,history,daemon
 - **Plugin:** `tools.d/03-network/50-vnstat.sh`
@@ -159,33 +159,11 @@
 
 ---
 
-## netwatch
-
-> Real-time per-host throughput (from netdiag)
-
-- **Status:** ❌ not installed (`apt install netdiag`)
-- **Requires:** `netwatch`
-- **Tags:** network,bandwidth,host
-- **Plugin:** `tools.d/03-network/70-netwatch.sh`
-
-**Documentation**
-
->   Lists active connections with their current rate. Older but light.
-
-**Examples**
-
-```bash
-  netwatch -e eth0
-  netwatch -nt                  # no DNS, totals view
-```
-
----
-
 ## gping
 
 > Ping with a real-time chart (multi-host comparison)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install gping`)
 - **Requires:** `gping`
 - **Tags:** network,ping,gping,visual,graph
 - **Plugin:** `tools.d/03-network/75-gping.sh`
@@ -216,7 +194,7 @@
 
 > Live per-process / per-connection / per-remote bandwidth (TUI)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`cargo install bandwhich`)
 - **Requires:** `bandwhich`
 - **Tags:** network,bandwidth,bandwhich,process,tui
 - **Plugin:** `tools.d/03-network/80-bandwhich.sh`

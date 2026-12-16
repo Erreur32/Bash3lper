@@ -6,7 +6,7 @@
 
 > Curated + personal cheatsheets, searchable from the CLI
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`https://github.com/cheat/cheat/releases`)
 - **Requires:** `cheat`
 - **Tags:** help,docs,cheat,reference
 - **Plugin:** `tools.d/16-help/10-cheat.sh`
@@ -40,7 +40,7 @@
 
 > Community examples for any command, no scrolling through 30 KB of man
 
-- **Status:** ❌ not installed (`apt install tldr`)
+- **Status:** ✅ available
 - **Requires:** `tldr`
 - **Tags:** help,docs,tldr,examples,reference
 - **Plugin:** `tools.d/16-help/20-tldr.sh`

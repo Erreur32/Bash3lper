@@ -2,7 +2,7 @@
 # title:    Translate (online)
 # desc:     translate-shell - Google/Bing/Yandex backends, zero config
 # requires: trans
-# install:  apt install translate-shell
+# install:  (not packaged in Debian 13, see https://github.com/soimort/translate-shell)
 # cmd:      trans [src:dst] "text"
 # tags:     fun,language,translate,online,google,trans
 # doc: |

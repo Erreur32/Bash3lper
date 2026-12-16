@@ -101,7 +101,7 @@
 
 > Modern top with widgets - CPU, RAM, net, disks, GPU, process tree
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install btm`)
 - **Requires:** `btm`
 - **Tags:** monitoring,top,bottom,btm,tui,dashboard
 - **Plugin:** `tools.d/02-monitoring/22-btm.sh`
@@ -182,7 +182,7 @@
 
 > Python predecessor of btop (same UI, lighter dependency)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install bpytop`)
 - **Requires:** `bpytop`
 - **Tags:** cpu,memory,disk,network,interactive,python
 - **Plugin:** `tools.d/02-monitoring/30-bpytop.sh`
@@ -209,7 +209,7 @@
 
 > Cross-platform Python monitor (CPU/mem/disk/net/sensors/docker)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install glances`)
 - **Requires:** `glances`
 - **Tags:** cpu,memory,network,disk,sensors,interactive,web
 - **Plugin:** `tools.d/02-monitoring/40-glances.sh`
@@ -264,7 +264,7 @@
 
 > Activity Monitor for the terminal (Node.js)
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`npm install -g vtop`)
 - **Requires:** `vtop`
 - **Tags:** cpu,memory,interactive,nodejs
 - **Plugin:** `tools.d/02-monitoring/60-vtop.sh`
@@ -289,7 +289,7 @@
 
 > Stress-Terminal UI - CPU temperature, frequency and power graphs
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install s-tui`)
 - **Requires:** `s-tui`
 - **Tags:** cpu,temperature,power,interactive,benchmark
 - **Plugin:** `tools.d/02-monitoring/70-stui.sh`
@@ -315,7 +315,7 @@
 
 > Color graph of system load averages over time
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install ttyload`)
 - **Requires:** `ttyload`
 - **Tags:** load,history,interactive
 - **Plugin:** `tools.d/02-monitoring/80-ttyload.sh`

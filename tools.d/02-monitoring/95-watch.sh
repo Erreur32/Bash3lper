@@ -30,5 +30,7 @@ run() {
     interval="${interval:-2}"
     read -r -p "  Highlight differences? [Y/n]: " diff
     [ "${diff,,}" = "n" ] && diff="" || diff="-d"
-    run_traced "$(printf 'watch %s -c -n %q -- %s' "$diff" "$interval" "$cmd")"
+    # %q keeps pipes, ; and && inside the watched command (watch runs it
+    # with sh -c) instead of letting our own eval interpret them.
+    run_traced "$(printf 'watch %s -c -n %q -- %q' "$diff" "$interval" "$cmd")"
 }

@@ -28,7 +28,7 @@
 #   chafa -V                           # show chafa terminal capabilities
 
 run() {
-    local C_RST C_DIM C_OK C_WARN C_BAD C_HDR C_VAL
+    local C_RST="" C_DIM="" C_OK="" C_WARN="" C_BAD="" C_HDR="" C_VAL=""
     if [ -t 1 ] && [ "${NO_COLOR-}" != "1" ]; then
         C_RST=$'\e[0m'; C_DIM=$'\e[2m'; C_HDR=$'\e[1;38;5;208m'
         C_OK=$'\e[38;5;46m'; C_WARN=$'\e[38;5;226m'; C_BAD=$'\e[38;5;196m'
@@ -135,5 +135,9 @@ run() {
 
     # ── Terminal capabilities ───────────────────────────────────────────
     printf "\n${C_HDR}Detected terminal capabilities (chafa -V)${C_RST}\n"
-    chafa -V 2>/dev/null | sed -n '1,10p' | sed "s/^/  ${C_DIM}/;s/$/${C_RST}/"
+    if command -v chafa >/dev/null 2>&1; then
+        chafa -V 2>/dev/null | sed -n '1,10p' | sed "s/^/  ${C_DIM}/;s/$/${C_RST}/"
+    else
+        printf "  ${C_WARN}chafa not installed${C_RST} - apt install chafa\n"
+    fi
 }

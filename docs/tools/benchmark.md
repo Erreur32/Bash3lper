@@ -6,7 +6,7 @@
 
 > Statistical benchmark of one or many commands
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install hyperfine`)
 - **Requires:** `hyperfine`
 - **Tags:** benchmark,perf,hyperfine,timing
 - **Plugin:** `tools.d/17-benchmark/10-hyperfine.sh`
@@ -79,7 +79,7 @@
 
 > Sequential and random read/write throughput + IOPS
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install fio`)
 - **Requires:** `fio`
 - **Tags:** benchmark,disk,io,iops,fio
 - **Plugin:** `tools.d/17-benchmark/30-fio.sh`
@@ -100,6 +100,9 @@
 >   Direct I/O (`--direct=1`) bypasses the page cache so numbers reflect
 >   the disk, not RAM. Don't run on a path you care about: writes are
 >   destructive within the test file.
+>   Default directory is /var/tmp: on Debian 13 /tmp is a tmpfs (RAM), so
+>   a test there would measure memory, not the disk. A tmpfs target is
+>   refused. The test file is removed even if you stop fio with Ctrl+C.
 
 **Examples**
 

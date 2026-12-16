@@ -74,6 +74,7 @@ run() {
     [ "${diff_flag,,}" = "n" ] && diff_flag="" || diff_flag="-d"
 
     # `--no-shell` would prevent things like pipes/redirections from working,
-    # so we leave the default shell wrapping on.
-    run_traced "$(printf '%q %s -t -n %q -- %s' "$viddy_bin" "$diff_flag" "$interval" "$cmd")"
+    # so we leave the default shell wrapping on. %q hands the whole command to
+    # viddy as one argument: pipes, ; and && run inside viddy, not in our eval.
+    run_traced "$(printf '%q %s -t -n %q -- %q' "$viddy_bin" "$diff_flag" "$interval" "$cmd")"
 }

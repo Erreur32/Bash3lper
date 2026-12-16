@@ -148,7 +148,8 @@
 >   moments. Compresses with zstd (fast, modern, tar-native via --zstd),
 >   preserves perms/xattrs/ACLs (--xattrs --acls -p).
 > 
->   Default destination: /tmp/snapshots/<basename>-YYYYmmdd-HHMMSS.tar.zst
+>   Default destination: /var/backups/bash3lper/<basename>-YYYYmmdd-HHMMSS.tar.zst
+>   The archive is private (umask 077): a snapshot of /etc holds /etc/shadow.
 >   Override the directory by typing a different path at the prompt.
 
 **Examples**

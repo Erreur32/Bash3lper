@@ -10,7 +10,8 @@
 #   moments. Compresses with zstd (fast, modern, tar-native via --zstd),
 #   preserves perms/xattrs/ACLs (--xattrs --acls -p).
 #
-#   Default destination: /tmp/snapshots/<basename>-YYYYmmdd-HHMMSS.tar.zst
+#   Default destination: /var/backups/bash3lper/<basename>-YYYYmmdd-HHMMSS.tar.zst
+#   The archive is private (umask 077): a snapshot of /etc holds /etc/shadow.
 #   Override the directory by typing a different path at the prompt.
 # examples:
 #   tar --zstd --xattrs --acls -cpf snap.tar.zst /etc
@@ -26,8 +27,12 @@ run() {
         echo "  not found: $src"; return 1
     fi
 
-    read -r -e -p "  Output dir [/tmp/snapshots]: " dst_dir
-    dst_dir="${dst_dir:-/tmp/snapshots}"
+    # Private archive and dir: a snapshot of /etc holds /etc/shadow, and a
+    # world-writable /tmp default let anyone read it or pre-create the dir.
+    umask 077
+    read -r -e -p "  Output dir [/var/backups/bash3lper]: " dst_dir
+    dst_dir="${dst_dir:-/var/backups/bash3lper}"
+    dst_dir="${dst_dir/#\~/$HOME}"
     mkdir -p "$dst_dir" || { echo "  cannot create $dst_dir"; return 1; }
 
     name="$(basename "$src")-$(date +%Y%m%d-%H%M%S).tar.zst"

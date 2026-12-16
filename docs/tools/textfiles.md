@@ -42,7 +42,7 @@ Resolve bat or Debian-renamed batcat.
 
 > ls with icons, git status, tree mode, colored types
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install eza`)
 - **Requires:** `eza`
 - **Tags:** text,files,ls,eza,list
 - **Plugin:** `tools.d/15-textfiles/20-eza.sh`
@@ -241,7 +241,7 @@ Debian renamed fd → fdfind. Some users symlink it back to ~/.local/bin/fd.
 
 > Tree-shaped du, biggest first, no navigation needed
 
-- **Status:** ❌ not installed (`apt install dust  ||  cargo install du-dust`)
+- **Status:** ❌ not installed (`apt install du-dust`)
 - **Requires:** `dust`
 - **Tags:** disk,du,dust,report,size
 - **Plugin:** `tools.d/15-textfiles/70-dust.sh`

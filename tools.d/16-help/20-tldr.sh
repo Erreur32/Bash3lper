@@ -2,7 +2,7 @@
 # title:    tldr
 # desc:     Community examples for any command, no scrolling through 30 KB of man
 # requires: tldr
-# install:  apt install tldr
+# install:  apt install tealdeer
 # cmd:      tldr COMMAND
 # tags:     help,docs,tldr,examples,reference
 # doc: |

@@ -36,7 +36,7 @@
 #   chafa -V                                     # show terminal capabilities
 
 run() {
-    local target fmt size dur cmd
+    local target fmt size dur="" cmd
     local term_cols term_rows
     term_cols=$(tput cols 2>/dev/null || echo 80)
     term_rows=$(tput lines 2>/dev/null || echo 24)

@@ -14,7 +14,7 @@
 #   cat echo-ban.txt
 
 run() {
-    local C_RST C_DIM C_HDR C_VAL C_OK C_HR
+    local C_RST="" C_DIM="" C_HDR="" C_VAL="" C_OK="" C_HR=""
     if [ -t 1 ] && [ "${NO_COLOR-}" != "1" ]; then
         C_RST=$'\e[0m'; C_DIM=$'\e[2m'
         C_HDR=$'\e[1;38;5;208m'   # orange bold

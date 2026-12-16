@@ -32,7 +32,7 @@
 
 > "Who is on this port?" - PID + process name for a given TCP/UDP port
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`curl -fsSL https://raw.githubusercontent.com/pranshuparmar/witr/main/install.sh | bash`)
 - **Requires:** `witr`
 - **Tags:** network,ports,pid,process,diag
 - **Plugin:** `tools.d/04-netdiag/12-witr.sh`
@@ -57,7 +57,7 @@
 
 > IP / CIDR subnet calculator - net, broadcast, range, hosts
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install ipcalc`)
 - **Requires:** `ipcalc`
 - **Tags:** netdiag,ip,cidr,subnet,ipcalc,calculator
 - **Plugin:** `tools.d/04-netdiag/15-ipcalc.sh`

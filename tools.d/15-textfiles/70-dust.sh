@@ -2,7 +2,7 @@
 # title:    dust
 # desc:     Tree-shaped du, biggest first, no navigation needed
 # requires: dust
-# install:  apt install dust  ||  cargo install du-dust
+# install:  apt install du-dust
 # cmd:      dust -d 3 PATH
 # tags:     disk,du,dust,report,size
 # doc: |

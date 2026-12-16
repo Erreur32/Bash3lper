@@ -6,7 +6,7 @@
 
 > Active jails and banned IPs - grouped & colored
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install fail2ban`)
 - **Requires:** `fail2ban-client`
 - **Tags:** security,bans,ssh,intrusion
 - **Plugin:** `tools.d/07-security/10-fail2ban.sh`
@@ -63,7 +63,7 @@
 
 > last -F (recent successful logins) - colored
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install util-linux`)
 - **Requires:** `last`
 - **Tags:** security,users,audit
 - **Plugin:** `tools.d/07-security/40-last-logins.sh`
@@ -89,7 +89,7 @@
 
 > lastb -F (failed login attempts, root only) - colored
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install util-linux`)
 - **Requires:** `lastb`
 - **Tags:** security,users,audit,intrusion
 - **Plugin:** `tools.d/07-security/50-failed-logins.sh`

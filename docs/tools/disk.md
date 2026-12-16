@@ -34,7 +34,7 @@
 
 > Pretty `df` replacement, colored, grouped
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install duf`)
 - **Requires:** `duf`
 - **Tags:** disk,filesystems,info
 - **Plugin:** `tools.d/05-disk/20-duf.sh`
@@ -106,7 +106,7 @@
 
 > List open files (and sockets) - human SIZE, colored, paged
 
-- **Status:** ✅ available
+- **Status:** ❌ not installed (`apt install lsof bat`)
 - **Requires:** `lsof`
 - **Tags:** disk,files,sockets,process,diag
 - **Plugin:** `tools.d/05-disk/50-lsof.sh`

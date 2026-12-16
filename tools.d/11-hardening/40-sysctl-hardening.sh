@@ -23,9 +23,17 @@
 #
 #   Apply: writes /etc/sysctl.d/99-bash3lper-hardening.conf and runs
 #         `sysctl --system`. Reversible by deleting that file.
+#         Asks for confirmation. Two knobs break things and are only
+#         written when you say yes to each one (default no):
+#           unprivileged_userns_clone=0  breaks rootless podman/docker,
+#             flatpak/bubblewrap, the Chromium sandbox, PrivateUsers=
+#           kexec_load_disabled=1        one-way lock until reboot,
+#             breaks kdump and kexec reboots
+#         CLI `apply` writes the safe knobs only; `apply-all` writes all.
 # examples:
 #   bash tools.d/11-hardening/40-sysctl-hardening.sh
-#   sudo bash tools.d/11-hardening/40-sysctl-hardening.sh apply
+#   sudo bash tools.d/11-hardening/40-sysctl-hardening.sh apply      # safe knobs
+#   sudo bash tools.d/11-hardening/40-sysctl-hardening.sh apply-all  # + risky ones
 
 declare -gA HARDENING_TARGETS=(
     [kernel.kptr_restrict]=2
@@ -37,6 +45,12 @@ declare -gA HARDENING_TARGETS=(
     [fs.protected_hardlinks]=1
     [fs.protected_fifos]=2
     [fs.protected_regular]=2
+)
+
+# Knobs that break common software: never written without an explicit yes.
+declare -gA HARDENING_RISKY=(
+    [kernel.unprivileged_userns_clone]="breaks rootless podman/docker, flatpak/bubblewrap, Chromium sandbox, PrivateUsers="
+    [kernel.kexec_load_disabled]="one-way lock until reboot, breaks kdump and kexec reboots"
 )
 
 # Print keys in a fixed display order (associative arrays don't preserve it).
@@ -68,6 +82,7 @@ _sysctl_audit() {
         else
             color="$YELLOW"; note="want $target"
         fi
+        [ -n "${HARDENING_RISKY[$key]-}" ] && note="$note  (risky: ${HARDENING_RISKY[$key]})"
         printf '  %-38s %scur=%s%s  %s\n' "$key" "$color" "$current" "$NOC" "$note"
     done < <(_hardening_keys)
     echo
@@ -78,11 +93,15 @@ _sysctl_audit() {
     fi
 }
 
+# $@ = risky keys the user explicitly accepted (safe keys are always written).
 _sysctl_apply() {
     if [ "$(id -u)" -ne 0 ]; then
         echo -e "  ${RED}root required${NOC} - re-run with sudo."
         return 1
     fi
+    local -A accepted=()
+    local k
+    for k in "$@"; do accepted[$k]=1; done
     local f=/etc/sysctl.d/99-bash3lper-hardening.conf
     {
         echo "# Written by bash3lper hardening - see tools.d/11-hardening/40-sysctl-hardening.sh"
@@ -90,6 +109,9 @@ _sysctl_apply() {
         while IFS= read -r key; do
             # Skip knobs the running kernel doesn't expose, otherwise sysctl
             # --system rejects the whole file.
+            if [ -n "${HARDENING_RISKY[$key]-}" ] && [ -z "${accepted[$key]-}" ]; then
+                continue
+            fi
             if [ -e "/proc/sys/${key//.//}" ]; then
                 printf '%s = %s\n' "$key" "${HARDENING_TARGETS[$key]}"
             fi
@@ -114,6 +136,27 @@ _sysctl_revert() {
     fi
 }
 
+# Confirm, then offer each risky knob separately (default no).
+_sysctl_apply_interactive() {
+    local reply key keys=() risky=()
+    echo
+    echo -e "  ${YELLOW}Writes /etc/sysctl.d/99-bash3lper-hardening.conf and applies it now.${NOC}"
+    read -r -p "  Apply the safe knobs? [y/N]: " reply
+    [ "${reply,,}" = "y" ] || { echo "  aborted"; return 0; }
+    # Load the keys first: a `while read` loop fed by _hardening_keys would
+    # make the y/N prompt below read from that list instead of the keyboard.
+    mapfile -t keys < <(_hardening_keys)
+    for key in "${keys[@]}"; do
+        [ -n "${HARDENING_RISKY[$key]-}" ] || continue
+        [ -e "/proc/sys/${key//.//}" ] || continue
+        echo
+        echo -e "  ${RED}${BOLD}${key}${NOC}: ${HARDENING_RISKY[$key]}"
+        read -r -p "  Also apply this one? [y/N]: " reply
+        [ "${reply,,}" = "y" ] && risky+=("$key")
+    done
+    _sysctl_apply "${risky[@]}"
+}
+
 run() {
     echo
     echo -e "  ${BOLD}sysctl hardening${NOC}"
@@ -126,7 +169,7 @@ run() {
     printf '  > '
     local choice; read -r choice
     case "$choice" in
-        2) _sysctl_apply ;;
+        2) _sysctl_apply_interactive ;;
         3) _sysctl_revert ;;
         q|Q|'') ;;
         *) _sysctl_audit ;;
@@ -135,7 +178,8 @@ run() {
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
     case "${1:-audit}" in
-        apply)  _sysctl_apply ;;
+        apply)      _sysctl_apply ;;
+        apply-all)  _sysctl_apply "${!HARDENING_RISKY[@]}" ;;
         revert) _sysctl_revert ;;
         *)      _sysctl_audit ;;
     esac

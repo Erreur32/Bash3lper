@@ -121,7 +121,7 @@
 
 >   Curated bulk-install for the "modern Unix" pack. Pulls everything
 >   that's available on Debian/Ubuntu via apt:
->     bat eza fd-find ripgrep fzf tldr du-dust duf hyperfine zoxide btop bottom procs stress-ng fio iperf3
+>     bat eza fd-find ripgrep fzf tealdeer du-dust duf hyperfine zoxide btop btm procs stress-ng fio iperf3
 > 
 >   Then drops symlinks for the Debian-renamed binaries into ~/.local/bin
 >   so the upstream names work (`bat` instead of `batcat`, `fd` instead of `fdfind`).
@@ -136,7 +136,7 @@
 **Examples**
 
 ```bash
-  apt install bat eza fd-find ripgrep fzf tldr du-dust hyperfine btop
+  apt install bat eza fd-find ripgrep fzf tealdeer du-dust hyperfine btop
   ln -sf /usr/bin/batcat ~/.local/bin/bat
   ln -sf /usr/bin/fdfind ~/.local/bin/fd
 ```
