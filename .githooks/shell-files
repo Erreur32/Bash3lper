@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# shell-files - print the tracked shell scripts (by shebang), one per line.
+# Shared by the pre-commit hook and the ShellCheck CI job.
+# _orphans/ (unmaintained legacy scripts) is skipped.
+# Usage: .githooks/shell-files [path...]   (default: every tracked file)
+set -u -o pipefail
+
+if [ "$#" -eq 0 ]; then
+    mapfile -t files < <(git ls-files)
+else
+    files=("$@")
+fi
+
+for f in "${files[@]}"; do
+    case "$f" in _orphans/*) continue ;; esac
+    [ -f "$f" ] || continue
+    head -n 1 -- "$f" 2>/dev/null | grep -qaE '^#!.*\b(ba)?sh\b' && printf '%s\n' "$f"
+done
+exit 0

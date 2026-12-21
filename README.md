@@ -401,8 +401,10 @@ Debian-renamed binaries (`bat`/`batcat`, `fd`/`fdfind`).
 ├── tools.d/                 # plugins - one .sh per tool, organized by NN-category
 ├── scripts/                 # bundled helper shell scripts called by some tools
 ├── docs/tools/              # auto-generated tool documentation
-├── .githooks/pre-commit     # auto-regenerates docs/tools/ when tools.d/ changes
+├── .githooks/pre-commit     # ShellChecks staged scripts, regenerates docs/tools/
 │                            #   enable once: git config core.hooksPath .githooks
+├── .githooks/shell-files    # lists the tracked shell scripts (hook + CI)
+├── .github/workflows/       # CI: ShellCheck on every push and pull request
 └── figlet-fonts/            # bundled figlet fonts (~430 .flf)
 ```
 
@@ -464,6 +466,10 @@ Drop into a *new* category by making a `tools.d/NN-name/` directory and
 adding `[name]="Pretty Label"` in `lib/plugin.sh:BASH3LPER_CATEGORY_LABELS`.
 
 The pre-commit hook auto-regenerates `docs/tools/*.md` and stages them.
+It also runs [ShellCheck](https://www.shellcheck.net/) (`apt install shellcheck`)
+on the shell scripts of the commit and blocks it on any warning; skip once
+with `git commit --no-verify`. The CI runs ShellCheck on every script at
+error level (to be raised to warning once the older scripts are cleaned up).
 
 How a plugin runs (keep it in mind when writing one):
 
