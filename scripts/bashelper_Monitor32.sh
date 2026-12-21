@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 
-LSB=/usr/bin/lsb_release
 
 # Source the shared header for colors, paths, write_header(), pause().
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=bashelper_header
 source "${SCRIPT_DIR}/bashelper_header"
-Bscripts="${Bash3lper}/scripts"
 
 
 #
@@ -232,7 +230,7 @@ do_ping()
     echo
     makeTitle "Ping"
 
-    for HOST in ${PING_HOSTS[@]}
+    for HOST in "${PING_HOSTS[@]}"
     do
         PING=`/bin/ping -qc 1 $HOST | awk -F/ '/^rtt/ { print $5 }'`
 
@@ -289,7 +287,7 @@ hdd_temperatures()
         echo
         makeTitle "Hard drive Temperatures"
 
-        DISKS=`ls /sys/block/ | grep -E -i '^(s|h)d'`
+        DISKS=$(find /sys/block/ -mindepth 1 -maxdepth 1 -iname '[sh]d*' -printf '%f\n')
 
         # If hddtemp is installed
         if [ -e "/usr/sbin/hddtemp" ] ; then

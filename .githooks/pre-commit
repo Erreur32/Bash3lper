@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# pre-commit — auto-regenerate docs/tools/ when plugin metadata changes.
+# pre-commit: ShellCheck the staged shell scripts, then auto-regenerate
+# docs/tools/ when plugin metadata changes.
 #
 # Triggered by changes under tools.d/ or to lib/docs-gen.sh. Runs
 # ./bash3lper docs and stages the regenerated docs/tools/*.md so the
@@ -12,7 +13,25 @@ set -u -o pipefail
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root" || exit 1
 
-# Look at staged changes only — unstaged edits should not trigger regen.
+# ShellCheck the staged shell scripts (warning level and above).
+# Only the files in this commit are checked, so older scripts do not block.
+mapfile -t staged < <(git diff --cached --name-only --diff-filter=ACMR)
+if [ "${#staged[@]}" -gt 0 ]; then
+    mapfile -t sh_files < <(.githooks/shell-files "${staged[@]}")
+    if [ "${#sh_files[@]}" -gt 0 ]; then
+        if command -v shellcheck >/dev/null 2>&1; then
+            if ! shellcheck -S warning -- "${sh_files[@]}"; then
+                echo "[pre-commit] ShellCheck found problems, commit aborted." >&2
+                echo "[pre-commit] Fix them, or skip once: git commit --no-verify" >&2
+                exit 1
+            fi
+        else
+            echo "[pre-commit] shellcheck not installed, check skipped (apt install shellcheck)." >&2
+        fi
+    fi
+fi
+
+# Look at staged changes only: unstaged edits should not trigger regen.
 # D included: removing a plugin must drop it from the docs too.
 changed=$(git diff --cached --name-only --diff-filter=ACMRD)
 
@@ -20,9 +39,9 @@ if ! grep -qE '^(tools\.d/|lib/docs-gen\.sh$)' <<<"$changed"; then
     exit 0
 fi
 
-echo "[pre-commit] tools.d/ touched — regenerating docs/tools/ ..."
+echo "[pre-commit] tools.d/ touched: regenerating docs/tools/ ..."
 if ! ./bash3lper docs >/tmp/bash3lper-docs.log 2>&1; then
-    echo "[pre-commit] ./bash3lper docs FAILED — commit aborted." >&2
+    echo "[pre-commit] ./bash3lper docs FAILED: commit aborted." >&2
     sed 's/^/  /' /tmp/bash3lper-docs.log >&2
     exit 1
 fi
@@ -31,7 +50,7 @@ fi
 git add -A docs/tools/ 2>/dev/null || true
 
 # Warn (but don't block) if the regen produced changes that weren't
-# already staged — surfaces the auto-staged files in the commit list.
+# already staged: surfaces the auto-staged files in the commit list.
 if ! git diff --cached --quiet -- docs/tools/; then
     echo "[pre-commit] docs/tools/ updated and added to this commit."
 fi
