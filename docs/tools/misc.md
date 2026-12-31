@@ -28,7 +28,7 @@
 
 ## figlet
 
-> ASCII-art text rendering with 460+ fonts (and optional lolcat)
+> ASCII-art text rendering with 380+ fonts (and optional lolcat)
 
 - **Install:** `apt install figlet`
 - **Requires:** `figlet`
@@ -39,7 +39,7 @@
 
 >   Renders text as large ASCII art. Bash3lper auto-discovers fonts from:
 >       /usr/share/figlet/         (system, ~30 fonts)
->       /home/tools/figlet-fonts/  (custom, ~430 fonts)
+>       figlet-fonts/              (bundled with Bash3lper, 365 fonts)
 >       ~/.figlet/                 (user-local, if present)
 > 
 >   This launcher gives you an interactive flow:
@@ -65,7 +65,7 @@
 ```bash
   figlet "Hello"
   figlet -f slant -c -w 120 "Banner"
-  figlet -d /home/tools/figlet-fonts -f "3D Diagonal" "Hi"
+  figlet -d ./figlet-fonts -f "3D Diagonal" "Hi"
   figlet "Hello" | lolcat
   figlet -f banner -c "WARNING" | lolcat -a -d 2     # animated
   toilet -f future -F border --gay "Hello"           # toilet alternative
