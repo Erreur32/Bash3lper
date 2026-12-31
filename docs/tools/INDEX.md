@@ -154,7 +154,7 @@ _Generated automatically from `tools.d/`._
 - **[Enable image preview](setup.md#enable-image-preview)** - Patch ranger rc.conf for chafa preview; verify yazi auto-detection  _<sub>setup,images,preview,ranger,yazi,chafa</sub>_
 - **[Install modern Unix](setup.md#install-modern-unix)** - One-shot install of bat, eza, fd, ripgrep, fzf, tldr, dust, hyperfine, …  _<sub>setup,modern,bulk-install,modern-unix</sub>_
 - **[tty-clock](misc.md#tty-clock)** - Big ASCII clock  _<sub>fun,clock</sub>_
-- **[figlet](misc.md#figlet)** - ASCII-art text rendering with 460+ fonts (and optional lolcat)  _<sub>fun,ascii,banner,text,figlet,lolcat</sub>_
+- **[figlet](misc.md#figlet)** - ASCII-art text rendering with 380+ fonts (and optional lolcat)  _<sub>fun,ascii,banner,text,figlet,lolcat</sub>_
 - **[lolcat](misc.md#lolcat)** - Rainbow-color any input. Pipe stdin through it for instant joy.  _<sub>fun,color,rainbow,pipe</sub>_
 - **[chafa](misc.md#chafa)** - Render images, GIFs and videos as terminal art (sixel / kitty / ANSI)  _<sub>fun,images,ascii,sixel,terminal,chafa</sub>_
 - **[Image browser](misc.md#image-browser)** - TUI image gallery - fuzzy filename search with live chafa preview  _<sub>fun,images,tui,browser,fzf,chafa</sub>_

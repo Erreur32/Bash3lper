@@ -8,407 +8,413 @@
                                        |__|
 ```
 
-Linux server toolbox - a single-key TUI that wraps the system, monitoring,
-network, security and "modern Unix" commands you actually use, with on-demand
-install for anything missing.
+[![ShellCheck](https://github.com/Erreur32/Bash3lper/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/Erreur32/Bash3lper/actions/workflows/shellcheck.yml)
 
-> 90+ tools across 19 categories · zero deps to start (everything else is
-> auto-installed on demand) · plugin-based: drop a `.sh` into `tools.d/` and
-> it shows up.
+**A Linux server toolbox in one menu.** Press a letter, the tool runs. If it is
+missing, Bash3lper offers to install it.
 
----
+![Demo: browse the menus, install and run duf, btop and figlet, open the favorites](docs/demo/demo.gif)
 
-## Install / run
+- **134 tools, 20 categories**: system, network, logs, security, backup, modern Unix...
+- **Nothing to install first**: plain Bash, each tool is added on demand
+- **Search and favorites**: find any tool with `/`, pin it with `*`
+- **Easy to extend**: drop a `.sh` file into `tools.d/`, it shows up in the menu
+
+## Quick start
 
 ```bash
 git clone https://github.com/Erreur32/Bash3lper.git
 cd Bash3lper
-chmod +x bash3lper Bash3lper-dial.sh
 sudo ./bash3lper
 ```
 
-Optional: from the menu, **Bash3lper setup → Add to .bashrc** registers a
-`bashelper` alias and adds the project to your `PATH`.
+Root is required. Install commands mostly use `apt` (Debian, Ubuntu).
+To get a `bashelper` alias, open **Bash3lper setup** (`3`), then **Add to .bashrc** (`a`).
 
-### Entry points
+## Keys
 
-| Command                 | Description                                         |
-|-------------------------|-----------------------------------------------------|
-| `./bash3lper`           | Plugin-based TUI (default)                          |
-| `./bash3lper --dial`    | `dialog`/`whiptail` front-end (`Bash3lper-dial.sh`) |
-| `./bash3lper docs`      | (Re)generate `docs/tools/*.md` from plugins         |
-| `./bash3lper --version` | Print current version                               |
+| Key | Action |
+|-----|--------|
+| `↑` `↓` then `Enter` | Navigate and open |
+| a letter | Jump straight to a category or a tool |
+| `/` | Search all tools, launch from the results |
+| `*` | Main menu: open favorites. Tool list: pin or unpin |
+| `+` | Install missing tools, one by one or all at once |
+| `?` | Help, or the doc of a tool inside a list |
+| `q` `Esc` `←` | Back, or quit from the main menu |
 
----
+<details>
+<summary><b>More keys, favorites and command line options</b></summary>
 
-## Look & feel
+| Key | Action |
+|-----|--------|
+| `i` | Main menu: version, paths, runtime info |
+| `d` | Main menu: switch to the `dialog` front-end |
+| `Ctrl+C` | While a tool runs: stop it and return to the menu. In a menu: quit |
 
-```
-      M A I N - M E N U
+However you leave, the terminal is restored as it was before launch.
 
-  Categories
-  > [s]    System
-    [m]    Monitoring
-    [n]    Network
-    [e]    Network diag
-    [d]    Disk
-    [l]    Logs
-    [c]    Security
-    [p]    Packages
-    [r]    Cron
-    [f]    File managers
-    [h]    Hardening (CVE mitigations)
-    [b]    Backup & sync
-    [a]    Audit & scan
-    [y]    systemd
-    [t]    Text & Files
-    [H]    Help
-    [B]    Benchmark
-    [S]    Bash3lper setup
-    [M]    Misc
+In a tool list, `*` marks the recommended tool of the category, `+` a favorite
+and `x` a tool that is not installed yet. Favorites are stored in
+`~/.config/bash3lper/favorites` (one `category/tool.sh` per line, safe to edit).
 
-  [Up/Dn] navigate  [Enter] select  [letter] hotkey  [*] favorites
-  [/] search  [d] dialog  [+] install  [i] info  [?] help  [q] quit
-```
+| Command | Description |
+|---------|-------------|
+| `./bash3lper` | Start the menu |
+| `./bash3lper --no-banner` | Start without the ASCII banner |
+| `./bash3lper --dial` | `dialog` front-end (`Bash3lper-dial.sh`) |
+| `./bash3lper docs` | Regenerate `docs/tools/*.md` from the plugins |
+| `./bash3lper --version` | Print the version |
 
-Inside a category each tool gets a single-letter hotkey, a colored marker
-(`*` recommended of its category, `+` you've pinned it as a favorite), the
-underlying shell command in green, and a short description.
+</details>
 
-### Global hotkeys
+## Tools
 
-| Key             | Where       | Action                                   |
-|-----------------|-------------|------------------------------------------|
-| `↑/↓`           | any menu    | Navigate                                 |
-| `Enter` / `→`   | any menu    | Open / launch                            |
-| `←` / `Esc` / `q` | any menu  | Back / quit                              |
-| `*`             | tool list   | **Pin / unpin** this tool as a favorite  |
-| `*`             | main menu   | Open the **Favorites** menu              |
-| `/`             | main menu   | Search all tools, launch from the results |
-| `+`             | main menu   | Bulk-install every missing tool          |
-| `d`             | main menu   | Switch to `dialog` front-end             |
-| `i`             | main menu   | About / info                             |
-| `?`             | tool list   | Show full doc for the tool under cursor  |
-| `Ctrl+C`        | running tool | Stop the tool only, back to the menu    |
-| `Ctrl+C`        | any menu    | Quit Bash3lper                           |
+Click a category to unfold it. The key shown is the one to press in the main
+menu, and ★ marks the recommended tool. Full docs: [docs/tools/INDEX.md](docs/tools/INDEX.md).
 
-Whatever way you leave (`q`, `Ctrl+C`, an error), the terminal is restored
-as it was before launch: cursor visible again and `stty` settings put back.
+<details>
+<summary><kbd>s</kbd> <b>System</b> (9): live stats, OS, hardware, memory, sessions</summary>
 
-### Favorites (pinned tools)
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `u` | Quick stats (live) | Live dashboard - load/CPU/temps/RAM/disks/uptime, auto-refresh |
+| `o` | OS info | Kernel, distro release, hardware platform, CPU, virt |
+| `h` | Hardware (lshw) | Detailed hardware tree (CPU, memory, disks, NICs, USB, PCI) |
+| `p` | Uptime | Boot time, load averages, logged-in users |
+| `s` | Hostname & DNS | Local name, FQDN, IPs, DNS servers, default route |
+| `m` | Memory info | Free/used/cached RAM, swap, top memory consumers |
+| `w` | Who is online | Currently logged-in users (TTY, login time, source, idle, cmd) |
+| `l` | Last logins | Recent login history from `/var/log/wtmp` + reboots + bad attempts |
+| `n` | Monitor32 -a | Bash3lper consolidated dashboard (system+net+disk+services) |
 
-Press **`*`** on any tool to pin it. From the main menu, hit **`*`** again
-to get a flat menu of every pinned tool - the tool you live in is one keystroke
-away regardless of which sub-menu it lives in. Storage:
-`~/.config/bash3lper/favorites` (one `category/tool.sh` per line; safe to
-hand-edit).
+[Full docs](docs/tools/system.md) · `tools.d/01-system/`
 
-Search (**`/`**) shows its hits in the same kind of list: launch a tool,
-install it, pin it or read its doc straight from the results.
+</details>
 
----
+<details>
+<summary><kbd>m</kbd> <b>Monitoring</b> (13): htop, btop, btm, glances, lazydocker, viddy</summary>
 
-## Categories
+`bin/viddy` is bundled (x86-64 static), so the modern `watch` works out of the box.
 
-> 📚 Auto-generated catalog with full per-tool docs:
-> **[docs/tools/INDEX.md](docs/tools/INDEX.md)**
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `h` | htop | Interactive process viewer (de-facto top replacement) |
+| `p` | procs | Modern `ps` - colored columns, fixed alignment, fzf-style search |
+| `b` | btop★ | Modern resource monitor - C++ successor of bpytop |
+| `o` | bottom (btm) | Modern top with widgets - CPU, RAM, net, disks, GPU, tree |
+| `l` | lazydocker | TUI for Docker - containers, images, volumes, logs, stats |
+| `y` | bpytop | Python predecessor of btop (same UI, lighter dependency) |
+| `g` | Glances | Cross-platform Python monitor (CPU/mem/disk/net/sensors/docker) |
+| `t` | gtop | Graphical (charts) terminal monitor (Node.js) |
+| `v` | vtop | Activity Monitor for the terminal (Node.js) |
+| `s` | s-tui | Stress-Terminal UI - CPU temperature, frequency and power graphs |
+| `a` | ttyload | Color graph of system load averages over time |
+| `i` | viddy | Modern `watch` - live diff highlighting, time-machine playback |
+| `w` | watch | Run a command periodically, refresh the screen each tick (procps) |
 
-Hotkeys are the first free letter of the label. The numbers below count
-both the tools shipped with the menu and the optional ones it'll offer to
-install.
+[Full docs](docs/tools/monitoring.md) · `tools.d/02-monitoring/`
 
-| Cat           | #  | What's inside                                                  |
-|---------------|---:|----------------------------------------------------------------|
-| System        |  8 | OS, kernel, host, memory, sessions, **live stats dashboard**   |
-| Monitoring    | 11 | htop / btop / btm / glances / **viddy** + bundled binary       |
-| Network       |  9 | bandwidth (bmon/iftop/nethogs), gping, bandwhich, vnstat       |
-| Network diag  | 10 | ss, mtr, dig, dog, traceroute, nmap, tcpdump, ping, curl, xh   |
-| Disk          |  5 | ncdu, duf, df, big files in /var/log, lsof                     |
-| Logs          |  7 | lnav, journalctl (recent/follow/errors), dmesg, multitail      |
-| Security      |  6 | fail2ban, ufw, last/lastb, w, sudo grant                       |
-| Packages      |  9 | apt update/upgrade/essentials, dpkg, needrestart, debsums…     |
-| Cron          |  3 | All crontabs+timers, edit/manage, cron logs                    |
-| File managers |  8 | yazi (best), mc, superfile, nnn, ranger, lf, broot, xplr       |
-| Hardening     |  6 | algif/CVE-mitigations, kernel status, sysctl, SUID, listening  |
-| Backup & sync |  5 | rsync helper, restic status/backup, rclone, tar.zst snapshot   |
-| Audit & scan  |  5 | lynis, rkhunter/chkrootkit, ssh-audit, SUID scan, sudoers      |
-| systemd       |  5 | failed units, list services, list timers, blame, restart       |
-| Text & Files  |  7 | bat, eza, fd, ripgrep, fzf-files, ouch, dust                   |
-| Help          |  3 | cheat (best), tldr, fzf-history                                |
-| Benchmark     |  4 | hyperfine, stress-ng, fio, iperf3                              |
-| AI (LLM)      |  1 | llmfit: which LLMs fit this machine (CPU/RAM/GPU/VRAM)         |
-| B. setup      |  5 | bashrc add/remove, fix-perms, image preview, modern-unix bulk  |
-| Misc          |  8 | clock, figlet, lolcat, chafa, image browser, translate, rcconf |
+</details>
 
-### `[s]` System - `tools.d/01-system/` · [docs](docs/tools/system.md)
+<details>
+<summary><kbd>n</kbd> <b>Network</b> (9): bmon, iftop, nethogs, gping, bandwhich, croc</summary>
 
-| Key | Tool               | Description                                                       |
-|-----|--------------------|-------------------------------------------------------------------|
-| `q` | Quick stats (live) | Live dashboard - load/CPU/temps/RAM/disks/uptime, auto-refresh    |
-| `o` | OS info            | Kernel, distro release, hardware platform, CPU, virt              |
-| `u` | Uptime             | Boot time, load averages, logged-in users                         |
-| `h` | Hostname & DNS     | Local name, FQDN, IPs, DNS servers, default route                 |
-| `m` | Memory info        | Free/used/cached RAM, swap, top memory consumers                  |
-| `w` | Who is online      | Currently logged-in users (TTY, login time, source, idle, cmd)    |
-| `l` | Last logins        | Recent login history from `/var/log/wtmp` + reboots + bad attempts|
-| `n` | Monitor32 -a       | Bash3lper consolidated dashboard (system+net+disk+services)       |
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `b` | bmon★ | Per-interface bandwidth monitor (auto-selects default-route iface) |
+| `n` | nload | Real-time bandwidth graph per interface |
+| `i` | iftop | Bandwidth usage per host pair, like top for traffic |
+| `e` | nethogs | Bandwidth grouped by **process** (not host) |
+| `v` | vnstat | Long-term traffic accounting (hourly/daily/monthly) |
+| `s` | speedometer | Animated progress bars for tx/rx |
+| `g` | gping | Ping with a real-time chart (multi-host comparison) |
+| `a` | bandwhich | Live per-process / per-connection bandwidth (TUI, sudo auto) |
+| `c` | croc | End-to-end encrypted file transfer between any two computers |
 
-### `[m]` Monitoring - `tools.d/02-monitoring/` · [docs](docs/tools/monitoring.md)
+[Full docs](docs/tools/network.md) · `tools.d/03-network/`
 
-Includes a bundled `bin/viddy` (8.5 MB, x86-64 static) so the modern
-`watch` works out of the box.
+</details>
 
-| Key | Tool         | Description                                                              |
-|-----|--------------|--------------------------------------------------------------------------|
-| `h` | htop         | Interactive process viewer (de-facto top replacement)                    |
-| `p` | procs        | Modern `ps` - colored columns, fixed alignment, fzf-style search         |
-| `b` | btop         | Modern resource monitor - C++ successor of bpytop                        |
-| `o` | bottom (btm) | Modern top with widgets - CPU, RAM, net, disks, GPU, tree                |
-| `y` | bpytop       | Python predecessor of btop (same UI, lighter dependency)                 |
-| `g` | Glances      | Cross-platform Python monitor (CPU/mem/disk/net/sensors/docker)          |
-| `t` | gtop         | Graphical (charts) terminal monitor (Node.js)                            |
-| `v` | vtop         | Activity Monitor for the terminal (Node.js)                              |
-| `s` | s-tui        | Stress-Terminal UI - CPU temperature, frequency and power graphs         |
-| `l` | ttyload      | Color graph of system load averages over time                            |
-| `i` | viddy        | Modern `watch` - live diff highlighting, time-machine playback           |
+<details>
+<summary><kbd>e</kbd> <b>Network diag</b> (12): ss, mtr, dig, nmap, tcpdump, curl, xh</summary>
 
-### `[n]` Network - `tools.d/03-network/` · [docs](docs/tools/network.md)
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `s` | ss listening | Listening TCP/UDP sockets with PID (modern `netstat`) |
+| `w` | witr port owner | "Who is on this port?" - PID + process name for a given TCP/UDP port |
+| `i` | ipcalc | IP / CIDR subnet calculator - net, broadcast, range, hosts |
+| `m` | mtr★ | Continuous traceroute + ping per hop |
+| `d` | dig | DNS lookup (BIND utilities) |
+| `o` | dog | Modern dig: colors + JSON, friendlier syntax |
+| `t` | traceroute | Trace network path to a host |
+| `n` | nmap localhost | Quick port scan of the local machine |
+| `c` | tcpdump 50 packets | Capture and decode 50 packets on the active interface |
+| `p` | ping | Send 4 ICMP echo requests |
+| `u` | curl -I (HTTP head) | Fetch HTTP headers only |
+| `x` | xh | curl/HTTPie replacement (colors, JSON, fast) |
 
-| Key | Tool        | Description                                                       |
-|-----|-------------|-------------------------------------------------------------------|
-| `b` | bmon★       | Per-interface bandwidth monitor (auto-selects default-route iface)|
-| `n` | nload       | Real-time bandwidth graph per interface                           |
-| `i` | iftop       | Bandwidth usage per host pair, like top for traffic               |
-| `e` | nethogs     | Bandwidth grouped by **process** (not host)                       |
-| `v` | vnstat      | Long-term traffic accounting (hourly/daily/monthly)               |
-| `s` | speedometer | Animated progress bars for tx/rx                                  |
-| `t` | netwatch    | Real-time per-host throughput                                     |
-| `g` | gping       | Ping with a real-time chart (multi-host comparison)               |
-| `a` | bandwhich   | Live per-process / per-connection bandwidth (TUI, sudo auto)     |
+[Full docs](docs/tools/netdiag.md) · `tools.d/04-netdiag/`
 
-### `[e]` Network diag - `tools.d/04-netdiag/` · [docs](docs/tools/netdiag.md)
+</details>
 
-| Key | Tool                | Description                                           |
-|-----|---------------------|-------------------------------------------------------|
-| `s` | ss listening        | Listening TCP/UDP sockets with PID (modern `netstat`) |
-| `m` | mtr                 | Continuous traceroute + ping per hop                  |
-| `d` | dig                 | DNS lookup (BIND utilities)                           |
-| `o` | dog                 | Modern dig: colors + JSON, friendlier syntax          |
-| `t` | traceroute          | Trace network path to a host                          |
-| `n` | nmap localhost      | Quick port scan of the local machine                  |
-| `c` | tcpdump 50 packets  | Capture and decode 50 packets on the active interface |
-| `p` | ping                | Send 4 ICMP echo requests                             |
-| `u` | curl -I             | Fetch HTTP headers only                               |
-| `x` | xh                  | curl/HTTPie replacement (colors, JSON, fast)          |
+<details>
+<summary><kbd>k</kbd> <b>Disk</b> (6): ncdu, duf, big files, lsof, progress</summary>
 
-### `[k]` Disk - `tools.d/05-disk/` · [docs](docs/tools/disk.md)
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `n` | ncdu★ | Interactive disk usage analyzer (`-x`, no cross-mount) |
+| `d` | duf | Pretty `df` replacement, colored, grouped |
+| `f` | df -hT | Mounted filesystems with type and free space |
+| `b` | Big files in /var/log | Top 10 largest files - humanized + severity-colored |
+| `l` | lsof open files | Open files & sockets - `-wnP`, human SIZE/OFF, bat-paged |
+| `p` | progress | Coreutils progress watcher - cp / mv / dd / tar / gzip etc. |
 
-| Key | Tool                  | Description                                                |
-|-----|-----------------------|------------------------------------------------------------|
-| `n` | ncdu★                 | Interactive disk usage analyzer (`-x`, no cross-mount)     |
-| `d` | duf                   | Pretty `df` replacement, colored, grouped                  |
-| `f` | df -hT                | Mounted filesystems with type and free space               |
-| `b` | Big files in /var/log | Top 10 largest files - humanized + severity-colored        |
-| `l` | lsof open files       | Open files & sockets - `-wnP`, human SIZE/OFF, bat-paged   |
+[Full docs](docs/tools/disk.md) · `tools.d/05-disk/`
 
-### `[l]` Logs - `tools.d/06-logs/` · [docs](docs/tools/logs.md)
+</details>
 
-| Key | Tool              | Description                                              |
-|-----|-------------------|----------------------------------------------------------|
-| `l` | lnav★             | Log navigator with syntax-aware queries (SQL on logs)    |
-| `j` | journalctl -xe    | Recent system logs with explanations                     |
-| `o` | journalctl -f     | Follow systemd journal live (Ctrl-C to stop)             |
-| `u` | journalctl errors | Errors and worse since boot                              |
-| `d` | dmesg -T          | Kernel ring buffer with human timestamps                 |
-| `m` | multitail         | Tail multiple files in split panes with coloring         |
-| `t` | tail -f syslog    | `tail -F /var/log/syslog`, or the journal without rsyslog |
+<details>
+<summary><kbd>l</kbd> <b>Logs</b> (7): lnav, journalctl, dmesg, multitail</summary>
 
-### `[c]` Security - `tools.d/07-security/` · [docs](docs/tools/security.md)
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `l` | lnav★ | Log navigator with syntax-aware queries (SQL on logs) |
+| `j` | journalctl -xe | Recent system logs with explanations |
+| `o` | journalctl -f | Follow systemd journal live (Ctrl-C to stop) |
+| `u` | journalctl errors | Errors and worse since boot |
+| `d` | dmesg -T | Kernel ring buffer with human timestamps |
+| `m` | multitail | Tail multiple files in split panes with coloring |
+| `t` | tail -f syslog | `tail -F /var/log/syslog`, or the journal without rsyslog |
 
-| Key | Tool            | Description                                                |
-|-----|-----------------|------------------------------------------------------------|
-| `f` | fail2ban status | Active jails + per-jail counters + banned IPs (colored)    |
-| `u` | ufw status      | Uncomplicated firewall status (verbose)                    |
-| `l` | Last logins     | `last -F` (recent successful logins) - colored             |
-| `i` | Failed logins   | `lastb -F` (failed login attempts, root only) - colored    |
-| `w` | w               | Active sessions and what each user is running - colored    |
-| `g` | Grant sudo      | Allow a non-root user to run `bash3lper` via `sudo`        |
+[Full docs](docs/tools/logs.md) · `tools.d/06-logs/`
 
-### `[p]` Packages - `tools.d/08-packages/` · [docs](docs/tools/packages.md)
+</details>
 
-| Key | Tool               | Description                                                          |
-|-----|--------------------|----------------------------------------------------------------------|
-| `a` | apt update         | Refresh package lists and show upgradable packages                   |
-| `p` | apt upgrade        | Upgrade all packages, prune leftovers                                |
+<details>
+<summary><kbd>c</kbd> <b>Security</b> (6): fail2ban, ufw, logins, sudo grant</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `f` | fail2ban status | Active jails + per-jail counters + banned IPs (colored) |
+| `u` | ufw status | Uncomplicated firewall status (verbose) |
+| `l` | Last logins | `last -F` (recent successful logins) - colored |
+| `a` | Failed logins | `lastb -F` (failed login attempts, root only) - colored |
+| `w` | w | Active sessions and what each user is running - colored |
+| `g` | Grant sudo (Bash3lper) | Allow a non-root user to run `bash3lper` via `sudo` |
+
+[Full docs](docs/tools/security.md) · `tools.d/07-security/`
+
+</details>
+
+<details>
+<summary><kbd>p</kbd> <b>Packages</b> (9): apt, dpkg, needrestart, debsums</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `a` | apt update | Refresh package lists and show upgradable packages |
+| `p` | apt upgrade | Upgrade all packages, prune leftovers |
 | `i` | Install essentials | Curated install groups (monitoring, network, build, utils, security) |
-| `d` | dpkg list          | All installed packages (paged)                                       |
-| `u` | updatedb           | Refresh the locate database                                          |
-| `n` | needrestart        | Which services need restart after libs/kernel were upgraded          |
-| `t` | unattended dry-run | Verify what unattended-upgrades would install (no changes)           |
-| `l` | apt-listchanges    | Show changelogs for queued upgrades                                  |
-| `e` | debsums check      | Detect modified or missing files from installed `.deb` packages      |
+| `d` | dpkg list | All installed packages (paged) |
+| `u` | updatedb | Refresh the locate database |
+| `n` | needrestart | Which services need restart after libs/kernel were upgraded |
+| `t` | unattended dry-run | Verify what unattended-upgrades would install (no changes) |
+| `l` | apt-listchanges | Show changelogs for queued upgrades |
+| `e` | debsums check | Detect modified or missing files from installed `.deb` packages |
 
-### `[r]` Cron - `tools.d/09-cron/` · [docs](docs/tools/cron.md)
+[Full docs](docs/tools/packages.md) · `tools.d/08-packages/`
 
-| Key | Tool                  | Description                                                          |
-|-----|-----------------------|----------------------------------------------------------------------|
+</details>
+
+<details>
+<summary><kbd>r</kbd> <b>Cron</b> (3): all crontabs and timers, edit, logs</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
 | `a` | All crontabs & timers | User crontabs, `/etc/cron.{d,hourly,daily,...}`, anacron, systemd timers |
-| `e` | Edit / manage crontab | Edit, list or remove a user's crontab (interactive picker)           |
-| `c` | Cron logs             | Last cron job executions from `journalctl` / syslog                  |
+| `e` | Edit / manage crontab | Edit, list or remove a user's crontab (interactive picker) |
+| `c` | Cron logs | Last cron job executions from `journalctl` / syslog |
 
-### `[f]` File managers - `tools.d/10-files/` · [docs](docs/tools/files.md)
+[Full docs](docs/tools/cron.md) · `tools.d/09-cron/`
 
-| Key | Tool               | Description                                                       |
-|-----|--------------------|-------------------------------------------------------------------|
-| `y` | yazi★              | Modern Rust file manager with image preview & async I/O           |
-| `m` | Midnight Commander | Two-pane orthodox file manager with built-in editor and shell     |
-| `s` | superfile (spf)    | Modern Go TUI, multi-pane + previews + auto-fix-config            |
-| `n` | nnn                | Tiny, blazing-fast vim-keys file manager                          |
-| `r` | ranger             | Three-pane vim-keys file manager with previews (Python)           |
-| `l` | lf                 | Ranger-like file manager in Go (single binary, fast)              |
-| `b` | broot              | Tree-based fuzzy navigator with preview (Rust)                    |
-| `x` | xplr               | Hackable, minimal, fast Rust file manager with Lua config         |
+</details>
 
-### `[h]` Hardening - `tools.d/11-hardening/` · [docs](docs/tools/hardening.md)
+<details>
+<summary><kbd>f</kbd> <b>File managers</b> (8): yazi, mc, superfile, nnn, ranger, lf, broot, xplr</summary>
 
-| Key | Tool               | Description                                                              |
-|-----|--------------------|--------------------------------------------------------------------------|
-| `a` | algif_aead         | Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead              |
-| `k` | kernel status      | Show running kernel, taint flags, mitigations summary                    |
-| `c` | CVE quick-check    | Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups       |
-| `s` | sysctl hardening   | Audit/apply kernel hardening; userns/kexec locks only on explicit yes    |
-| `i` | SUID/SGID audit    | Lists SUID/SGID binaries; flags those NOT shipped by a `dpkg` package    |
-| `l` | listening services | Map TCP/UDP listeners to PID/binary - surface attack-surface             |
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `y` | yazi★ | Modern Rust file manager with image preview & async I/O |
+| `m` | Midnight Commander | Two-pane orthodox file manager with built-in editor and shell |
+| `s` | superfile (spf) | Modern Go TUI, multi-pane + previews + auto-fix-config |
+| `n` | nnn | Tiny, blazing-fast vim-keys file manager |
+| `r` | ranger | Three-pane vim-keys file manager with previews (Python) |
+| `l` | lf | Ranger-like file manager in Go (single binary, fast) |
+| `b` | broot | Tree-based fuzzy navigator with preview (Rust) |
+| `x` | xplr | Hackable, minimal, fast Rust file manager with Lua config |
 
-### `[b]` Backup & sync - `tools.d/12-backup/` · [docs](docs/tools/backup.md)
+[Full docs](docs/tools/files.md) · `tools.d/10-files/`
 
-| Key | Tool             | Description                                                       |
-|-----|------------------|-------------------------------------------------------------------|
-| `r` | rsync helper★    | Mirror a dir with sane presets (home/etc/custom) + dry-run gate   |
-| `s` | restic status    | Snapshots, repo stats, integrity check (read-only)                |
-| `b` | restic backup    | Create an encrypted snapshot (interactive)                        |
-| `c` | rclone remotes   | Configured remotes with type and a usage hint                     |
-| `t` | tar.zst snapshot | Private zstd archive (xattrs, ACLs) in `/var/backups/bash3lper`   |
+</details>
 
-### `[a]` Audit & scan - `tools.d/13-audit/` · [docs](docs/tools/audit.md)
+<details>
+<summary><kbd>h</kbd> <b>Hardening (CVE mitigations)</b> (7): kernel, CVE check, sysctl, SUID, auto-updates</summary>
 
-| Key | Tool                  | Description                                                            |
-|-----|-----------------------|------------------------------------------------------------------------|
-| `l` | lynis★                | Full Lynis security audit (read-only) - hardening index + suggestions  |
-| `r` | rkhunter / chkrootkit | Scan for rootkits, backdoors and known local exploits                  |
-| `s` | SSH server audit      | `sshd -T` effective config + ssh-audit recommendations                 |
-| `u` | SUID / SGID scan      | List every setuid/setgid binary; flag those outside known-good list    |
-| `o` | sudoers listing       | Who has sudo, with what rules, and where it's defined                  |
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `a` | algif_aead (copy.fail)★ | Mitigate CVE-class kernel info-leak via AF_ALG / algif_aead |
+| `k` | kernel status | Show running kernel, taint flags, mitigations summary |
+| `c` | CVE quick-check | Audit known-vulnerable versions of xz, openssh, polkit, sudo, cups |
+| `u` | unattended-upgrades audit | Check + tune Debian/Ubuntu auto-security-updates (50unattended-upgrades, 20auto-upgrades) |
+| `s` | sysctl hardening | Audit/apply kernel hardening; userns/kexec locks only on explicit yes |
+| `i` | SUID/SGID audit | Lists SUID/SGID binaries; flags those NOT shipped by a `dpkg` package |
+| `l` | listening services | Map TCP/UDP listeners to PID/binary - surface attack-surface |
 
-### `[y]` systemd - `tools.d/14-systemd/` · [docs](docs/tools/systemd.md)
+[Full docs](docs/tools/hardening.md) · `tools.d/11-hardening/`
 
-| Key | Tool                  | Description                                                            |
-|-----|-----------------------|------------------------------------------------------------------------|
-| `f` | Failed units★         | systemd units currently in failed state                                |
-| `l` | List services         | Running and enabled service units, side-by-side                        |
-| `t` | List timers           | systemd timers - when each one fires next, what it triggers            |
-| `b` | Boot blame            | `systemd-analyze` - what slowed the last boot down                     |
-| `r` | Restart a service     | Pick a unit, retype to confirm, restart, show post-status              |
+</details>
 
-### `[t]` Text & Files - `tools.d/15-textfiles/` · [docs](docs/tools/textfiles.md)
+<details>
+<summary><kbd>b</kbd> <b>Backup &amp; sync</b> (5): rsync, restic, rclone, tar.zst</summary>
 
-The "modern Unix" pack. Each entry resolves both upstream names and
-Debian-renamed binaries (`bat`/`batcat`, `fd`/`fdfind`).
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `r` | rsync helper★ | Mirror a dir with sane presets (home/etc/custom) + dry-run gate |
+| `e` | restic status | Snapshots, repo stats, integrity check (read-only) |
+| `s` | restic backup | Create an encrypted snapshot (interactive) |
+| `c` | rclone remotes | Configured remotes with type and a usage hint |
+| `t` | tar.zst snapshot | Private zstd archive (xattrs, ACLs) in `/var/backups/bash3lper` |
 
-| Key | Tool         | Description                                                       |
-|-----|--------------|-------------------------------------------------------------------|
-| `b` | bat★         | Pretty cat - syntax highlighting + git diff markers + line numbers|
-| `e` | eza          | `ls` with icons, git status, tree mode, colored types             |
-| `f` | fd           | Fast file finder, sane regex defaults, `.gitignore`-aware         |
-| `r` | ripgrep (rg) | Recursive grep, faster, `.gitignore`-aware by default             |
-| `z` | fzf files    | Pick a file with fuzzy search + bat preview                       |
-| `o` | ouch         | Compress / extract any format (tar, zip, 7z, gz, zst…) one CLI    |
-| `d` | dust         | Tree-shaped `du`, biggest first, no navigation needed             |
+[Full docs](docs/tools/backup.md) · `tools.d/12-backup/`
 
-### `[H]` Help - `tools.d/16-help/` · [docs](docs/tools/help.md)
+</details>
 
-| Key | Tool          | Description                                                          |
-|-----|---------------|----------------------------------------------------------------------|
-| `c` | cheat★        | Curated + personal cheatsheets, searchable from the CLI              |
-| `t` | tldr          | Community examples for any command (no scrolling 30 KB of `man`)     |
-| `f` | fzf history   | Fuzzy-search your full `~/.bash_history`; copy or re-run             |
+<details>
+<summary><kbd>a</kbd> <b>Audit &amp; scan</b> (5): lynis, rkhunter, ssh-audit, sudoers</summary>
 
-### `[B]` Benchmark - `tools.d/17-benchmark/` · [docs](docs/tools/benchmark.md)
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `l` | lynis audit system★ | Full Lynis security audit (read-only) - hardening index + suggestions |
+| `r` | rkhunter / chkrootkit | Scan for rootkits, backdoors and known local exploits |
+| `s` | SSH server audit | `sshd -T` effective config + ssh-audit recommendations |
+| `u` | SUID / SGID scan | List every setuid/setgid binary; flag those outside known-good list |
+| `d` | sudoers listing | Who has sudo, with what rules, and where it's defined |
 
-| Key | Tool       | Description                                                              |
-|-----|------------|--------------------------------------------------------------------------|
-| `h` | hyperfine★ | Statistical benchmark of one or many commands                            |
-| `s` | stress-ng  | CPU/IO/VM/disk stress test (4 canned profiles)                           |
-| `f` | fio        | Read/write throughput + IOPS (4 profiles), in `/var/tmp`, never tmpfs    |
-| `i` | iperf3     | Throughput TCP/UDP between two hosts (server + client interactive)       |
+[Full docs](docs/tools/audit.md) · `tools.d/13-audit/`
 
-### `[A]` AI (LLM) - `tools.d/18-ai/` · [docs](docs/tools/ai.md)
+</details>
 
-| Key | Tool    | Description                                                                 |
-|-----|---------|-----------------------------------------------------------------------------|
-| `l` | llmfit★ | Which LLMs fit this machine: TUI, fit table, recommendations, one model     |
+<details>
+<summary><kbd>y</kbd> <b>systemd</b> (5): failed units, services, timers, boot blame</summary>
 
-### `[3]` Bash3lper setup - `tools.d/98-setup/` · [docs](docs/tools/setup.md)
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `f` | Failed units★ | systemd units currently in failed state |
+| `l` | List services | Running and enabled service units, side-by-side |
+| `i` | List timers | systemd timers - when each one fires next, what it triggers |
+| `b` | Boot blame | `systemd-analyze` - what slowed the last boot down |
+| `r` | Restart a service | Pick a unit, retype to confirm, restart, show post-status |
 
-| Key | Tool                  | Description                                                          |
-|-----|-----------------------|----------------------------------------------------------------------|
-| `a` | Add to .bashrc        | Add `bashelper` alias and PATH entry to `~/.bashrc`                  |
-| `r` | Remove from .bashrc   | Remove only the block *Add* wrote (with backup), your lines stay     |
-| `f` | Fix Bash3lper perm.   | Reset ownership and `rwX` perms of the project tree                  |
-| `e` | Enable image preview  | Patch ranger `rc.conf` (chafa/ueberzug/w3m, version-aware) + yazi    |
-| `i` | Install modern Unix   | One-shot apt install of the modern toolkit + Debian symlinks         |
+[Full docs](docs/tools/systemd.md) · `tools.d/14-systemd/`
 
-### `[M]` Misc - `tools.d/99-misc/` · [docs](docs/tools/misc.md)
+</details>
 
-| Key | Tool                | Description                                                          |
-|-----|---------------------|----------------------------------------------------------------------|
-| `t` | tty-clock           | Big ASCII clock                                                      |
-| `f` | figlet              | ASCII-art text rendering with 460+ fonts (and optional lolcat)       |
-| `l` | lolcat              | Rainbow-color any input. Pipe stdin through it for instant joy.      |
-| `c` | chafa               | Render images, GIFs and videos as terminal art (sixel/kitty/ANSI)    |
-| `i` | Image browser       | TUI gallery - fuzzy filename search with live chafa preview          |
-| `r` | Translate (offline) | `argos-translate` - local neural translation, 100% offline           |
-| `o` | rcconf live         | Hybrid rcconf (systemd + sysv) - toggle services in a `dialog` TUI   |
-| `a` | About / Erreur32    | About the author + ANSI banners                                      |
+<details>
+<summary><kbd>t</kbd> <b>Text &amp; Files</b> (8): bat, eza, fd, ripgrep, fzf, ouch, dust</summary>
 
-★ = `best:yes` (recommended default of its category, shown bold + `*`)
+The "modern Unix" pack. Debian-renamed binaries (`batcat`, `fdfind`) are handled.
 
----
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `b` | bat★ | Pretty cat - syntax highlighting + git diff markers + line numbers |
+| `e` | eza | `ls` with icons, git status, tree mode, colored types |
+| `f` | fd | Fast file finder, sane regex defaults, `.gitignore`-aware |
+| `r` | ripgrep (rg) | Recursive grep, faster, `.gitignore`-aware by default |
+| `z` | fzf files | Pick a file with fuzzy search + bat preview |
+| `o` | ouch | Compress / extract any format (tar, zip, 7z, gz, zst…) one CLI |
+| `u` | unp | Universal "unpack anything" - tar, zip, 7z, rar, deb, rpm, dmg, ... |
+| `d` | dust | Tree-shaped `du`, biggest first, no navigation needed |
 
-## Repository layout
+[Full docs](docs/tools/textfiles.md) · `tools.d/15-textfiles/`
 
-```
-.
-├── bash3lper                # main entry point (sources lib/, runs the TUI)
-├── Bash3lper-dial.sh        # dialog/whiptail front-end
-├── VERSION                  # version source of truth
-├── header                   # shared colors + version banner
-├── erreur32.txt             # ANSI banner displayed by [M] About
-├── echo-ban.txt             # ANSI banner displayed by [M] About
-├── install-script-git.sh    # bulk-clone a list of security tools
-├── bin/
-│   └── viddy                # bundled x86-64 static binary (modern `watch`)
-├── lib/
-│   ├── version.sh           # reads VERSION → exports BASH3LPER_VERSION
-│   ├── system.sh            # is_root, has_cmd, detect_iface, log_action
-│   ├── colors.sh            # tput color palette
-│   ├── config.sh            # ~/.config/bash3lper/config loader
-│   ├── ui.sh                # banners, prompts, single-key reader
-│   ├── plugin.sh            # tools.d/ discovery & metadata parser
-│   ├── favorites.sh         # pinned-tools persistence
-│   ├── menu.sh              # categories, tool list, search, install-missing
-│   └── docs-gen.sh          # docs/tools/*.md generator
-├── tools.d/                 # plugins - one .sh per tool, organized by NN-category
-├── scripts/                 # bundled helper shell scripts called by some tools
-├── docs/tools/              # auto-generated tool documentation
-├── .githooks/pre-commit     # ShellChecks staged scripts, regenerates docs/tools/
-│                            #   enable once: git config core.hooksPath .githooks
-├── .githooks/shell-files    # lists the tracked shell scripts (hook + CI)
-├── .github/workflows/       # CI: ShellCheck on every push and pull request
-└── figlet-fonts/            # bundled figlet fonts (~430 .flf)
-```
+</details>
 
-## Configuration
+<details>
+<summary><kbd>H</kbd> <b>Help</b> (4): cheat, tldr, atuin, fzf history</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `c` | cheat★ | Curated + personal cheatsheets, searchable from the CLI |
+| `t` | tldr | Community examples for any command (no scrolling 30 KB of `man`) |
+| `a` | atuin | Magical shell history - SQLite-backed, fuzzy, optional sync |
+| `f` | fzf history | Fuzzy-search your full `~/.bash_history`; copy or re-run |
+
+[Full docs](docs/tools/help.md) · `tools.d/16-help/`
+
+</details>
+
+<details>
+<summary><kbd>B</kbd> <b>Benchmark</b> (4): hyperfine, stress-ng, fio, iperf3</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `h` | hyperfine★ | Statistical benchmark of one or many commands |
+| `s` | stress-ng | CPU/IO/VM/disk stress test (4 canned profiles) |
+| `f` | fio | Read/write throughput + IOPS (4 profiles), in `/var/tmp`, never tmpfs |
+| `i` | iperf3 | Throughput TCP/UDP between two hosts (server + client interactive) |
+
+[Full docs](docs/tools/benchmark.md) · `tools.d/17-benchmark/`
+
+</details>
+
+<details>
+<summary><kbd>A</kbd> <b>AI (LLM)</b> (1): llmfit</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `l` | llmfit★ | Which LLMs fit this machine: TUI, fit table, recommendations, one model |
+
+[Full docs](docs/tools/ai.md) · `tools.d/18-ai/`
+
+</details>
+
+<details>
+<summary><kbd>3</kbd> <b>Bash3lper setup</b> (5): .bashrc, permissions, modern Unix pack</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `a` | Add to .bashrc | Add `bashelper` alias and PATH entry to `~/.bashrc` |
+| `r` | Remove from .bashrc | Remove only the block *Add* wrote (with backup), your lines stay |
+| `f` | Fix Bash3lper perm. | Reset ownership and `rwX` perms of the project tree |
+| `e` | Enable image preview | Patch ranger `rc.conf` (chafa/ueberzug/w3m, version-aware) + yazi |
+| `i` | Install modern Unix | One-shot apt install of the modern toolkit + Debian symlinks |
+
+[Full docs](docs/tools/setup.md) · `tools.d/98-setup/`
+
+</details>
+
+<details>
+<summary><kbd>M</kbd> <b>Misc</b> (8): clock, figlet, chafa, offline translation</summary>
+
+| Key | Tool | Description |
+|:---:|------|-------------|
+| `t` | tty-clock | Big ASCII clock |
+| `f` | figlet | ASCII-art text rendering with 380+ fonts (and optional lolcat) |
+| `l` | lolcat | Rainbow-color any input. Pipe stdin through it for instant joy. |
+| `c` | chafa | Render images, GIFs and videos as terminal art (sixel/kitty/ANSI) |
+| `i` | Image browser | TUI gallery - fuzzy filename search with live chafa preview |
+| `r` | Translate (offline) | `argos-translate` - local neural translation, 100% offline |
+| `o` | rcconf live | Hybrid rcconf (systemd + sysv) - toggle services in a `dialog` TUI |
+| `a` | About / Erreur32 | About the author + ANSI banners |
+
+[Full docs](docs/tools/misc.md) · `tools.d/99-misc/`
+
+</details>
+
+## Going further
+
+<details>
+<summary><b>Configuration</b></summary>
 
 Optional config at `~/.config/bash3lper/config` (auto-stubbed on first run).
 All keys are optional - defaults are auto-detected.
@@ -437,7 +443,10 @@ BASH3LPER_NO_BANNER=1
 BASH3LPER_HISTORY_DIR=~/.bash3lper
 ```
 
-## Adding your own tool
+</details>
+
+<details>
+<summary><b>Add your own tool</b></summary>
 
 Drop a file in `tools.d/<NN>-<category>/<NN>-<name>.sh`:
 
@@ -482,10 +491,52 @@ How a plugin runs (keep it in mind when writing one):
 - An `install:` line is run as a shell command by the menu. For a hint
   that is not a command, wrap it in parentheses: `(see https://...)`.
 
+</details>
+
+<details>
+<summary><b>Repository layout</b></summary>
+
+```
+.
+├── bash3lper                # main entry point (sources lib/, runs the TUI)
+├── Bash3lper-dial.sh        # dialog/whiptail front-end
+├── VERSION                  # version source of truth
+├── header                   # shared colors + version banner
+├── erreur32.txt             # ANSI banner displayed by [M] About
+├── echo-ban.txt             # ANSI banner displayed by [M] About
+├── install-script-git.sh    # bulk-clone a list of security tools
+├── bin/
+│   └── viddy                # bundled x86-64 static binary (modern `watch`)
+├── lib/
+│   ├── version.sh           # reads VERSION → exports BASH3LPER_VERSION
+│   ├── system.sh            # is_root, has_cmd, detect_iface, log_action
+│   ├── colors.sh            # tput color palette
+│   ├── config.sh            # ~/.config/bash3lper/config loader
+│   ├── ui.sh                # banners, prompts, single-key reader
+│   ├── plugin.sh            # tools.d/ discovery & metadata parser
+│   ├── favorites.sh         # pinned-tools persistence
+│   ├── menu.sh              # categories, tool list, search, install-missing
+│   └── docs-gen.sh          # docs/tools/*.md generator
+├── tools.d/                 # plugins - one .sh per tool, organized by NN-category
+├── scripts/                 # bundled helper shell scripts called by some tools
+├── docs/tools/              # auto-generated tool documentation
+├── docs/demo/               # README demo GIF and the VHS script that records it
+├── .githooks/pre-commit     # ShellChecks staged scripts, regenerates docs/tools/
+│                            #   enable once: git config core.hooksPath .githooks
+├── .githooks/shell-files    # lists the tracked shell scripts (hook + CI)
+├── .github/workflows/       # CI: ShellCheck on every push and pull request
+└── figlet-fonts/            # bundled figlet fonts (365 .flf)
+```
+
+</details>
+
 ## License & credits
 
-Author: **Erreur32** - <https://echosystem.fr/erreur32>
+[MIT](LICENSE). Author: **Erreur32**, <https://echosystem.fr/erreur32>.
 Inspired by `grabsysinfo.sh` from Vivek Gite.
+
+<details>
+<summary><b>Say hi</b></summary>
 
 ```
                    @@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -522,3 +573,5 @@ $$@@--        ...::;;::,,....::!!****::..,,--;;!!!--        ..$$@@
                    ::**$$##@@@@@@@@@@@@@@##$$**;;;
                        ,,;;!!**======**!!;;,,
 ```
+
+</details>

@@ -4,6 +4,7 @@
 # requires: btop
 # install:  apt install btop
 # tags:     cpu,memory,disk,network,interactive
+# best:     yes
 # doc: |
 #   Full-screen TUI monitor with mouse support, themes and graphs. Same author
 #   as bashtop and bpytop; this is the latest, fastest reimplementation in C++.

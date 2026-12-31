@@ -269,11 +269,11 @@ menu_tools() {
 
     while :; do
         write_header "${cat_label^^}"
-        # Layout: 2 indent + 2 cursor + 4 "[k] " + 22 title + 1 sep + 2 "$ " +
+        # Layout: 2 indent + 2 cursor + 4 "[k] " + 3 mark + 22 title + 1 sep + 2 "$ " +
         # cmd_w + 2 sep + desc_w. cmd is shown FIRST (right of title), desc last.
         local cols desc_w cmd_w used cmd_col_indent
         cols=$(tput cols 2>/dev/null || echo 80)
-        used=$((2 + 2 + 4 + 22 + 1 + 2 + 2))   # everything fixed except cmd_w + desc_w
+        used=$((2 + 2 + 4 + 3 + 22 + 1 + 2 + 2))   # everything fixed except cmd_w + desc_w
         cmd_col_indent=$((2 + 2 + 1 + 1 + 1 + 2 + 22 + 1 + 2))   # column where cmd text starts
         if   [ "$cols" -ge 130 ]; then cmd_w=42; desc_w=$(( cols - used - cmd_w ))
         elif [ "$cols" -ge 110 ]; then cmd_w=36; desc_w=$(( cols - used - cmd_w ))

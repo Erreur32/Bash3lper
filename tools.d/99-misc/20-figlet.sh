@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # title:    figlet
-# desc:     ASCII-art text rendering with 460+ fonts (and optional lolcat)
+# desc:     ASCII-art text rendering with 380+ fonts (and optional lolcat)
 # requires: figlet
 # install:  apt install figlet
 # cmd:      figlet -f FONT <text> [| lolcat]
@@ -8,7 +8,7 @@
 # doc: |
 #   Renders text as large ASCII art. Bash3lper auto-discovers fonts from:
 #       /usr/share/figlet/         (system, ~30 fonts)
-#       /home/tools/figlet-fonts/  (custom, ~430 fonts)
+#       figlet-fonts/              (bundled with Bash3lper, 365 fonts)
 #       ~/.figlet/                 (user-local, if present)
 #
 #   This launcher gives you an interactive flow:
@@ -31,7 +31,7 @@
 # examples:
 #   figlet "Hello"
 #   figlet -f slant -c -w 120 "Banner"
-#   figlet -d /home/tools/figlet-fonts -f "3D Diagonal" "Hi"
+#   figlet -d ./figlet-fonts -f "3D Diagonal" "Hi"
 #   figlet "Hello" | lolcat
 #   figlet -f banner -c "WARNING" | lolcat -a -d 2     # animated
 #   toilet -f future -F border --gay "Hello"           # toilet alternative
@@ -39,14 +39,14 @@
 # Build a list of "fontname<TAB>fontdir" from all known font directories.
 _figlet_collect_fonts() {
     local d
-    for d in /usr/share/figlet /home/tools/figlet-fonts "$HOME/.figlet"; do
+    for d in /usr/share/figlet "${BASH3LPER_ROOT}/figlet-fonts" "$HOME/.figlet"; do
         [ -d "$d" ] || continue
         find "$d" -maxdepth 1 -type f -name '*.flf' 2>/dev/null
     done | sort -f
 }
 
 run() {
-    local text font_query font_path font_name font_dir width pipe_lol reply
+    local text font_query font_name font_dir width pipe_lol
     local -a fonts=()
     while IFS= read -r line; do fonts+=("$line"); done < <(_figlet_collect_fonts)
     local total="${#fonts[@]}"
@@ -82,12 +82,19 @@ run() {
             return 0
             ;;
         l|L)
-            printf '%s\n' "${fonts[@]}" | xargs -n1 basename | sed 's/\.flf$//' | less
+            printf '%s\n' "${fonts[@]}" | sed 's|.*/||; s/\.flf$//' | sort -fu | less
             return 0
             ;;
         *)
             local match
-            match=$(printf '%s\n' "${fonts[@]}" | grep -iF -- "$font_query" | head -1)
+            # Match the font name only, not its directory; an exact name wins
+            # over a partial one ("big" is not "Big Money-ne").
+            match=$(printf '%s\n' "${fonts[@]}" | FONT_QUERY="$font_query" awk '
+                BEGIN { q = tolower(ENVIRON["FONT_QUERY"]) }
+                { n = tolower($0); sub(/.*\//, "", n); sub(/\.flf$/, "", n) }
+                n == q && exact == "" { exact = $0 }
+                index(n, q) && part == "" { part = $0 }
+                END { print (exact != "" ? exact : part) }')
             if [ -z "$match" ]; then
                 echo "  no font matched '${font_query}'"
                 return 1
